@@ -1,0 +1,15 @@
+import NagataVerification.Definition2_11Affine
+import NagataVerification.Definition2_13Subobject
+import NagataVerification.Definition2_26Over
+import NagataVerification.Definition2_4
+import NagataVerification.Definition2_6
+import NagataVerification.Example4_10Coordinates
+import NagataVerification.Example4_10Realization
+import NagataVerification.IdempotentDoubleFunctor
+import NagataVerification.Lemma4_13Global
+import NagataVerification.ReesProjectiveEmbedding
+import NagataVerification.Remark4_18Lattice
+import NagataVerification.Theorem3_7
+import NagataVerification.Theorem4_17Density
+
+/-! Import the complete formalization accompanying the article. -/
