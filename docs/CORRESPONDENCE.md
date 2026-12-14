@@ -4,11 +4,11 @@ The paper and the code organize the argument differently. A definition in the pa
 
 The comparison on 14 December 2026 covers all 78 entries in the current manuscript. It checks hypotheses, conclusions, and the definitions needed to interpret them. **Matched** means that the assertion is covered by the listed declarations, sometimes under weaker hypotheses. **Partial** means that the code covers only part of the entry; the missing assertion is stated below. **Notation** marks the single entry that introduces a name without adding a mathematical assertion.
 
-There are 75 matched entries, two partial entries, and one notation entry. The partial entries are 2.35 and 4.19. The first still needs the comparison of MProj with localization in a degree-zero element for an arbitrary graded monoid; the polynomial and Rees cases already have geometric comparison results. The second requires classification by fans and completion in arbitrary rank. These are differences in coverage, not counterexamples to the manuscript statements.
+There are 76 matched entries, one partial entry, and one notation entry. The remaining partial entry is 4.19, which requires classification by fans and completion in arbitrary rank.
 
-Seven entries that were previously partial have now been completed: 2.19, 2.28, 2.33, 2.39, 3.14, 4.3, and 4.5. Their notes below explain the new constructions and link to the declarations.
+Construction 2.35 now includes the comparison with localization in any degree-zero element of an arbitrary graded monoid. The proof first constructs the grading after localization, then identifies the degree-zero charts and checks that their maps agree on intersections. It follows that the localized projective spectrum is the inverse image of the corresponding principal open in the base. The code gives this isomorphism and verifies its restriction to each chart. The seven other entries recently completed are 2.19, 2.28, 2.33, 2.39, 3.14, 4.3, and 4.5; their notes below describe the constructions.
 
-Theorem 4.18 is matched in full, including its condition on the boundary. In particular, the partial entries above are not additional hypotheses of the final Lean theorem: its proof uses the constructions and cases already established in the development.
+Theorem 4.18 is matched in full, including its condition on the boundary. Its proof uses the constructions established in the development and does not assume the missing assertions about fans.
 
 This comparison was performed by Codex. It records an inspection of the statements and definitions, rather than a separate human review of the manuscript proofs. Lean checks the formal proofs; the connection with the paper is explained here so that it can also be inspected mathematically.
 
@@ -54,7 +54,7 @@ This comparison was performed by Codex. It records an inspection of the statemen
 | 2.32 | Cancellable boundary and schematic density | Matched | [Remark2_32.lean](../NagataVerification/Remark2_32.lean) |
 | 2.33 | Strict transform | Matched | [Definition2_33.lean](../NagataVerification/Definition2_33.lean) · [Definition2_33General.lean](../NagataVerification/Definition2_33General.lean) |
 | 2.34 | Compatibility of schematic images | Matched | [Lemma2_34.lean](../NagataVerification/Lemma2_34.lean) |
-| 2.35 | Projective spectrum | Partial | [MonoidGrading.lean](../NagataVerification/MonoidGrading.lean) · [MonoidGradingOverlap.lean](../NagataVerification/MonoidGradingOverlap.lean) · [Construction2_35MProj.lean](../NagataVerification/Construction2_35MProj.lean) |
+| 2.35 | Projective spectrum | Matched | [MonoidGrading.lean](../NagataVerification/MonoidGrading.lean) · [MonoidGradingOverlap.lean](../NagataVerification/MonoidGradingOverlap.lean) · [Construction2_35MProj.lean](../NagataVerification/Construction2_35MProj.lean) · [MonoidGradingLocalization.lean](../NagataVerification/MonoidGradingLocalization.lean) · [MProjLocalizationCharts.lean](../NagataVerification/MProjLocalizationCharts.lean) · [MProjLocalization.lean](../NagataVerification/MProjLocalization.lean) |
 | 2.36 | Projective spaces | Matched | [PolynomialMProj.lean](../NagataVerification/PolynomialMProj.lean) · [Proposition3_17.lean](../NagataVerification/Proposition3_17.lean) · [Proposition3_17.lean](../NagataVerification/Proposition3_17.lean) · [GradedProjectiveQuotient.lean](../NagataVerification/GradedProjectiveQuotient.lean) |
 | 2.37 | Ideal sheaves and invertibility | Matched | [Definition2_37.lean](../NagataVerification/Definition2_37.lean) · [Definition2_37Subobject.lean](../NagataVerification/Definition2_37Subobject.lean) |
 | 2.38 | Ordinary vanishing loci | Matched | [Notation2_38.lean](../NagataVerification/Notation2_38.lean) |
@@ -587,9 +587,7 @@ The iteration theorem has the common-open hypotheses of (1). precomp_dense prove
 
 ### 2.35 — Projective spectrum
 
-The grading, degree-zero charts, overlaps, gluing, and structure morphism of general MProj are constructed.
-
-**Still to formalize.** The final compatibility with localization in an arbitrary degree-zero element is not stated for a general graded monoid. The projective-space and blowup specializations used later have their own comparison results.
+The grading, degree-zero charts, overlaps, gluing, and structure morphism of general MProj are constructed. For an arbitrary element s of degree zero, the localization is graded by homogeneous numerators. The chart comparison sends (a/f^n)/s^m to (a/s^m)/f^n and commutes with the maps on overlaps. These chart isomorphisms give an isomorphism from MProj(R[1/s]) to the inverse image of D(s) under the structure morphism of MProj(R), with the canonical maps on every original chart. No cancellativity hypothesis is needed, and zero localizations are included.
 
 <details>
 <summary>Lean declarations</summary>
@@ -600,6 +598,14 @@ The grading, degree-zero charts, overlaps, gluing, and structure morphism of gen
 - `NagataVerification.MonoidGrading.mProj`
 - `NagataVerification.MonoidGrading.mProjToBase`
 - `NagataVerification.MonoidGrading.standardChart_overlap`
+- `NagataVerification.MonoidGrading.localizationGrading`
+- `NagataVerification.MonoidGrading.localizationGrading_homogeneous_iff`
+- `NagataVerification.MonoidGrading.localizationChartEquiv`
+- `NagataVerification.MonoidGrading.localizationChartEquiv_fraction`
+- `NagataVerification.MonoidGrading.localizationChartMap_restrict`
+- `NagataVerification.MonoidGrading.localizedPositive_covers`
+- `NagataVerification.MonoidGrading.mProjLocalizationIso`
+- `NagataVerification.MonoidGrading.mProjLocalizationIso_chart`
 
 </details>
 

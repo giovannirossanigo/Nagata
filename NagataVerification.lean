@@ -22,5 +22,6 @@ import NagataVerification.Construction2_39Localization
 import NagataVerification.Remark3_14
 import NagataVerification.Proposition4_3Square
 import NagataVerification.Remark4_5
+import NagataVerification.MProjLocalization
 
 /-! Import the complete formalization accompanying the article. -/

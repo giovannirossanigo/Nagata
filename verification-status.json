@@ -1438,22 +1438,33 @@
       "statement_sha256": "e98da05844c8c0d000824c72a70da4b481d4c5be126bcb9bafd0933c2b19584b",
       "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "content_sha256": "e98da05844c8c0d000824c72a70da4b481d4c5be126bcb9bafd0933c2b19584b",
-      "status": "partial",
+      "status": "formalized",
       "lean_declarations": [
         "NagataVerification.MonoidGrading",
         "NagataVerification.MonoidGrading.degreeZeroChart",
         "NagataVerification.MonoidGrading.chartRestrict_isLocalization",
         "NagataVerification.MonoidGrading.mProj",
         "NagataVerification.MonoidGrading.mProjToBase",
-        "NagataVerification.MonoidGrading.standardChart_overlap"
+        "NagataVerification.MonoidGrading.standardChart_overlap",
+        "NagataVerification.MonoidGrading.localizationGrading",
+        "NagataVerification.MonoidGrading.localizationGrading_homogeneous_iff",
+        "NagataVerification.MonoidGrading.localizationChartEquiv",
+        "NagataVerification.MonoidGrading.localizationChartEquiv_fraction",
+        "NagataVerification.MonoidGrading.localizationChartMap_restrict",
+        "NagataVerification.MonoidGrading.localizedPositive_covers",
+        "NagataVerification.MonoidGrading.mProjLocalizationIso",
+        "NagataVerification.MonoidGrading.mProjLocalizationIso_chart"
       ],
       "lean_sources": [
         "NagataVerification/MonoidGrading.lean",
         "NagataVerification/MonoidGradingOverlap.lean",
-        "NagataVerification/Construction2_35MProj.lean"
+        "NagataVerification/Construction2_35MProj.lean",
+        "NagataVerification/MonoidGradingLocalization.lean",
+        "NagataVerification/MProjLocalizationCharts.lean",
+        "NagataVerification/MProjLocalization.lean"
       ],
       "subject": "Projective spectrum",
-      "notes": "The grading, degree-zero charts, overlaps, gluing, and structure morphism of general MProj are constructed.",
+      "notes": "The grading, degree-zero charts, overlaps, gluing, and structure morphism of general MProj are constructed. For an arbitrary element s of degree zero, the localization is graded by homogeneous numerators. The chart comparison sends (a/f^n)/s^m to (a/s^m)/f^n and commutes with the maps on overlaps. These chart isomorphisms give an isomorphism from MProj(R[1/s]) to the inverse image of D(s) under the structure morphism of MProj(R), with the canonical maps on every original chart. No cancellativity hypothesis is needed, and zero localizations are included.",
       "explicit_references": [],
       "previous_status": "formalized",
       "previous_id": "def:projective-spectrum",
@@ -1464,12 +1475,15 @@
         "researcher_review": "pending",
         "source_sha256": "1197289f547192b5cec7b1c61ae7e28abf7ebddc56772fb94223587cb8b99ac1",
         "content_sha256": "e98da05844c8c0d000824c72a70da4b481d4c5be126bcb9bafd0933c2b19584b",
-        "finding": "The grading, degree-zero charts, overlaps, gluing, and structure morphism of general MProj are constructed.",
-        "remaining": "The final compatibility with localization in an arbitrary degree-zero element is not stated for a general graded monoid. The projective-space and blowup specializations used later have their own comparison results.",
+        "finding": "The grading, degree-zero charts, overlaps, gluing, and structure morphism of general MProj are constructed. For an arbitrary element s of degree zero, the localization is graded by homogeneous numerators. The chart comparison sends (a/f^n)/s^m to (a/s^m)/f^n and commutes with the maps on overlaps. These chart isomorphisms give an isomorphism from MProj(R[1/s]) to the inverse image of D(s) under the structure morphism of MProj(R), with the canonical maps on every original chart. No cancellativity hypothesis is needed, and zero localizations are included.",
+        "remaining": null,
         "lean_source_sha256": {
           "NagataVerification/MonoidGrading.lean": "17bc7f7bbe9ef35f9a09031c2bf023e266bfc2d5a46f38fe25f8399c84fd55e1",
           "NagataVerification/MonoidGradingOverlap.lean": "e0111eb4902b5b534c398699b52d7fc38c347980605e643e18208dfa3cd1ce7b",
-          "NagataVerification/Construction2_35MProj.lean": "f459763a0391992ee8d0cd51fa87eaa507c55fc80a74c19c96c5602daa0fb9e9"
+          "NagataVerification/Construction2_35MProj.lean": "f459763a0391992ee8d0cd51fa87eaa507c55fc80a74c19c96c5602daa0fb9e9",
+          "NagataVerification/MonoidGradingLocalization.lean": "beec9825d794b7ec6f1d8d2c20fcd3d70522929eaebf14c960979e75a4152096",
+          "NagataVerification/MProjLocalizationCharts.lean": "92328e75ab4a3cf81a1306df29548b8c58c075f370d8b0cf73fb368a8dc91150",
+          "NagataVerification/MProjLocalization.lean": "d314f1cd615be0cc643629fd2ab716b0540488734391662a6718b0d8f003d810"
         }
       }
     },

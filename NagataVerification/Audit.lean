@@ -704,6 +704,13 @@ import Lean.Util.CollectAxioms
 #print axioms NagataVerification.ProjectiveSpace.affine_projective_compactification_square
 #print axioms NagataVerification.PointedMonoidScheme.modification_not_surjective
 
+#print axioms NagataVerification.MonoidGrading.localizationGrading
+#print axioms NagataVerification.MonoidGrading.localizationChartEquiv
+#print axioms NagataVerification.MonoidGrading.localizationChartEquiv_fraction
+#print axioms NagataVerification.MonoidGrading.localizationChartMap_restrict
+#print axioms NagataVerification.MonoidGrading.mProjLocalizationIso
+#print axioms NagataVerification.MonoidGrading.mProjLocalizationIso_chart
+
 /-! Verify the transitive axiom dependencies of every project declaration. -/
 
 open Lean in
