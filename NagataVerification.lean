@@ -12,5 +12,7 @@ import NagataVerification.Remark4_19Lattice
 import NagataVerification.ValuativeRealization
 import NagataVerification.Theorem4_18Density
 import NagataVerification.ManuscriptStatement
+import NagataVerification.Lemma2_22
+import NagataVerification.Warning3_6
 
 /-! Import the complete formalization accompanying the article. -/

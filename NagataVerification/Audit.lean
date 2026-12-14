@@ -688,6 +688,9 @@ import Lean.Util.CollectAxioms
 
 #print axioms NagataVerification.PointedMonoidScheme.nagata_compactification_manuscript
 
+#print axioms NagataVerification.PointedMonoidSpectrum.isClosed_singleton_iff
+#print axioms NagataVerification.SquareZeroExample.closed_embedding_not_closed_immersion
+
 /-! Verify the transitive axiom dependencies of every project declaration. -/
 
 open Lean in

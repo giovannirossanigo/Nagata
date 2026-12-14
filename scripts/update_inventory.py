@@ -91,17 +91,34 @@ def inventory(source, previous, source_path):
     }
 
 
-def coverage_table(data):
+def coverage_table(data, source_prefix=""):
     lines = ["<!-- manuscript-inventory:start -->", "",
              "| Article | Subject | Correspondence | Lean source |",
              "| --- | --- | --- | --- |"]
-    names = {"formalized": "Recorded", "partial": "Partial", "needs_review": "Review needed",
-             "not_formalized": "Not yet mapped"}
+    names = {"formalized": "Matched", "partial": "Partial", "needs_review": "Changed since comparison",
+             "not_formalized": "Not formalized", "notation": "Notation"}
     for entry in data["statements"]:
         number = entry["number"] or "Introduction (" + entry["kind"].rstrip("*") + ")"
-        links = " · ".join(f"[{Path(path).name}]({path})" for path in entry["lean_sources"])
+        links = " · ".join(f"[{Path(path).name}]({source_prefix}{path})" for path in entry["lean_sources"])
         lines.append(f"| {number} | {entry['subject']} | {names[entry['status']]} | {links or '—'} |")
     lines.extend(["", "<!-- manuscript-inventory:end -->"])
+    return "\n".join(lines)
+
+
+def comparison_details(data):
+    """Keep the readable comparison and its declaration list beside the table."""
+    lines = ["<!-- comparison-details:start -->", ""]
+    for entry in data["statements"]:
+        number = entry["number"] or "Introduction (" + entry["kind"].rstrip("*") + ")"
+        lines.extend(["### " + number + " — " + entry["subject"], "", entry["notes"], ""])
+        remaining = entry.get("semantic_review", {}).get("remaining")
+        if remaining:
+            lines.extend(["**Still to formalize.** " + remaining, ""])
+        if entry["lean_declarations"]:
+            lines.extend(["<details>", "<summary>Lean declarations</summary>", ""])
+            lines.extend("- `" + name + "`" for name in entry["lean_declarations"])
+            lines.extend(["", "</details>", ""])
+    lines.append("<!-- comparison-details:end -->")
     return "\n".join(lines)
 
 
@@ -115,10 +132,15 @@ def main():
     paper = args.paper.resolve()
     data = inventory(paper.read_text(), previous, os.path.relpath(paper, ROOT))
     serialized = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
-    readme = ROOT / "README.md"
+    readme = ROOT / "docs" / "CORRESPONDENCE.md"
+    if not readme.exists():
+        readme = ROOT / "README.md"
     old_readme = readme.read_text()
     new_readme = re.sub(r"<!-- manuscript-inventory:start -->.*?<!-- manuscript-inventory:end -->",
-                        lambda _: coverage_table(data), old_readme, flags=re.S)
+                        lambda _: coverage_table(data, "../" if readme.parent.name == "docs" else ""), old_readme, flags=re.S)
+    if "<!-- comparison-details:start -->" in new_readme:
+        new_readme = re.sub(r"<!-- comparison-details:start -->.*?<!-- comparison-details:end -->",
+                            lambda _: comparison_details(data), new_readme, flags=re.S)
     if args.check:
         if not output.exists() or output.read_text() != serialized or old_readme != new_readme:
             raise SystemExit("The manuscript inventory is stale; run scripts/update_inventory.py first.")
