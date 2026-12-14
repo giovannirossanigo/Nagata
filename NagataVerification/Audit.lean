@@ -686,6 +686,8 @@ import Lean.Util.CollectAxioms
 #print axioms NagataVerification.RankOneFan.latticeEquiv
 #print axioms NagataVerification.RankOneFan.complete_real
 
+#print axioms NagataVerification.PointedMonoidScheme.nagata_compactification_manuscript
+
 /-! Verify the transitive axiom dependencies of every project declaration. -/
 
 open Lean in

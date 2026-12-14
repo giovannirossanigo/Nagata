@@ -17,6 +17,41 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 
 Lean and mathlib are pinned. The axiom audit prints the dependencies of selected declarations and checks every imported project declaration for transitive dependencies outside `propext`, `Classical.choice`, and `Quot.sound`. A forbidden dependency makes the audit fail.
 
+## Does the formal statement match the manuscript?
+
+Lean checks a proof of the proposition written in Lean. To connect that proof to the article, the hypotheses, conclusions, and definitions also have to be compared with the manuscript. A successful build alone does not make that comparison.
+
+The declaration [`nagata_compactification_manuscript`](NagataVerification/ManuscriptStatement.lean) makes the main conclusion easier to inspect. Starting from a morphism with a closed diagonal, local finite type, and quasi-compactness tested on affine opens, over a quasi-compact and quasi-separated base, it produces:
+
+- a factorization `j ≫ p = f`, with `j` a quasi-compact open immersion;
+- a closed diagonal for `p`, local finite type, and quasi-compactness;
+- a closed map on congruence spaces after **every** base change of `p`;
+- an affine neighborhood of every point of the compactification on which the image of `j` is `D(t)` and multiplication by `t` is injective.
+
+This is a proved consequence of `nagata_compactification`, not an additional assumption. It does not take a compactification, a gluing theorem, a valuation criterion, or a finite affine presentation as input. Neither the source nor the base is assumed to be normal, cancellative, torsion-free, or Noetherian.
+
+The following comparison records the definitions inspected for Theorem 4.18 on 14 December 2026.
+
+| Manuscript notion | Lean definition and comparison |
+| --- | --- |
+| Pointed monoid scheme and its morphisms | [`PointedMonoidScheme`](NagataVerification/PointedMonoidSchemes.lean) is a sheafed space locally isomorphic to an affine spectrum. Morphisms satisfy `PointedMonoidSheafedSpace.IsLocal`; `isLocal_iff_stalkMap_isUnit_iff` identifies this condition with reflection of units on every stalk. |
+| Quasi-compact base and quasi-separated base | [`IsQuasiCompactScheme` and `IsQuasiSeparatedScheme`](NagataVerification/Definition2_27.lean) require compactness of the whole space and of intersections of affine open charts. Lean's `IsCompact` does not assume Hausdorffness. |
+| Quasi-compact morphism | [`IsQuasiCompact`](NagataVerification/Definition3_7.lean) tests inverse images of all quasi-compact opens. [`isQuasiCompact_iff_affine_tests`](NagataVerification/Definition2_27.lean) proves equivalence with the affine tests used in the manuscript and in the explicit statement. |
+| Finite type | [`OfFiniteType`](NagataVerification/Definition3_7.lean) is local finite type together with quasi-compactness. Its local condition uses affine charts with a finitely generated coordinate monoid over the base, expressed by [`MonoidFiniteType`](NagataVerification/Lemma4_8.lean). |
+| Closed immersion and separated morphism | [`IsClosedImmersion`](NagataVerification/Definition2_20.lean) requires every affine pullback to be induced by a surjective coordinate homomorphism. [`IsSeparated`](NagataVerification/Definition3_7.lean) requires the diagonal to be such a closed immersion. Closedness of its image on congruence spaces is not substituted for this condition. |
+| Congruence space | [`CongruencePoint`](NagataVerification/Construction3_2.lean) uses prime congruences on stalks with prescribed support. `affineHomeomorph` identifies this space on an affine scheme with its space of prime congruences; `toAffine_map` identifies the induced maps, and `range_map_openImmersion` describes open restriction. |
+| Proper morphism | [`IsProper`](NagataVerification/Definition3_9.lean) is separatedness, finite type, and universal closedness on congruence spaces. `IsUniversallyClosed` quantifies over all base changes. |
+| Open immersion | The conclusion uses `SheafedSpace.IsOpenImmersion`, which includes the structure sheaf, not just the underlying topological map. [`IsOpenImmersion.exists_iso_restrict`](NagataVerification/Definition2_20.lean) identifies its domain with the restriction to its image. |
+| Condition on the boundary | [`HasCancellableBoundary`](NagataVerification/Lemma4_12.lean) requires an affine chart around every point, a principal open equal to the inverse image of the original open, and `∀ a b, t * a = t * b → a = b`. The explicit statement unfolds this condition. |
+
+No discrepancy was found in this comparison of the main statement and these definitions. The existing [idempotent-double example](NagataVerification/Example3_16.lean) also checks an important distinction: unique valuative lifts do not imply the formal `IsSeparated` condition.
+
+**Scope of this check.** This was a targeted, assistant-performed comparison, not a separate human review or a new review of every intermediate manuscript result. The explicit theorem still uses the definitions linked above; it cannot certify their informal interpretation by itself. The inventory therefore retains its review flags. A researcher can review the explicit statement and this definition table without first following the entire formal proof.
+
+The manuscript snapshot compared here has SHA-256 `1197289f547192b5cec7b1c61ae7e28abf7ebddc56772fb94223587cb8b99ac1` (`nagata.tex`, label `thm:discrete-pointed-nagata`). This fingerprint identifies the reviewed local source; the manuscript is not bundled in this repository.
+
+The local validation of this snapshot passed: `lake build` (2,804 jobs), the axiom audit (4,302 kernel declarations, including 2,986 theorems, in 128 project modules), and the eight inventory tests. The new explicit theorem depends only on `propext`, `Classical.choice`, and `Quot.sound`.
+
 ## Following the main proof
 
 1. [Proposition 4.3](NagataVerification/Proposition4_3Projective.lean) embeds an affine source in relative projective space. [Proposition 4.9](NagataVerification/Proposition4_9.lean) makes a strict transform an open immersion.
@@ -114,7 +149,7 @@ The fan-completion material remains partial: the code treats rank one, while cla
 | 4.15 | Isomorphism near a closure | Review needed | [Lemma4_15.lean](NagataVerification/Lemma4_15.lean) |
 | 4.16 | Separated gluing | Review needed | [Proposition4_16Gluing.lean](NagataVerification/Proposition4_16Gluing.lean) |
 | 4.17 | Binary compactification | Review needed | [Proposition4_17Complete.lean](NagataVerification/Proposition4_17Complete.lean) |
-| 4.18 | Nagata compactification | Review needed | [Theorem4_18.lean](NagataVerification/Theorem4_18.lean) |
+| 4.18 | Nagata compactification | Review needed | [Theorem4_18.lean](NagataVerification/Theorem4_18.lean) · [ManuscriptStatement.lean](NagataVerification/ManuscriptStatement.lean) |
 | 4.19 | Toric compactification | Review needed | [Remark4_19Fan.lean](NagataVerification/Remark4_19Fan.lean) · [Remark4_19Geometry.lean](NagataVerification/Remark4_19Geometry.lean) · [Remark4_19Lattice.lean](NagataVerification/Remark4_19Lattice.lean) |
 
 <!-- manuscript-inventory:end -->

@@ -11,5 +11,6 @@ import NagataVerification.ReesProjectiveEmbedding
 import NagataVerification.Remark4_19Lattice
 import NagataVerification.ValuativeRealization
 import NagataVerification.Theorem4_18Density
+import NagataVerification.ManuscriptStatement
 
 /-! Import the complete formalization accompanying the article. -/

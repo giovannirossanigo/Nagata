@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "source": "../nagata.tex",
-  "source_sha256": "f4c1de85743e70e6468208dba40473125dd3cda76ec38d3560fb9b57097a64d3",
+  "source_sha256": "1197289f547192b5cec7b1c61ae7e28abf7ebddc56772fb94223587cb8b99ac1",
   "scope": "All numbered statement environments, warnings, and unnumbered introductory definitions and theorems. Declaration links are a correspondence index, not a certification that a changed manuscript statement has been fully formalized. A successful Lean build and axiom audit certify the Lean declarations only.",
   "statements": [
     {
@@ -2353,13 +2353,15 @@
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.nagata_compactification",
         "NagataVerification.PointedMonoidScheme.hasCompactification_iff",
-        "NagataVerification.PointedMonoidScheme.exists_schematicallyDense_compactification"
+        "NagataVerification.PointedMonoidScheme.exists_schematicallyDense_compactification",
+        "NagataVerification.PointedMonoidScheme.nagata_compactification_manuscript"
       ],
       "lean_sources": [
-        "NagataVerification/Theorem4_18.lean"
+        "NagataVerification/Theorem4_18.lean",
+        "NagataVerification/ManuscriptStatement.lean"
       ],
       "subject": "Nagata compactification",
-      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "notes": "On 2026-12-14, a targeted assistant comparison found no discrepancy between the main statement and its core Lean definitions. ManuscriptStatement.lean gives a checked explicit conclusion with affine quasi-compactness tests. This is not a separate human review or a review of every intermediate result; the review flag remains pending researcher review. See the README definition table.",
       "explicit_references": [
         "lemma:monoid-blowup-universal-property",
         "lemma:monoid-ideal-extension",
@@ -2370,7 +2372,15 @@
         "thm:affine-pointed-compactification"
       ],
       "previous_status": "formalized",
-      "previous_id": "thm:discrete-pointed-nagata"
+      "previous_id": "thm:discrete-pointed-nagata",
+      "semantic_review": {
+        "date": "2026-12-14",
+        "scope": "Main theorem hypotheses, conclusions, and core definitions",
+        "source_sha256": "1197289f547192b5cec7b1c61ae7e28abf7ebddc56772fb94223587cb8b99ac1",
+        "reviewer": "Codex; no separate reviewer",
+        "researcher_review": "pending",
+        "finding": "No discrepancy found within the stated scope"
+      }
     },
     {
       "id": "remark:toric-compactification",
