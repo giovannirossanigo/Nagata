@@ -15,4 +15,12 @@ import NagataVerification.ManuscriptStatement
 import NagataVerification.Lemma2_22
 import NagataVerification.Warning3_6
 
+import NagataVerification.Remark2_19Adjunction
+import NagataVerification.Lemma2_28
+import NagataVerification.Definition2_33General
+import NagataVerification.Construction2_39Localization
+import NagataVerification.Remark3_14
+import NagataVerification.Proposition4_3Square
+import NagataVerification.Remark4_5
+
 /-! Import the complete formalization accompanying the article. -/

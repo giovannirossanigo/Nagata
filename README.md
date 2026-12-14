@@ -22,9 +22,9 @@ The distinction between separatedness and valuative uniqueness matters here. [Ex
 
 ## Comparing the code with the paper
 
-The [comparison with the manuscript](docs/CORRESPONDENCE.md) follows the current numbering and explains where each assertion appears in Lean. All 78 entries have been examined: 68 are matched, nine are partially covered, and one introduces only notation. For each partial entry, the comparison states what is proved and what still needs to be formalized.
+The [comparison with the manuscript](docs/CORRESPONDENCE.md) follows the current numbering and explains where each assertion appears in Lean. All 78 entries have been examined: 75 are matched, two are partially covered, and one introduces only notation. For each partial entry, the comparison states what is proved and what still needs to be formalized.
 
-Theorem 4.18 is covered in full. Some surrounding material is broader than what its formal proof uses. For example, the code proves full faithfulness of the affine spectrum functor, but does not yet construct its global-sections adjunction for arbitrary schemes. The final remark on compactification by fans is treated in rank one; the general classification and completion of fans are not part of this development.
+Theorem 4.18 is covered in full. Some surrounding material is broader than what its formal proof uses. Two comparisons remain incomplete. The code has localization comparisons for projective space and blowups, but not yet for an arbitrary graded monoid. The final remark on compactification by fans is treated in rank one; the general classification and completion of fans are not part of this development. The global-sections adjunction, the general strict transform, and the other assertions previously marked partial now have explicit declarations.
 
 To check that the theorem has the intended meaning, it is necessary to read its definitions as well as its statement. A closed immersion is defined through surjective coordinate homomorphisms on affine pullbacks, and separatedness requires the diagonal to be a closed immersion. Universal closedness is tested on congruence spaces after arbitrary base change. The boundary condition asks for injectivity of multiplication by the element defining the open on each chart. The comparison page records these identifications and any differences of formulation.
 

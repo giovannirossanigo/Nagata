@@ -4,7 +4,9 @@ The paper and the code organize the argument differently. A definition in the pa
 
 The comparison on 14 December 2026 covers all 78 entries in the current manuscript. It checks hypotheses, conclusions, and the definitions needed to interpret them. **Matched** means that the assertion is covered by the listed declarations, sometimes under weaker hypotheses. **Partial** means that the code covers only part of the entry; the missing assertion is stated below. **Notation** marks the single entry that introduces a name without adding a mathematical assertion.
 
-There are 68 matched entries, nine partial entries, and one notation entry. The partial entries are 2.19, 2.28, 2.33, 2.35, 2.39, 3.14, 4.3, 4.5, and 4.19. They concern the general global-sections adjunction, two assertions about quasi-compactness, the more general definition of strict transform, general graded localization comparisons, locality of valuative tests, the explicit projective square, a nonsurjectivity example, and the fan argument in arbitrary rank. These are differences in coverage, not counterexamples to the manuscript statements.
+There are 75 matched entries, two partial entries, and one notation entry. The partial entries are 2.35 and 4.19. The first still needs the comparison of MProj with localization in a degree-zero element for an arbitrary graded monoid; the polynomial and Rees cases already have geometric comparison results. The second requires classification by fans and completion in arbitrary rank. These are differences in coverage, not counterexamples to the manuscript statements.
+
+Seven entries that were previously partial have now been completed: 2.19, 2.28, 2.33, 2.39, 3.14, 4.3, and 4.5. Their notes below explain the new constructions and link to the declarations.
 
 Theorem 4.18 is matched in full, including its condition on the boundary. In particular, the partial entries above are not additional hypotheses of the final Lean theorem: its proof uses the constructions and cases already established in the development.
 
@@ -36,7 +38,7 @@ This comparison was performed by Codex. It records an inspection of the statemen
 | 2.16 | Spectrum and structure sheaf | Matched | [PointedMonoidSchemes.lean](../NagataVerification/PointedMonoidSchemes.lean) |
 | 2.17 | Pointed monoid schemes | Matched | [PointedMonoidSchemes.lean](../NagataVerification/PointedMonoidSchemes.lean) |
 | 2.18 | Morphisms of pointed monoid schemes | Matched | [PointedMonoidSchemes.lean](../NagataVerification/PointedMonoidSchemes.lean) |
-| 2.19 | Global sections and the spectrum functor | Partial | [PointedMonoidSchemes.lean](../NagataVerification/PointedMonoidSchemes.lean) |
+| 2.19 | Global sections and the spectrum functor | Matched | [PointedMonoidSchemes.lean](../NagataVerification/PointedMonoidSchemes.lean) · [Remark2_19Adjunction.lean](../NagataVerification/Remark2_19Adjunction.lean) |
 | 2.20 | Open, closed and affine morphisms | Matched | [Definition2_20.lean](../NagataVerification/Definition2_20.lean) · [Definition2_20Affine.lean](../NagataVerification/Definition2_20Affine.lean) |
 | 2.21 | Boundary of an open subscheme | Notation | — |
 | 2.22 | Unique closed point of an affine scheme | Matched | [Lemma2_22.lean](../NagataVerification/Lemma2_22.lean) · [PointedMonoidSchemes.lean](../NagataVerification/PointedMonoidSchemes.lean) |
@@ -45,18 +47,18 @@ This comparison was performed by Codex. It records an inspection of the statemen
 | 2.25 | Properties of closed immersions | Matched | [Proposition3_10.lean](../NagataVerification/Proposition3_10.lean) |
 | 2.26 | Realization over a field | Matched | [Construction2_26.lean](../NagataVerification/Construction2_26.lean) · [RealizationGluing.lean](../NagataVerification/RealizationGluing.lean) |
 | 2.27 | Quasi-compactness and quasi-separatedness | Matched | [Definition2_27.lean](../NagataVerification/Definition2_27.lean) · [Definition3_7.lean](../NagataVerification/Definition3_7.lean) |
-| 2.28 | Quasi-compactness calculus | Partial | [Definition2_27.lean](../NagataVerification/Definition2_27.lean) · [Definition2_27Geometry.lean](../NagataVerification/Definition2_27Geometry.lean) · [Definition3_7.lean](../NagataVerification/Definition3_7.lean) · [Proposition3_10.lean](../NagataVerification/Proposition3_10.lean) |
+| 2.28 | Quasi-compactness calculus | Matched | [Definition2_27.lean](../NagataVerification/Definition2_27.lean) · [Definition2_27Geometry.lean](../NagataVerification/Definition2_27Geometry.lean) · [Definition3_7.lean](../NagataVerification/Definition3_7.lean) · [Proposition3_10.lean](../NagataVerification/Proposition3_10.lean) · [Lemma2_28.lean](../NagataVerification/Lemma2_28.lean) |
 | 2.29 | Schematic image | Matched | [Definition2_29.lean](../NagataVerification/Definition2_29.lean) |
 | 2.30 | Construction of the schematic image | Matched | [Construction2_30Gluing.lean](../NagataVerification/Construction2_30Gluing.lean) |
 | 2.31 | Schematic density | Matched | [Definition2_31.lean](../NagataVerification/Definition2_31.lean) |
 | 2.32 | Cancellable boundary and schematic density | Matched | [Remark2_32.lean](../NagataVerification/Remark2_32.lean) |
-| 2.33 | Strict transform | Partial | [Definition2_33.lean](../NagataVerification/Definition2_33.lean) |
+| 2.33 | Strict transform | Matched | [Definition2_33.lean](../NagataVerification/Definition2_33.lean) · [Definition2_33General.lean](../NagataVerification/Definition2_33General.lean) |
 | 2.34 | Compatibility of schematic images | Matched | [Lemma2_34.lean](../NagataVerification/Lemma2_34.lean) |
 | 2.35 | Projective spectrum | Partial | [MonoidGrading.lean](../NagataVerification/MonoidGrading.lean) · [MonoidGradingOverlap.lean](../NagataVerification/MonoidGradingOverlap.lean) · [Construction2_35MProj.lean](../NagataVerification/Construction2_35MProj.lean) |
 | 2.36 | Projective spaces | Matched | [PolynomialMProj.lean](../NagataVerification/PolynomialMProj.lean) · [Proposition3_17.lean](../NagataVerification/Proposition3_17.lean) · [Proposition3_17.lean](../NagataVerification/Proposition3_17.lean) · [GradedProjectiveQuotient.lean](../NagataVerification/GradedProjectiveQuotient.lean) |
 | 2.37 | Ideal sheaves and invertibility | Matched | [Definition2_37.lean](../NagataVerification/Definition2_37.lean) · [Definition2_37Subobject.lean](../NagataVerification/Definition2_37Subobject.lean) |
 | 2.38 | Ordinary vanishing loci | Matched | [Notation2_38.lean](../NagataVerification/Notation2_38.lean) |
-| 2.39 | Rees monoid and blowup | Partial | [Construction2_39MProj.lean](../NagataVerification/Construction2_39MProj.lean) |
+| 2.39 | Rees monoid and blowup | Matched | [Construction2_39MProj.lean](../NagataVerification/Construction2_39MProj.lean) · [Construction2_39Localization.lean](../NagataVerification/Construction2_39Localization.lean) |
 | 3.1 | Affine congruence spaces | Matched | [Definition3_1.lean](../NagataVerification/Definition3_1.lean) |
 | 3.2 | Congruence spaces and their functoriality | Matched | [Definition3_1.lean](../NagataVerification/Definition3_1.lean) · [Construction3_2.lean](../NagataVerification/Construction3_2.lean) |
 | 3.3 | Null-ideal map | Matched | [Definition3_1.lean](../NagataVerification/Definition3_1.lean) · [Construction3_2.lean](../NagataVerification/Construction3_2.lean) |
@@ -70,16 +72,16 @@ This comparison was performed by Codex. It records an inspection of the statemen
 | 3.11 | Finite type on quasi-compact opens | Matched | [Remark3_11.lean](../NagataVerification/Remark3_11.lean) |
 | 3.12 | Valuation monoids | Matched | [Definition3_12.lean](../NagataVerification/Definition3_12.lean) |
 | 3.13 | Valuative diagrams and their lifts | Matched | [Theorem3_15.lean](../NagataVerification/Theorem3_15.lean) |
-| 3.14 | Valuative tests are local on the target | Partial | [PointedMonoidSchemes.lean](../NagataVerification/PointedMonoidSchemes.lean) · [Theorem3_15.lean](../NagataVerification/Theorem3_15.lean) |
+| 3.14 | Valuative tests are local on the target | Matched | [PointedMonoidSchemes.lean](../NagataVerification/PointedMonoidSchemes.lean) · [Theorem3_15.lean](../NagataVerification/Theorem3_15.lean) · [Remark3_14.lean](../NagataVerification/Remark3_14.lean) |
 | 3.15 | Valuative criteria | Matched | [Theorem3_15.lean](../NagataVerification/Theorem3_15.lean) |
 | 3.16 | The idempotent-double counterexample | Matched | [Example3_16.lean](../NagataVerification/Example3_16.lean) |
 | 3.17 | Properness of projective space | Matched | [Proposition3_17.lean](../NagataVerification/Proposition3_17.lean) · [ProjectiveCompactificationMProj.lean](../NagataVerification/ProjectiveCompactificationMProj.lean) |
 | 3.18 | Realization and failure of reflection | Matched | [IdempotentDoubleRealization.lean](../NagataVerification/IdempotentDoubleRealization.lean) · [IdempotentDoubleFunctor.lean](../NagataVerification/IdempotentDoubleFunctor.lean) |
 | 4.1 | Necessary conditions for compactification | Matched | [Proposition4_1.lean](../NagataVerification/Proposition4_1.lean) |
 | 4.2 | Modifications preserving an open subscheme | Matched | [Definition4_2.lean](../NagataVerification/Definition4_2.lean) |
-| 4.3 | Compactification of an affine source | Partial | [Proposition4_3Projective.lean](../NagataVerification/Proposition4_3Projective.lean) · [ProjectiveCompactificationMProj.lean](../NagataVerification/ProjectiveCompactificationMProj.lean) |
+| 4.3 | Compactification of an affine source | Matched | [Proposition4_3Projective.lean](../NagataVerification/Proposition4_3Projective.lean) · [ProjectiveCompactificationMProj.lean](../NagataVerification/ProjectiveCompactificationMProj.lean) · [Proposition4_3Square.lean](../NagataVerification/Proposition4_3Square.lean) |
 | 4.4 | Universal property and charts of blowups | Matched | [Lemma4_4.lean](../NagataVerification/Lemma4_4.lean) |
-| 4.5 | Properness of modifications | Partial | [Definition4_2.lean](../NagataVerification/Definition4_2.lean) |
+| 4.5 | Properness of modifications | Matched | [Definition4_2.lean](../NagataVerification/Definition4_2.lean) · [Remark4_5.lean](../NagataVerification/Remark4_5.lean) |
 | 4.6 | Separation of boundary closures | Matched | [Lemma4_6Geometry.lean](../NagataVerification/Lemma4_6Geometry.lean) |
 | 4.7 | Extension of ideals | Matched | [Lemma4_7.lean](../NagataVerification/Lemma4_7.lean) |
 | 4.8 | Construction using fractions | Matched | [Lemma4_8Geometry.lean](../NagataVerification/Lemma4_8Geometry.lean) |
@@ -353,9 +355,7 @@ The category uses the pushforward description of the sheaf map. isLocal_iff_stal
 
 ### 2.19 — Global sections and the spectrum functor
 
-Affine global sections, full faithfulness, the essential image, and the empty spectrum are covered.
-
-**Still to formalize.** The adjunction between global sections and Spec for an arbitrary pointed monoid scheme is not constructed. Affine full faithfulness alone does not establish that assertion.
+Affine global sections, full faithfulness, the essential image, and the empty spectrum are covered. The new adjunction constructs the global-sections functor on arbitrary pointed monoid schemes and proves its natural Hom correspondence with Spec by gluing affine maps.
 
 <details>
 <summary>Lean declarations</summary>
@@ -364,6 +364,9 @@ Affine global sections, full faithfulness, the essential image, and the empty sp
 - `NagataVerification.PointedMonoidScheme.spectrumFunctorFullyFaithful`
 - `NagataVerification.PointedMonoidScheme.spectrumFunctor_essImage_iff`
 - `NagataVerification.PointedMonoidSpectrum.spectrum_isEmpty_of_subsingleton`
+- `NagataVerification.PointedMonoidScheme.globalSections`
+- `NagataVerification.PointedMonoidScheme.spectrumHomEquiv`
+- `NagataVerification.PointedMonoidScheme.globalSectionsSpectrumAdjunction`
 
 </details>
 
@@ -473,9 +476,7 @@ The definitions agree, with isQuasiCompact_iff_affine_tests translating the impl
 
 ### 2.28 — Quasi-compactness calculus
 
-Parts (1)-(3) and the relative implication in (4) are covered by the listed results.
-
-**Still to formalize.** The absolute diagonal equivalence in (4) and the full assertion (5) for an arbitrary quasi-compact source are not stated in the current development. The affine-source case of (5) is proved.
+All five parts are covered. The new results prove quasi-compactness for an arbitrary quasi-compact source and quasi-separated target, and identify absolute quasi-separatedness with quasi-compactness of the diagonal.
 
 <details>
 <summary>Lean declarations</summary>
@@ -489,6 +490,8 @@ Parts (1)-(3) and the relative implication in (4) are covered by the listed resu
 - `NagataVerification.PointedMonoidScheme.IsQuasiSeparatedScheme.isQuasiCompact_open`
 - `NagataVerification.PointedMonoidScheme.IsQuasiSeparated.source`
 - `NagataVerification.PointedMonoidScheme.IsQuasiSeparatedScheme.isQuasiCompact_fromAffine`
+- `NagataVerification.PointedMonoidScheme.IsQuasiSeparatedScheme.isQuasiCompact_fromCompact`
+- `NagataVerification.PointedMonoidScheme.quasiSeparatedScheme_iff_diagonal`
 
 </details>
 
@@ -554,15 +557,17 @@ HasCancellableBoundary.isSchematicallyDense proves the implication with the loca
 
 ### 2.33 — Strict transform
 
-IsStrictTransform packages the schematic image of a common open when both original maps are isomorphisms over it.
-
-**Still to formalize.** Definition 2.33 also allows a general g, taking the image of g⁻¹(U). The named predicate assumes g is an isomorphism over U. That general case is expressed directly through IsSchematicImage in Lemma 4.15, but is not included in this definition.
+IsStrictTransformOver uses the full inverse image of the chosen open under an arbitrary original morphism. Only the base modification must preserve that open. Existence under quasi-compactness and uniqueness follow from the schematic image; the earlier common-open predicate is proved to be a special case.
 
 <details>
 <summary>Lean declarations</summary>
 
 - `NagataVerification.PointedMonoidScheme.IsStrictTransform`
 - `NagataVerification.PointedMonoidScheme.IsStrictTransform.existsUnique_iso`
+- `NagataVerification.PointedMonoidScheme.IsStrictTransformOver`
+- `NagataVerification.PointedMonoidScheme.exists_strictTransformOver`
+- `NagataVerification.PointedMonoidScheme.IsStrictTransformOver.existsUnique_iso`
+- `NagataVerification.PointedMonoidScheme.IsStrictTransform.to_general`
 
 </details>
 
@@ -646,9 +651,7 @@ The unit locus is defined by local membership of the unit section. Its complemen
 
 ### 2.39 — Rees monoid and blowup
 
-The Rees monoid has the stated graded pieces, identifies their zeros, and its MProj is identified over the base with the glued blowup.
-
-**Still to formalize.** The explicit graded isomorphism after localization, written in the construction, is not a separate theorem. The geometric comparison of the blowup with affine open restriction is proved.
+The Rees monoid has the stated graded pieces, identifies their zeros, and its MProj is identified over the base with the glued blowup. The new localization isomorphism sends (az^n)/t^m to (a/t^m)z^n and preserves every homogeneous piece. The geometric comparison with restriction to affine opens was already proved.
 
 <details>
 <summary>Lean declarations</summary>
@@ -669,6 +672,10 @@ The Rees monoid has the stated graded pieces, identifies their zeros, and its MP
 - `NagataVerification.AffineBlowupCover.mProj_covers`
 - `NagataVerification.ReesMonoid.relativeMProjBlowupIso`
 - `NagataVerification.ReesMonoid.baseEquiv_symm_apply`
+- `NagataVerification.ReesMonoid.map_homogeneous`
+- `NagataVerification.ReesMonoid.localizationEquiv`
+- `NagataVerification.ReesMonoid.localizationEquiv_fraction`
+- `NagataVerification.ReesMonoid.localizationEquiv_fraction_homogeneous`
 
 </details>
 
@@ -870,9 +877,7 @@ The square and the two lift equalities are written in HasValuativeExistence. Has
 
 ### 3.14 — Valuative tests are local on the target
 
-The key factorization through a target open containing the closed-point image is proved for any nonempty affine source.
-
-**Still to formalize.** The two equivalences expressing locality of valuative existence and uniqueness for an arbitrary target open cover are not packaged as Lean results.
+Existence and uniqueness in the valuative criterion are equivalent to the corresponding conditions on every member of any specified target open cover, with arbitrary presentations of the pullback squares. The proof factors the valuation spectrum through an open containing its closed-point image.
 
 <details>
 <summary>Lean declarations</summary>
@@ -880,6 +885,8 @@ The key factorization through a target open containing the closed-point image is
 - `NagataVerification.PointedMonoidScheme.affine_factors_open`
 - `NagataVerification.PointedMonoidScheme.factor_through_open`
 - `NagataVerification.PointedMonoidScheme.HasValuativeExistence.baseChange`
+- `NagataVerification.PointedMonoidScheme.valuativeExistence_iff_on_openCover`
+- `NagataVerification.PointedMonoidScheme.valuativeUniqueness_iff_on_openCover`
 
 </details>
 
@@ -971,15 +978,15 @@ The inductive predicate represents finite towers of blowups, each with a finite 
 
 ### 4.3 — Compactification of an affine source
 
-The affine source has a schematically dense, quasi-compact open immersion into a closed subscheme of relative projective space, proper over the base.
-
-**Still to formalize.** The proof chooses a standard chart, but the exported theorem only returns an unspecified open chart. It does not expose the standard-chart identification or the cartesian-square assertion now included in the manuscript statement.
+The strengthened theorem returns the cartesian square, both closed immersions, the standard affine chart over the chosen affine base open, schematic density, quasi-compactness, and properness. The chart is identified by its image and its coordinate structure map.
 
 <details>
 <summary>Lean declarations</summary>
 
 - `NagataVerification.ProjectiveSpace.affine_projective_compactification`
 - `NagataVerification.ProjectiveSpace.affine_mProj_compactification`
+- `NagataVerification.PointedMonoidScheme.isPullback_schematic_closure`
+- `NagataVerification.ProjectiveSpace.affine_projective_compactification_square`
 
 </details>
 
@@ -1003,14 +1010,14 @@ The coordinate description, cancellable chart generator, invertible extended ide
 
 ### 4.5 — Properness of modifications
 
-Every modification is proved proper and an isomorphism over the prescribed open.
-
-**Still to formalize.** The observation that such a modification need not be surjective is not accompanied by a formal counterexample.
+Every modification is proper and an isomorphism over the prescribed open. The blowup of the zero ideal on a nonempty affine scheme is formally shown to be empty; it is a modification preserving the empty open and is not surjective.
 
 <details>
 <summary>Lean declarations</summary>
 
 - `NagataVerification.PointedMonoidScheme.IsModificationPreserving.proper_and_isoOver`
+- `NagataVerification.PointedMonoidScheme.emptyCenterBlowupCover_empty`
+- `NagataVerification.PointedMonoidScheme.modification_not_surjective`
 
 </details>
 

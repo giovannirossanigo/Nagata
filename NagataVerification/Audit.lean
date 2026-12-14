@@ -691,6 +691,19 @@ import Lean.Util.CollectAxioms
 #print axioms NagataVerification.PointedMonoidSpectrum.isClosed_singleton_iff
 #print axioms NagataVerification.SquareZeroExample.closed_embedding_not_closed_immersion
 
+#print axioms NagataVerification.PointedMonoidScheme.globalSectionsSpectrumAdjunction
+#print axioms NagataVerification.PointedMonoidScheme.quasiSeparatedScheme_iff_diagonal
+#print axioms NagataVerification.PointedMonoidScheme.IsQuasiSeparatedScheme.isQuasiCompact_fromCompact
+#print axioms NagataVerification.PointedMonoidScheme.exists_strictTransformOver
+#print axioms NagataVerification.PointedMonoidScheme.IsStrictTransform.to_general
+#print axioms NagataVerification.ReesMonoid.localizationEquiv
+#print axioms NagataVerification.ReesMonoid.localizationEquiv_fraction
+#print axioms NagataVerification.ReesMonoid.localizationEquiv_fraction_homogeneous
+#print axioms NagataVerification.PointedMonoidScheme.valuativeExistence_iff_on_openCover
+#print axioms NagataVerification.PointedMonoidScheme.valuativeUniqueness_iff_on_openCover
+#print axioms NagataVerification.ProjectiveSpace.affine_projective_compactification_square
+#print axioms NagataVerification.PointedMonoidScheme.modification_not_surjective
+
 /-! Verify the transitive axiom dependencies of every project declaration. -/
 
 open Lean in

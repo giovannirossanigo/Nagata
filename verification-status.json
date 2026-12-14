@@ -761,18 +761,22 @@
       "statement_sha256": "dbfa29d93d4944891e0f18855e1a578b1491c0b20a05235aebf20eeaa9e75f38",
       "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "content_sha256": "dbfa29d93d4944891e0f18855e1a578b1491c0b20a05235aebf20eeaa9e75f38",
-      "status": "partial",
+      "status": "formalized",
       "lean_declarations": [
         "NagataVerification.PointedMonoidSpectrum.globalSectionsEquiv",
         "NagataVerification.PointedMonoidScheme.spectrumFunctorFullyFaithful",
         "NagataVerification.PointedMonoidScheme.spectrumFunctor_essImage_iff",
-        "NagataVerification.PointedMonoidSpectrum.spectrum_isEmpty_of_subsingleton"
+        "NagataVerification.PointedMonoidSpectrum.spectrum_isEmpty_of_subsingleton",
+        "NagataVerification.PointedMonoidScheme.globalSections",
+        "NagataVerification.PointedMonoidScheme.spectrumHomEquiv",
+        "NagataVerification.PointedMonoidScheme.globalSectionsSpectrumAdjunction"
       ],
       "lean_sources": [
-        "NagataVerification/PointedMonoidSchemes.lean"
+        "NagataVerification/PointedMonoidSchemes.lean",
+        "NagataVerification/Remark2_19Adjunction.lean"
       ],
       "subject": "Global sections and the spectrum functor",
-      "notes": "Affine global sections, full faithfulness, the essential image, and the empty spectrum are covered.",
+      "notes": "Affine global sections, full faithfulness, the essential image, and the empty spectrum are covered. The new adjunction constructs the global-sections functor on arbitrary pointed monoid schemes and proves its natural Hom correspondence with Spec by gluing affine maps.",
       "explicit_references": [],
       "semantic_review": {
         "date": "2026-12-14",
@@ -781,11 +785,13 @@
         "researcher_review": "pending",
         "source_sha256": "1197289f547192b5cec7b1c61ae7e28abf7ebddc56772fb94223587cb8b99ac1",
         "content_sha256": "dbfa29d93d4944891e0f18855e1a578b1491c0b20a05235aebf20eeaa9e75f38",
-        "finding": "Affine global sections, full faithfulness, the essential image, and the empty spectrum are covered.",
-        "remaining": "The adjunction between global sections and Spec for an arbitrary pointed monoid scheme is not constructed. Affine full faithfulness alone does not establish that assertion.",
+        "finding": "Affine global sections, full faithfulness, the essential image, and the empty spectrum are covered. The new adjunction constructs the global-sections functor on arbitrary pointed monoid schemes and proves its natural Hom correspondence with Spec by gluing affine maps.",
+        "remaining": null,
         "lean_source_sha256": {
-          "NagataVerification/PointedMonoidSchemes.lean": "8cf5faf4f108cb0ca461e28751726586edf9ce4aceb16f87dbe1cf184edb7465"
-        }
+          "NagataVerification/PointedMonoidSchemes.lean": "8cf5faf4f108cb0ca461e28751726586edf9ce4aceb16f87dbe1cf184edb7465",
+          "NagataVerification/Remark2_19Adjunction.lean": "9ff6366a5958fc4eeea46f5ee66e516761f1e3ca0107c88960954f166dc784b2"
+        },
+        "formalization_update": "2026-12-14: missing assertions added and individually checked with Lean; researcher review remains pending."
       }
     },
     {
@@ -1116,7 +1122,7 @@
       "statement_sha256": "8a0c50cdee0eb471340bbc477a93919f38ce47f270d3fef9f78171ba366ed80e",
       "proof_sha256": "03f0327ae61704700df73dec1fbb21a93663f535906d3e447d47c74d83525e86",
       "content_sha256": "c51d346469e2db961fbbeb6942695398f0d16e707de7c90335c074d292a396d4",
-      "status": "partial",
+      "status": "formalized",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.isQuasiCompact_iff_affine_tests",
         "NagataVerification.PointedMonoidScheme.IsQuasiCompact.of_targetOpenCover",
@@ -1126,16 +1132,19 @@
         "NagataVerification.PointedMonoidScheme.IsQuasiSeparatedScheme.isCompact_inter",
         "NagataVerification.PointedMonoidScheme.IsQuasiSeparatedScheme.isQuasiCompact_open",
         "NagataVerification.PointedMonoidScheme.IsQuasiSeparated.source",
-        "NagataVerification.PointedMonoidScheme.IsQuasiSeparatedScheme.isQuasiCompact_fromAffine"
+        "NagataVerification.PointedMonoidScheme.IsQuasiSeparatedScheme.isQuasiCompact_fromAffine",
+        "NagataVerification.PointedMonoidScheme.IsQuasiSeparatedScheme.isQuasiCompact_fromCompact",
+        "NagataVerification.PointedMonoidScheme.quasiSeparatedScheme_iff_diagonal"
       ],
       "lean_sources": [
         "NagataVerification/Definition2_27.lean",
         "NagataVerification/Definition2_27Geometry.lean",
         "NagataVerification/Definition3_7.lean",
-        "NagataVerification/Proposition3_10.lean"
+        "NagataVerification/Proposition3_10.lean",
+        "NagataVerification/Lemma2_28.lean"
       ],
       "subject": "Quasi-compactness calculus",
-      "notes": "Parts (1)-(3) and the relative implication in (4) are covered by the listed results.",
+      "notes": "All five parts are covered. The new results prove quasi-compactness for an arbitrary quasi-compact source and quasi-separated target, and identify absolute quasi-separatedness with quasi-compactness of the diagonal.",
       "explicit_references": [
         "lemma:affine-open-principal",
         "lemma:affine-unique-closed-point"
@@ -1147,14 +1156,16 @@
         "researcher_review": "pending",
         "source_sha256": "1197289f547192b5cec7b1c61ae7e28abf7ebddc56772fb94223587cb8b99ac1",
         "content_sha256": "c51d346469e2db961fbbeb6942695398f0d16e707de7c90335c074d292a396d4",
-        "finding": "Parts (1)-(3) and the relative implication in (4) are covered by the listed results.",
-        "remaining": "The absolute diagonal equivalence in (4) and the full assertion (5) for an arbitrary quasi-compact source are not stated in the current development. The affine-source case of (5) is proved.",
+        "finding": "All five parts are covered. The new results prove quasi-compactness for an arbitrary quasi-compact source and quasi-separated target, and identify absolute quasi-separatedness with quasi-compactness of the diagonal.",
+        "remaining": null,
         "lean_source_sha256": {
           "NagataVerification/Definition2_27.lean": "300478fee7dfe9328b0e72c772bd1bf8b300dc0c099ff74c55101a94b1a370ea",
           "NagataVerification/Definition2_27Geometry.lean": "a0a7a9a37e71c6bd7e9352fa6960140cd581167eba711cb917ec386e3a515335",
           "NagataVerification/Definition3_7.lean": "4912584c9c92bae7d7de7d04169e602ef327d7021ec9760d67b8fa37243fc20f",
-          "NagataVerification/Proposition3_10.lean": "7d7f9b0d0034b8688b49caf52dba610946410f9ec61fc2f9ca2950faf3d3fed6"
-        }
+          "NagataVerification/Proposition3_10.lean": "7d7f9b0d0034b8688b49caf52dba610946410f9ec61fc2f9ca2950faf3d3fed6",
+          "NagataVerification/Lemma2_28.lean": "5a0fee316129c2e69a0fb12c8cb3d292f6de044e963f278ce7feaafd1581b0c7"
+        },
+        "formalization_update": "2026-12-14: missing assertions added and individually checked with Lean; researcher review remains pending."
       }
     },
     {
@@ -1339,16 +1350,21 @@
       "statement_sha256": "a331ca77ae0426571fc45eddcf1b952b114c2a727d5a5581fb5f6dc8ce9ed76d",
       "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "content_sha256": "a331ca77ae0426571fc45eddcf1b952b114c2a727d5a5581fb5f6dc8ce9ed76d",
-      "status": "partial",
+      "status": "formalized",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.IsStrictTransform",
-        "NagataVerification.PointedMonoidScheme.IsStrictTransform.existsUnique_iso"
+        "NagataVerification.PointedMonoidScheme.IsStrictTransform.existsUnique_iso",
+        "NagataVerification.PointedMonoidScheme.IsStrictTransformOver",
+        "NagataVerification.PointedMonoidScheme.exists_strictTransformOver",
+        "NagataVerification.PointedMonoidScheme.IsStrictTransformOver.existsUnique_iso",
+        "NagataVerification.PointedMonoidScheme.IsStrictTransform.to_general"
       ],
       "lean_sources": [
-        "NagataVerification/Definition2_33.lean"
+        "NagataVerification/Definition2_33.lean",
+        "NagataVerification/Definition2_33General.lean"
       ],
       "subject": "Strict transform",
-      "notes": "IsStrictTransform packages the schematic image of a common open when both original maps are isomorphisms over it.",
+      "notes": "IsStrictTransformOver uses the full inverse image of the chosen open under an arbitrary original morphism. Only the base modification must preserve that open. Existence under quasi-compactness and uniqueness follow from the schematic image; the earlier common-open predicate is proved to be a special case.",
       "explicit_references": [],
       "previous_status": "formalized",
       "previous_id": "def:strict-transform",
@@ -1359,11 +1375,13 @@
         "researcher_review": "pending",
         "source_sha256": "1197289f547192b5cec7b1c61ae7e28abf7ebddc56772fb94223587cb8b99ac1",
         "content_sha256": "a331ca77ae0426571fc45eddcf1b952b114c2a727d5a5581fb5f6dc8ce9ed76d",
-        "finding": "IsStrictTransform packages the schematic image of a common open when both original maps are isomorphisms over it.",
-        "remaining": "Definition 2.33 also allows a general g, taking the image of g⁻¹(U). The named predicate assumes g is an isomorphism over U. That general case is expressed directly through IsSchematicImage in Lemma 4.15, but is not included in this definition.",
+        "finding": "IsStrictTransformOver uses the full inverse image of the chosen open under an arbitrary original morphism. Only the base modification must preserve that open. Existence under quasi-compactness and uniqueness follow from the schematic image; the earlier common-open predicate is proved to be a special case.",
+        "remaining": null,
         "lean_source_sha256": {
-          "NagataVerification/Definition2_33.lean": "8a8beb6022bd1aa29bb3a90ce2794cc32cde55ea680f500f42c54fed294a98d7"
-        }
+          "NagataVerification/Definition2_33.lean": "8a8beb6022bd1aa29bb3a90ce2794cc32cde55ea680f500f42c54fed294a98d7",
+          "NagataVerification/Definition2_33General.lean": "90a7c8005b0c3223ba02618f1b9a793611a924311eccf217cd10730eb89498f1"
+        },
+        "formalization_update": "2026-12-14: missing assertions added and individually checked with Lean; researcher review remains pending."
       }
     },
     {
@@ -1593,7 +1611,7 @@
       "statement_sha256": "79fd495f2d7f423ae036e59457e6a9aa4c2456b468a0269cbe4b0284b7d7233d",
       "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "content_sha256": "79fd495f2d7f423ae036e59457e6a9aa4c2456b468a0269cbe4b0284b7d7233d",
-      "status": "partial",
+      "status": "formalized",
       "lean_declarations": [
         "NagataVerification.reesCoefficients_eq_idealPower",
         "NagataVerification.ReesMonoid.ofTerm_eq_iff",
@@ -1610,13 +1628,18 @@
         "NagataVerification.AffineBlowupCover.isPullback_mProj",
         "NagataVerification.AffineBlowupCover.mProj_covers",
         "NagataVerification.ReesMonoid.relativeMProjBlowupIso",
-        "NagataVerification.ReesMonoid.baseEquiv_symm_apply"
+        "NagataVerification.ReesMonoid.baseEquiv_symm_apply",
+        "NagataVerification.ReesMonoid.map_homogeneous",
+        "NagataVerification.ReesMonoid.localizationEquiv",
+        "NagataVerification.ReesMonoid.localizationEquiv_fraction",
+        "NagataVerification.ReesMonoid.localizationEquiv_fraction_homogeneous"
       ],
       "lean_sources": [
-        "NagataVerification/Construction2_39MProj.lean"
+        "NagataVerification/Construction2_39MProj.lean",
+        "NagataVerification/Construction2_39Localization.lean"
       ],
       "subject": "Rees monoid and blowup",
-      "notes": "The Rees monoid has the stated graded pieces, identifies their zeros, and its MProj is identified over the base with the glued blowup.",
+      "notes": "The Rees monoid has the stated graded pieces, identifies their zeros, and its MProj is identified over the base with the glued blowup. The new localization isomorphism sends (az^n)/t^m to (a/t^m)z^n and preserves every homogeneous piece. The geometric comparison with restriction to affine opens was already proved.",
       "explicit_references": [
         "def:projective-spectrum"
       ],
@@ -1629,11 +1652,13 @@
         "researcher_review": "pending",
         "source_sha256": "1197289f547192b5cec7b1c61ae7e28abf7ebddc56772fb94223587cb8b99ac1",
         "content_sha256": "79fd495f2d7f423ae036e59457e6a9aa4c2456b468a0269cbe4b0284b7d7233d",
-        "finding": "The Rees monoid has the stated graded pieces, identifies their zeros, and its MProj is identified over the base with the glued blowup.",
-        "remaining": "The explicit graded isomorphism after localization, written in the construction, is not a separate theorem. The geometric comparison of the blowup with affine open restriction is proved.",
+        "finding": "The Rees monoid has the stated graded pieces, identifies their zeros, and its MProj is identified over the base with the glued blowup. The new localization isomorphism sends (az^n)/t^m to (a/t^m)z^n and preserves every homogeneous piece. The geometric comparison with restriction to affine opens was already proved.",
+        "remaining": null,
         "lean_source_sha256": {
-          "NagataVerification/Construction2_39MProj.lean": "62fda113b7663a95c75c5769d0a8ac782813d048cc14bf71d67f5b12fb41c5f2"
-        }
+          "NagataVerification/Construction2_39MProj.lean": "62fda113b7663a95c75c5769d0a8ac782813d048cc14bf71d67f5b12fb41c5f2",
+          "NagataVerification/Construction2_39Localization.lean": "f90530f7e457ee3d2cdeeeffe804b5ecce0d8130fa4547503023e0d6bd737ce1"
+        },
+        "formalization_update": "2026-12-14: missing assertions added and individually checked with Lean; researcher review remains pending."
       }
     },
     {
@@ -2190,18 +2215,21 @@
       "statement_sha256": "4d26646a9a42117e9fab5f8f538473810e29198fa69153affbad69e3d30ffec6",
       "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "content_sha256": "4d26646a9a42117e9fab5f8f538473810e29198fa69153affbad69e3d30ffec6",
-      "status": "partial",
+      "status": "formalized",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.affine_factors_open",
         "NagataVerification.PointedMonoidScheme.factor_through_open",
-        "NagataVerification.PointedMonoidScheme.HasValuativeExistence.baseChange"
+        "NagataVerification.PointedMonoidScheme.HasValuativeExistence.baseChange",
+        "NagataVerification.PointedMonoidScheme.valuativeExistence_iff_on_openCover",
+        "NagataVerification.PointedMonoidScheme.valuativeUniqueness_iff_on_openCover"
       ],
       "lean_sources": [
         "NagataVerification/PointedMonoidSchemes.lean",
-        "NagataVerification/Theorem3_15.lean"
+        "NagataVerification/Theorem3_15.lean",
+        "NagataVerification/Remark3_14.lean"
       ],
       "subject": "Valuative tests are local on the target",
-      "notes": "The key factorization through a target open containing the closed-point image is proved for any nonempty affine source.",
+      "notes": "Existence and uniqueness in the valuative criterion are equivalent to the corresponding conditions on every member of any specified target open cover, with arbitrary presentations of the pullback squares. The proof factors the valuation spectrum through an open containing its closed-point image.",
       "explicit_references": [
         "lemma:affine-unique-closed-point"
       ],
@@ -2212,12 +2240,14 @@
         "researcher_review": "pending",
         "source_sha256": "1197289f547192b5cec7b1c61ae7e28abf7ebddc56772fb94223587cb8b99ac1",
         "content_sha256": "4d26646a9a42117e9fab5f8f538473810e29198fa69153affbad69e3d30ffec6",
-        "finding": "The key factorization through a target open containing the closed-point image is proved for any nonempty affine source.",
-        "remaining": "The two equivalences expressing locality of valuative existence and uniqueness for an arbitrary target open cover are not packaged as Lean results.",
+        "finding": "Existence and uniqueness in the valuative criterion are equivalent to the corresponding conditions on every member of any specified target open cover, with arbitrary presentations of the pullback squares. The proof factors the valuation spectrum through an open containing its closed-point image.",
+        "remaining": null,
         "lean_source_sha256": {
           "NagataVerification/PointedMonoidSchemes.lean": "8cf5faf4f108cb0ca461e28751726586edf9ce4aceb16f87dbe1cf184edb7465",
-          "NagataVerification/Theorem3_15.lean": "10b3b74dab8c0ea682db625947c61acf33ac4f5f73c62d6695ac6e9ae4975bbe"
-        }
+          "NagataVerification/Theorem3_15.lean": "10b3b74dab8c0ea682db625947c61acf33ac4f5f73c62d6695ac6e9ae4975bbe",
+          "NagataVerification/Remark3_14.lean": "c21e508fcd7e9d69ab9e3679ae873931f46e3725f281cf0eec3bb2ce066bc638"
+        },
+        "formalization_update": "2026-12-14: missing assertions added and individually checked with Lean; researcher review remains pending."
       }
     },
     {
@@ -2488,17 +2518,20 @@
       "statement_sha256": "5d2fe9ac0d6ceba57e69e185527845b6fe3edd834826a2c08bcaee3033e35af0",
       "proof_sha256": "2e97df0ad4b26628fc0b92869b185861f043a972c82bb0df174fb0b2aed62103",
       "content_sha256": "d747b1e85fe8293076297319dbea904c10e64836f2249cf6251a26bf080f9579",
-      "status": "partial",
+      "status": "formalized",
       "lean_declarations": [
         "NagataVerification.ProjectiveSpace.affine_projective_compactification",
-        "NagataVerification.ProjectiveSpace.affine_mProj_compactification"
+        "NagataVerification.ProjectiveSpace.affine_mProj_compactification",
+        "NagataVerification.PointedMonoidScheme.isPullback_schematic_closure",
+        "NagataVerification.ProjectiveSpace.affine_projective_compactification_square"
       ],
       "lean_sources": [
         "NagataVerification/Proposition4_3Projective.lean",
-        "NagataVerification/ProjectiveCompactificationMProj.lean"
+        "NagataVerification/ProjectiveCompactificationMProj.lean",
+        "NagataVerification/Proposition4_3Square.lean"
       ],
       "subject": "Compactification of an affine source",
-      "notes": "The affine source has a schematically dense, quasi-compact open immersion into a closed subscheme of relative projective space, proper over the base.",
+      "notes": "The strengthened theorem returns the cartesian square, both closed immersions, the standard affine chart over the chosen affine base open, schematic density, quasi-compactness, and properness. The chart is identified by its image and its coordinate structure map.",
       "explicit_references": [
         "constr:projective-space",
         "constr:schematic-image",
@@ -2515,12 +2548,14 @@
         "researcher_review": "pending",
         "source_sha256": "1197289f547192b5cec7b1c61ae7e28abf7ebddc56772fb94223587cb8b99ac1",
         "content_sha256": "d747b1e85fe8293076297319dbea904c10e64836f2249cf6251a26bf080f9579",
-        "finding": "The affine source has a schematically dense, quasi-compact open immersion into a closed subscheme of relative projective space, proper over the base.",
-        "remaining": "The proof chooses a standard chart, but the exported theorem only returns an unspecified open chart. It does not expose the standard-chart identification or the cartesian-square assertion now included in the manuscript statement.",
+        "finding": "The strengthened theorem returns the cartesian square, both closed immersions, the standard affine chart over the chosen affine base open, schematic density, quasi-compactness, and properness. The chart is identified by its image and its coordinate structure map.",
+        "remaining": null,
         "lean_source_sha256": {
           "NagataVerification/Proposition4_3Projective.lean": "9afd0ec8274723158af62cbe2f08aabdc3561eb9978ea633771fe282db8c1619",
-          "NagataVerification/ProjectiveCompactificationMProj.lean": "e93215e2eecb161d6c8faa058ca70bd7722cf77aa6df5a274345e80bd4489525"
-        }
+          "NagataVerification/ProjectiveCompactificationMProj.lean": "e93215e2eecb161d6c8faa058ca70bd7722cf77aa6df5a274345e80bd4489525",
+          "NagataVerification/Proposition4_3Square.lean": "c38663869bbc38e1cc3cab1cc95adaba9b58a6c7ef0c5e651cc4f1b4737b803c"
+        },
+        "formalization_update": "2026-12-14: missing assertions added and individually checked with Lean; researcher review remains pending."
       }
     },
     {
@@ -2584,15 +2619,18 @@
       "statement_sha256": "87e17def369f5ff1d055ad89c652185713403639a4c2d94b4dcbb39fc07a340c",
       "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "content_sha256": "87e17def369f5ff1d055ad89c652185713403639a4c2d94b4dcbb39fc07a340c",
-      "status": "partial",
+      "status": "formalized",
       "lean_declarations": [
-        "NagataVerification.PointedMonoidScheme.IsModificationPreserving.proper_and_isoOver"
+        "NagataVerification.PointedMonoidScheme.IsModificationPreserving.proper_and_isoOver",
+        "NagataVerification.PointedMonoidScheme.emptyCenterBlowupCover_empty",
+        "NagataVerification.PointedMonoidScheme.modification_not_surjective"
       ],
       "lean_sources": [
-        "NagataVerification/Definition4_2.lean"
+        "NagataVerification/Definition4_2.lean",
+        "NagataVerification/Remark4_5.lean"
       ],
       "subject": "Properness of modifications",
-      "notes": "Every modification is proved proper and an isomorphism over the prescribed open.",
+      "notes": "Every modification is proper and an isomorphism over the prescribed open. The blowup of the zero ideal on a nonempty affine scheme is formally shown to be empty; it is a modification preserving the empty open and is not surjective.",
       "explicit_references": [
         "def:modification",
         "lemma:monoid-blowup-universal-property",
@@ -2605,11 +2643,13 @@
         "researcher_review": "pending",
         "source_sha256": "1197289f547192b5cec7b1c61ae7e28abf7ebddc56772fb94223587cb8b99ac1",
         "content_sha256": "87e17def369f5ff1d055ad89c652185713403639a4c2d94b4dcbb39fc07a340c",
-        "finding": "Every modification is proved proper and an isomorphism over the prescribed open.",
-        "remaining": "The observation that such a modification need not be surjective is not accompanied by a formal counterexample.",
+        "finding": "Every modification is proper and an isomorphism over the prescribed open. The blowup of the zero ideal on a nonempty affine scheme is formally shown to be empty; it is a modification preserving the empty open and is not surjective.",
+        "remaining": null,
         "lean_source_sha256": {
-          "NagataVerification/Definition4_2.lean": "b0c5d7b38785a3619bcc043ab7becebeb4808681f553fd5c03c07fc798bc1650"
-        }
+          "NagataVerification/Definition4_2.lean": "b0c5d7b38785a3619bcc043ab7becebeb4808681f553fd5c03c07fc798bc1650",
+          "NagataVerification/Remark4_5.lean": "3bff1092d8a6c10ee064a337ada843f63cea524d523efaa6d4ea6ae422f3a256"
+        },
+        "formalization_update": "2026-12-14: missing assertions added and individually checked with Lean; researcher review remains pending."
       }
     },
     {
