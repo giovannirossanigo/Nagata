@@ -1,4 +1,4 @@
-import NagataVerification.Definition2_25MProj
+import NagataVerification.Construction2_35MProj
 
 set_option linter.style.header false
 set_option backward.isDefEq.respectTransparency false

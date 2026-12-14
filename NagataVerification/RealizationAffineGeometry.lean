@@ -1,5 +1,5 @@
-import NagataVerification.Proposition2_17
-import NagataVerification.Lemma2_12
+import NagataVerification.Proposition3_8
+import NagataVerification.Lemma2_23
 import Mathlib.AlgebraicGeometry.Gluing
 import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 

@@ -1,4 +1,4 @@
-import NagataVerification.Proposition2_17
+import NagataVerification.Proposition3_8
 import Mathlib.AlgebraicGeometry.Pullbacks
 import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 import Mathlib.AlgebraicGeometry.Morphisms.Separated

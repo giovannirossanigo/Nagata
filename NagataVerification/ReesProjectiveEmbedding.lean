@@ -1,4 +1,4 @@
-import NagataVerification.Definition2_26MProj
+import NagataVerification.Construction2_39MProj
 import NagataVerification.GradedProjectiveQuotientOver
 import NagataVerification.ProjectiveCompactificationMProj
 

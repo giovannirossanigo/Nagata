@@ -1,7 +1,7 @@
-import NagataVerification.Construction2_20
-import NagataVerification.Theorem3_6
-import NagataVerification.Lemma2_12
-import NagataVerification.Notation2_14
+import NagataVerification.Construction2_30
+import NagataVerification.Theorem3_15
+import NagataVerification.Lemma2_23
+import NagataVerification.Notation2_38
 
 set_option linter.style.header false
 
@@ -2289,7 +2289,7 @@ open PointedMonoidScheme CategoryTheory Limits
 universe u
 variable {Y : PointedMonoidScheme.{u}} {I : IdealSheaf Y} (D : AffineBlowupCover I)
 
-/-- The finite affine presentation hypothesis gives finite type in the sense of Definition 3.3. -/
+/-- The finite affine presentation hypothesis gives finite type in the sense of Definition 3.7. -/
 theorem ofFiniteType (hfin : ∀ i, (D.generators i).Finite) : OfFiniteType D.blowupMap :=
   ⟨D.locally_finiteType hfin, D.isCompact_preimage hfin⟩
 

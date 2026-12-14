@@ -1,6 +1,6 @@
 import NagataVerification.MonoidGrading
-import NagataVerification.Proposition3_8
-import NagataVerification.Construction2_20Gluing
+import NagataVerification.Proposition3_10
+import NagataVerification.Construction2_30Gluing
 
 set_option linter.style.header false
 

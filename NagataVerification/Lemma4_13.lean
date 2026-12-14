@@ -1,314 +1,224 @@
-import NagataVerification.Definition4_2
-import NagataVerification.Construction2_20Localization
-import NagataVerification.Construction2_20Gluing
+import NagataVerification.Corollary4_10Extension
+import NagataVerification.Remark3_11
+import NagataVerification.Proposition4_3Boundary
 
 set_option linter.style.header false
-
-/-! # Lemma 4.13 — affine charts of a strict transform under a Rees blowup
-
-STATUS: The base-changed Rees charts admit the prescribed coordinate
-quotients, and the resulting closed immersions realize the indicated
-schematic images. Schematic density persists up a finite tower preserving
-the open. The comparison from the blowup of an extended family to the
-base-changed original blowup is a closed immersion over arbitrary affines.
-Global descent is in Lemma4_13Global.
--/
-
-namespace NagataVerification.PointedMonoidScheme
-
-open CategoryTheory Limits AlgebraicGeometry PointedMonoidSpectrum
-universe u
-variable {A B : Type u} [CommMonoidWithZero A] [CommMonoidWithZero B]
-
-private abbrev chart (S : Set A) (a : S) :=
-  blowupChart (Localization.Away.monoidOf (a : A)) ⟨a, Submonoid.mem_powers _⟩ S
-
-private abbrev coeff (S : Set A) (a : S) :=
-  blowupChartCoefficientMap (Localization.Away.monoidOf (a : A)) ⟨a, Submonoid.mem_powers _⟩ S
-
-private abbrev imageIndex (k : A →*₀ B) {S : Set A} (a : S) : k '' S := ⟨k a, a, a.property, rfl⟩
-
-/-- The canonical map from the base change of a Rees chart to the chart of the
-extended ideal is surjective on coordinates, even in the presence of zero divisors. -/
-theorem exists_surjective_blowupChart_baseChange (k : A →*₀ B) (S : Set A) (a : S) :
-    ∃ q : pointedPushout k (coeff S a) →*₀ chart (k '' S) (imageIndex k a),
-      Function.Surjective q ∧ q.comp (pointedPushoutInl _ _) = coeff (k '' S) (imageIndex k a) ∧
-      ∀ t : S, q (pointedPushoutInr _ _ (blowupChartRatio S a t)) =
-        blowupChartRatio (k '' S) (imageIndex k a) (imageIndex k t) := by
-  let T := k '' S
-  let b := imageIndex k a
-  let c := coeff T b
-  have reg : IsLeftRegular (c (k a)) :=
-    fun _ _ h => blowupChart_generator_cancellable _ _ _ _ _ h
-  have dvd (x : A) (hx : x ∈ S) : c (k a) ∣ c (k x) :=
-    ⟨blowupChartRatio T b (imageIndex k ⟨x, hx⟩),
-      (blowupChartRatio_spec T b (imageIndex k (⟨x, hx⟩ : S))).symm⟩
-  obtain ⟨v, hv, _⟩ :=
-    blowupChart_existsUnique_lift (a : A) (Localization.Away.monoidOf (a : A)) S (c.comp k) reg dvd
-  let q := pointedPushoutDesc k (coeff S a) c v hv.symm
-  have ql : q.comp (pointedPushoutInl k (coeff S a)) = c := pointedPushoutDesc_inl _ _ _ _ _
-  have qr : q.comp (pointedPushoutInr k (coeff S a)) = v := pointedPushoutDesc_inr _ _ _ _ _
-  have hrat (t : S) : q (pointedPushoutInr _ _ (blowupChartRatio S a t)) =
-      blowupChartRatio T b (imageIndex k t) := by
-    apply (DFunLike.congr_fun qr (blowupChartRatio S a t)).trans
-    apply reg
-    change c (k a) * v (blowupChartRatio S a t) = c (k a) * blowupChartRatio T b (imageIndex k t)
-    rw [blowupChartRatio_spec T b (imageIndex k t),
-      ← show v (coeff S a a) = c (k a) from DFunLike.congr_fun hv (a : A),
-      ← map_mul, blowupChartRatio_spec]
-    exact DFunLike.congr_fun hv (t : A)
-  refine ⟨q, ?_, ql, hrat⟩
-  apply (MonoidHom.mrange_eq_top (f := q.toMonoidHom)).mp
-  apply top_unique
-  rw [← blowupChart_generators T b]
-  apply Submonoid.closure_le.mpr
-  rintro x (⟨z, rfl⟩ | ⟨t, rfl⟩)
-  · exact ⟨_, DFunLike.congr_fun ql z⟩
-  · obtain ⟨z, hz, eq⟩ := t.property
-    have id : imageIndex k (⟨z, hz⟩ : S) = t := Subtype.ext eq
-    exact ⟨pointedPushoutInr k (coeff S a) (blowupChartRatio S a ⟨z, hz⟩), id ▸ hrat ⟨z, hz⟩⟩
-
-/-- Inclusion of the Rees fraction chart in its ambient principal localization. -/
-def blowupChartInLocalization (S : Set A) (a : S) : chart S a →*₀ Localization.Away (a : A) where
-  toFun := Subtype.val
-  map_zero' := rfl
-  map_one' := rfl
-  map_mul' _ _ := rfl
-
-/-- An injective map of affine coordinate monoids induces an injection on
-sections over every open of the target affine scheme. -/
-theorem injectiveOnSections_affineMap_of_injective (f : A →*₀ B) (hf : Function.Injective f) :
-    InjectiveOnSections (affineMap f) := by
-  apply injectiveOnSections_of_injective_globalCoefficients (affineMap f)
-    (affineSpectrum_isCompact (B := B))
-  intro x y eq
-  apply hf
-  apply coefficientSection_top_bijective.injective
-  exact (affineSectionMap_coefficient f ⊤ x).symm.trans
-    (eq.trans (affineSectionMap_coefficient f ⊤ y))
-
-/-- The image of a schematically dominant test over B[(k a)⁻¹] in the
-base-changed blowup chart is exactly the chart of the blowup on B. -/
-theorem schematicImage_blowupChart_baseChange (k : A →*₀ B) (S : Set A) (a : S)
-    {W : PointedMonoidScheme.{u}} (w : W ⟶ affine (Localization.Away (k a)))
-    (hw : InjectiveOnSections w) :
-    ∃ (q : pointedPushout k (coeff S a) →*₀ chart (k '' S) (imageIndex k a))
-      (l : W ⟶ affine (chart (k '' S) (imageIndex k a))),
-      Function.Surjective q ∧ q.comp (pointedPushoutInl _ _) = coeff (k '' S) (imageIndex k a) ∧
-      (∀ t : S, q (pointedPushoutInr _ _ (blowupChartRatio S a t)) =
-        blowupChartRatio (k '' S) (imageIndex k a) (imageIndex k t)) ∧
-      l = w ≫ affineMap (blowupChartInLocalization (k '' S) (imageIndex k a)) ∧
-      IsSchematicImage (l ≫ affineMap q) l (affineMap q) := by
-  obtain ⟨q, hq, over, ratios⟩ := exists_surjective_blowupChart_baseChange k S a
-  let inc := blowupChartInLocalization (k '' S) (imageIndex k a)
-  have dense := hw.comp (injectiveOnSections_affineMap_of_injective inc Subtype.val_injective)
-  exact ⟨q, _, hq, over, ratios, rfl,
-    dense.isSchematicImage (affineMap q) (affineMap_isClosedImmersion q hq)⟩
-
-private theorem dense_lift_from_charts {U X Y : PointedMonoidScheme.{u}} (f : X ⟶ Y)
-    (o : U ⟶ Y) (j : U ⟶ X) (above : IsPullback j (𝟙 _) f o) (dense : InjectiveOnSections o)
-    {ι : Type u} {V K : ι → PointedMonoidScheme.{u}} (v : ∀ i, V i ⟶ X)
-    [hv : ∀ i, SheafedSpace.IsOpenImmersion (v i).val]
-    (cover : ∀ x : X.toSheafedSpace, ∃ i, x ∈ Set.range (v i).val.hom.base)
-    (s : ∀ i, K i ⟶ V i) (hs : ∀ i, InjectiveOnSections (s i))
-    (hopen : ∀ i, SheafedSpace.IsOpenImmersion (s i ≫ v i ≫ f).val) : InjectiveOnSections j := by
-  let d := fun i => s i ≫ v i ≫ f
-  have (i : ι) : SheafedSpace.IsOpenImmersion (d i).val := hopen i
-  let a := fun i => openBaseChangeFst o (d i)
-  let b := fun i => openBaseChangeSnd o (d i)
-  have square i : IsPullback (a i) (b i) o (d i) := openBaseChange_isPullback o (d i)
-  apply injectiveOnSections_of_open_cover j v cover a (fun i => b i ≫ s i) _
-    (fun i => (dense.restrict_open (square i)).comp (hs i))
-  intro i
-  have e : ((b i ≫ s i) ≫ v i) ≫ f = a i ≫ o := by
-    simpa only [d, Category.assoc] using (square i).w.symm
-  obtain ⟨r, rj, ra⟩ := above.exists_lift _ _ e
-  rw [Category.comp_id] at ra
-  exact ra ▸ rj
-
-/-- A schematically dense open that lifts isomorphically through a Rees
-blowup remains schematically dense there. On every chart the localization
-at its distinguished coefficient embeds the chart coordinates. -/
-theorem injectiveOnSections_blowup {U Y : PointedMonoidScheme.{u}} {I : IdealSheaf Y}
-    (D : AffineBlowupCover I) (o : U ⟶ Y) (j : U ⟶ D.blowup)
-    (above : IsPullback j (𝟙 _) D.blowupMap o) (dense : InjectiveOnSections o) :
-    InjectiveOnSections j := by
-  let ι := Σ i : D.index, D.generators i
-  let v := fun ij : ι => affineBaseBlowupChart (D.generators ij.1) ij.2 ≫ D.inclusion ij.1
-  have (ij : ι) : SheafedSpace.IsOpenImmersion (v ij).val :=
-    inferInstanceAs (SheafedSpace.IsOpenImmersion
-      ((affineBaseBlowupChart _ _).val ≫ (D.inclusion ij.1).val))
-  have cover (x : D.blowup.toSheafedSpace) : ∃ ij, x ∈ Set.range (v ij).val.hom.base := by
-    obtain ⟨i, p, ep⟩ := D.inclusion_covers x
-    obtain ⟨a, t, et⟩ := affineBaseBlowupChart_cover (D.generators i) p
-    exact ⟨⟨i, a⟩, t,(congrArg (D.inclusion i).val.hom.base et).trans ep⟩
-  let s := fun ij : ι => affineMap (blowupChartInLocalization (D.generators ij.1) ij.2)
-  apply dense_lift_from_charts D.blowupMap o j above dense v cover s
-    (fun _ => injectiveOnSections_affineMap_of_injective _ Subtype.val_injective)
-  intro ⟨i, a⟩
-  let t := MonoidWithZeroHom.ofClass (Localization.Away.monoidOf (a : D.coord i))
-  have eq : s ⟨i, a⟩ ≫ v ⟨i, a⟩ ≫ D.blowupMap = affineMap t ≫ D.incl i := by
-    change s ⟨i, a⟩ ≫ (affineBaseBlowupChart _ a ≫ D.inclusion i) ≫ D.blowupMap = _
-    rw [Category.assoc, D.inclusion_over]
-    change s ⟨i, a⟩ ≫ affineBaseBlowupChart _ a ≫ affineBaseBlowupMap _ ≫ D.incl i = _
-    rw [← Category.assoc, ← Category.assoc]
-    exact congrArg (· ≫ D.incl i) (affineBaseBlowupPrincipalSection_over (D.generators i) a)
-  rw [eq]
-  have : SheafedSpace.IsOpenImmersion (affineMap t).val :=
-    principalLocalization_isOpenImmersion _ (Localization.Away.monoidOf (a : D.coord i))
-  exact inferInstanceAs (SheafedSpace.IsOpenImmersion ((affineMap t).val ≫ (D.incl i).val))
-
-/-- A schematically dense open stays schematically dense after every finite
-tower of blowups used in Lemma 4.13. -/
-theorem IsModificationPreserving.exists_schematicallyDense_lift {Y Z : PointedMonoidScheme.{u}}
-    {W : TopologicalSpace.Opens Y.toSheafedSpace} {p : Z ⟶ Y} (h : IsModificationPreserving W p)
-    (dense : InjectiveOnSections (Y.ofRestrict W)) :
-    ∃ j : Y.restrict W ⟶ Z, IsPullback j (𝟙 _) p (Y.ofRestrict W) ∧ IsSchematicallyDense j := by
-  induction h with
-  | id => exact ⟨_, IsPullback.id_vert _, ⟨ofRestrict_isOpenImmersion Y W, dense⟩⟩
-  | @blowup T q prev I D fin unit ih =>
-    obtain ⟨j, sq, hj⟩ := ih
-    have : SheafedSpace.IsOpenImmersion j.val := hj.1
-    have sub : Set.range j.val.hom.base ⊆ I.unitLocus := by
-      rw [(openPullback_properties sq).2]
-      rintro z ⟨w, hw⟩
-      apply unit
-      change q.val.hom.base z ∈ W
-      exact hw ▸ w.property
-    obtain ⟨k, above⟩ :=
-      D.isPullback_of_invertible j (I.isInvertible_extend_of_range_unitLocus j sub)
-    exact ⟨k, by simpa only [Category.id_comp] using above.paste_vert sq,
-      (openPullback_properties above).1, injectiveOnSections_blowup D j k above hj.2⟩
-  | @iso T P q prev e ih =>
-    obtain ⟨j, sq, hj⟩ := ih
-    have step : IsPullback (j ≫ e.inv) (𝟙 _) e.hom j := by
-      apply IsPullback.of_vert_isIso
-      constructor
-      simp
-    have : SheafedSpace.IsOpenImmersion j.val := hj.1
-    exact ⟨j ≫ e.inv, by simpa only [Category.id_comp] using step.paste_vert sq,
-      (openPullback_properties step).1, hj.2.comp (injectiveOnSections_of_isIso e.inv)⟩
-
 set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
 
-private theorem chart_affineMap_comp {C : Type u} [CommMonoidWithZero C]
-    (k : A →*₀ B) (l : B →*₀ C) : affineMap (l.comp k) = affineMap l ≫ affineMap k :=
-  Subtype.ext (affineSheafedSpaceMap_comp _ _)
+/-! # Lemma 4.13 — valuation squares starting in the boundary complement -/
 
-private noncomputable def chartQuotient (k : A →*₀ B) (S : Set A) (a : S) :
-    pointedPushout k (coeff S a) →*₀ chart (k '' S) (imageIndex k a) :=
-  (exists_surjective_blowupChart_baseChange k S a).choose
+namespace NagataVerification.PointedMonoidScheme
 
-private theorem chartQuotient_coeff (k : A →*₀ B) (S : Set A) (a : S) :
-    (chartQuotient k S a).comp (pointedPushoutInl k (coeff S a)) =
-      coeff (k '' S) (imageIndex k a) :=
-  (exists_surjective_blowupChart_baseChange k S a).choose_spec.2.1
+open AlgebraicGeometry CategoryTheory Limits TopologicalSpace PointedMonoidSpectrum
+universe u
+variable {S Y C H X : PointedMonoidScheme.{u}}
 
-private noncomputable abbrev chartTransport (k : A →*₀ B) (S : Set A) (a : S) :=
-  (chartQuotient k S a).comp (pointedPushoutInr k (coeff S a))
+/-- The restricted existence test asks for a lift when the generic arrow
+lands in the specified open of the source. -/
+def HasValuativeExistenceOn (f : Y ⟶ S) (U : Opens Y.toSheafedSpace) : Prop :=
+  ∀ (R K : Type u) [CommMonoidWithZero R] [CommGroupWithZero K]
+    (e : R →*₀ K), IsValuationIn e → ∀ (b : affine R ⟶ S) (a : affine K ⟶ Y),
+    a.val.hom.base maximalPoint ∈ U → a ≫ f = affineMap e ≫ b →
+      ∃ l : affine R ⟶ Y, l ≫ f = b ∧ affineMap e ≫ l = a
 
-private theorem chartTransport_over (k : A →*₀ B) (S : Set A) (a : S) :
-    (chartTransport k S a).comp (coeff S a) = (coeff (k '' S) (imageIndex k a)).comp k := by
-  rw [← chartQuotient_coeff k S a, chartTransport, MonoidWithZeroHom.comp_assoc,
-    ← pointedPushout_comm, MonoidWithZeroHom.comp_assoc]
+theorem HasValuativeExistence.onOpen {f : Y ⟶ S} (h : HasValuativeExistence f)
+    (U : Opens Y.toSheafedSpace) : HasValuativeExistenceOn f U :=
+  fun R K _ _ e hv b a _ w => h R K e hv b a w
 
-private theorem chartTransport_ratio (k : A →*₀ B) (S : Set A) (a t : S) :
-    chartTransport k S a (blowupChartRatio S a t) =
-      blowupChartRatio (k '' S) (imageIndex k a) (imageIndex k t) :=
-  (exists_surjective_blowupChart_baseChange k S a).choose_spec.2.2 t
+namespace CongruencePoint
 
-private theorem chartTransport_map (k : A →*₀ B) (S : Set A) (a : S) :
-    affineBaseBlowupChart (k '' S) (imageIndex k a) ≫ affineBaseBlowupMapOfImage S k =
-      affineMap (chartTransport k S a) ≫ affineBaseBlowupChart S a := by
-  let T := k '' S
-  let b := imageIndex k a
-  let c := coeff T b
-  let φ := c.comp k
-  have reg : IsLeftRegular (φ a) :=
-    fun _ _ H => blowupChart_generator_cancellable _ _ _ _ _ H
-  have dvd (s : A) (hs : s ∈ S) : φ a ∣ φ s :=
-    ⟨blowupChartRatio T b (imageIndex k ⟨s, hs⟩),
-      (blowupChartRatio_spec T b (imageIndex k (⟨s, hs⟩ : S))).symm⟩
-  apply (affineBaseBlowup_existsUnique_lift S a φ reg dvd).unique
-  · rw [Category.assoc, affineBaseBlowupMapOfImage_over,
-      ← Category.assoc, affineBaseBlowupChart_over]
-    exact (chart_affineMap_comp k c).symm
-  · rw [Category.assoc, affineBaseBlowupChart_over, ← chart_affineMap_comp, chartTransport_over]
+/-- A specialization of global congruence points is represented in an affine
+neighborhood of its target by a valuation monoid. The generic ordinary point
+and the special congruence point have the indicated images. -/
+theorem exists_valuation_of_specializes {x y : CongruencePoint C} (spec : x ⤳ y) :
+    ∃ (K : Type u) (_ : CommGroupWithZero K) (V : ValuationSubmonoid K)
+      (a : affine K ⟶ C) (b : affine V.carrier ⟶ C) (s : CongruencePoint (affine V.carrier)),
+      affineMap V.inclusion ≫ b = a ∧ a.val.hom.base maximalPoint = x.point ∧ map b s = y := by
+  obtain ⟨A, j, hj, hy⟩ := exists_affineChart C y.point
+  have yr : y ∈ Set.range (map j) := by rw [range_map_openImmersion]; exact hy
+  obtain ⟨y', rfl⟩ := yr
+  have xr := (specializes_iff_forall_open.mp spec) _ (isOpenEmbedding_map j).isOpen_range
+    (Set.mem_range_self y')
+  obtain ⟨x', rfl⟩ := xr
+  have localSpec := (isOpenEmbedding_map j).isInducing.specializes_iff.mp spec
+  let c := toAffine x'
+  have : Nontrivial c.relation.Quotient := c.quotient_cancellative.1
+  have : IsCancelMulZero c.relation.Quotient := c.quotient_cancellative.2
+  let K := PointedFractionGroup c.relation.Quotient
+  let k := (pointedFractionGroupMap c.relation.Quotient).comp (congruenceQuotientMap c.relation)
+  have ker (a b : A) : k a = k b ↔ c.relation a b :=
+    (pointedFractionGroupMap_injective _).eq_iff.trans (congruenceQuotientMap_eq_iff _ a b)
+  have spec' := localSpec.map (continuous_toAffine (A := A))
+  rw [PrimeCongruence.specializes_iff] at spec'
+  obtain ⟨V, v, s, hv, hs, _⟩ := exists_valuation_realizing_specialization k (toAffine y')
+    (fun a b eq => spec' ((ker a b).mp eq))
+  let z := (affineHomeomorph (A := V.carrier)).symm s
+  have sy : map (affineMap v) z = y' := by
+    apply toAffine_bijective.1
+    exact (toAffine_map v z).trans
+      ((congrArg (PrimeCongruence.comap v) (affineHomeomorph.apply_symm_apply s)).trans hs)
+  have sx : (affineMap k).val.hom.base maximalPoint = x'.point := by
+    rw [← nullIdeal_toAffine x']
+    apply PointedMonoidSpectrum.ext
+    apply SetLike.ext
+    intro t
+    change ¬ IsUnit (k t) ↔ c.relation t 0
+    rw [isUnit_iff_ne_zero, not_not, ← ker, map_zero]
+  have av : affineMap V.inclusion ≫ affineMap v = affineMap k :=
+    (Subtype.ext (affineSheafedSpaceMap_comp v V.inclusion)).symm.trans (congrArg affineMap hv)
+  refine ⟨K, inferInstance, V, affineMap k ≫ j, affineMap v ≫ j, z, ?_, ?_, ?_⟩
+  · rw [← Category.assoc, av]
+  · exact congrArg j.val.hom.base sx
+  · rw [map_comp, sy]
 
-private theorem away_range {M : Type u} [CommMonoidWithZero M] (z : M) :
-    Set.range (affineMap (MonoidWithZeroHom.ofClass (Localization.Away.monoidOf z))).val.hom.base =
-      basicOpen z := principalLocalization_range z (Localization.Away.monoidOf z)
+end CongruencePoint
 
-private theorem chart_overlap_range (S : Set A) (a t : S) :
-    (affineBaseBlowupChart S a).val.hom.base ⁻¹'
-      Set.range (affineBaseBlowupChart S t).val.hom.base = basicOpen (blowupChartRatio S a t) := by
-  have h := @openPullback_properties _ _ _ _ _ (affineBaseBlowupChart S t) _ _
-    (affineBaseBlowupChart_isOpenImmersion S t) (blowupChart_isPullback_overlap S a t)
-  exact h.2.symm.trans (away_range (blowupChartRatio S a t))
+open CongruencePoint
 
-private theorem chartTransport_range (k : A →*₀ B) (S : Set A) (a : S) :
-    Set.range (affineBaseBlowupChart (k '' S) (imageIndex k a)).val.hom.base =
-      (affineBaseBlowupMapOfImage S k).val.hom.base ⁻¹'
-        Set.range (affineBaseBlowupChart S a).val.hom.base := by
-  ext x
-  obtain ⟨b', p, rfl⟩ := affineBaseBlowupChart_cover (k '' S) x
-  obtain ⟨t, ht, eq⟩ := b'.property
-  let i : S := ⟨t, ht⟩
-  have bi : b' = imageIndex k i := Subtype.ext eq.symm
-  subst b'
-  have h := congrArg (fun f => f.val.hom.base p) (chartTransport_map k S i)
-  change p ∈ (affineBaseBlowupChart _ _).val.hom.base ⁻¹' Set.range _ ↔
-    ((affineBaseBlowupChart _ _ ≫ affineBaseBlowupMapOfImage S k).val.hom.base p) ∈ Set.range _
-  rw [h, chart_overlap_range]
-  change p ∈ basicOpen _ ↔ (affineMap (chartTransport k S i)).val.hom.base p ∈
-    (affineBaseBlowupChart S i).val.hom.base ⁻¹' Set.range (affineBaseBlowupChart S a).val.hom.base
-  rw [chart_overlap_range]
-  change _ ∉ p.asIdeal ↔ chartTransport k S i (blowupChartRatio S i a) ∉ p.asIdeal
-  rw [chartTransport_ratio]
+/-- A proper map from an open of a separated model fills the whole model if
+every congruence point specializes from that open along a generic point
+for which the original restricted valuative test supplies an extension. -/
+theorem isIso_of_generalizations_and_valuative_lifts {f : Y ⟶ S}
+    (U : Opens Y.toSheafedSpace) (h : HasValuativeExistenceOn f U)
+    (o : H ⟶ C) [ho : SheafedSpace.IsOpenImmersion o.val] (p : H ⟶ Y)
+    (hp : IsProper p) (g : C ⟶ S) (hg : IsSeparated g) (over : o ≫ g = p ≫ f)
+    (generizes : ∀ y : CongruencePoint C, ∃ x : CongruencePoint H,
+      (map p x).point ∈ U ∧ map o x ⤳ y) : IsIso o := by
+  have surj : Function.Surjective o.val.hom.base := by
+    intro y
+    obtain ⟨x, hx, spec⟩ := generizes (ofPoint y)
+    obtain ⟨K, instK, V, a, b, z, w, gen, spec'⟩ := exists_valuation_of_specializes spec
+    have hit : a.val.hom.base maximalPoint ∈ Set.range o.val.hom.base := gen ▸ ⟨x.point, rfl⟩
+    obtain ⟨a', ea⟩ := affine_factors_open a o hit
+    have ap : a'.val.hom.base maximalPoint = x.point :=
+      ho.base_open.injective ((congrArg (fun m => m.val.hom.base maximalPoint) ea).trans gen)
+    have au : (a' ≫ p).val.hom.base maximalPoint ∈ U := by
+      exact (congrArg p.val.hom.base ap).symm ▸ hx
+    have triangle : (a' ≫ p) ≫ f = affineMap V.inclusion ≫ b ≫ g := by
+      rw [Category.assoc, ← over, ← Category.assoc, ea, ← w, Category.assoc]
+    obtain ⟨q, qf, eq⟩ := h V.carrier K V.inclusion V.isValuationIn (b ≫ g) (a' ≫ p) au triangle
+    obtain ⟨r, rp, er⟩ := hp.2.2.hasValuativeExistence _ _ V.inclusion V.isValuationIn q a' eq.symm
+    have rb : r ≫ o = b := hg.hasValuativeUniqueness _ _ V.inclusion V.isValuationIn _ _
+      (by rw [Category.assoc, over, ← Category.assoc, rp, qf])
+      (by rw [← Category.assoc, er, ea, w])
+    exact ⟨r.val.hom.base z.point, (congrArg (fun m => m.val.hom.base z.point) rb).trans
+      (congrArg CongruencePoint.point spec')⟩
+  have : Epi o.val.hom.base := (TopCat.epi_iff_surjective _).mpr surj
+  have : IsIso o.val := SheafedSpace.IsOpenImmersion.to_iso o.val
+  let e := isoOfSheafedSpaceIso (X := H) (Y := C) (asIso o.val)
+  have eq : e.hom = o := Subtype.ext rfl
+  rw [← eq]
+  infer_instance
 
-/-- The blowup of an extended generating family is a closed subscheme of
-the base change of the original blowup, for an arbitrary map of affines. -/
-theorem affineBaseBlowup_isClosedImmersion_baseChange (k : A →*₀ B) (S : Set A) :
-    IsClosedImmersion (pullback.lift (affineBaseBlowupMap (k '' S))
-      (affineBaseBlowupMapOfImage S k) (affineBaseBlowupMapOfImage_over S k).symm) := by
-  let p := affineBaseBlowupMap S
-  let p' := affineBaseBlowupMap (k '' S)
-  let v := affineBaseBlowupMapOfImage S k
-  let sq := IsPullback.of_hasPullback (affineMap k) p
-  let l := pullback.lift p' v (affineBaseBlowupMapOfImage_over S k).symm
-  have lf : l ≫ pullback.fst _ p = p' := pullback.lift_fst _ _ _
-  have ls : l ≫ pullback.snd _ p = v := pullback.lift_snd _ _ _
-  apply IsClosedImmersion.of_targetOpenCover (f := l)
-  intro z
-  obtain ⟨a, x, hx⟩ := affineBaseBlowupChart_cover S ((pullback.snd (affineMap k) p).val.hom.base z)
-  let i := affineBaseBlowupChart S a
-  let i' := affineBaseBlowupChart (k '' S) (imageIndex k a)
-  let f := affineMap (pointedPushoutInl k (coeff S a))
-  let g := affineMap (pointedPushoutInr k (coeff S a))
-  let q := chartQuotient k S a
-  have hfg : f ≫ affineMap k = (g ≫ i) ≫ p := by
-    rw [Category.assoc, affineBaseBlowupChart_over]
-    exact (affine_pushout_isPullback k (coeff S a)).w
-  let m := sq.lift f (g ≫ i) hfg
-  have mf : m ≫ pullback.fst _ p = f := sq.lift_fst _ _ _
-  have ms : m ≫ pullback.snd _ p = g ≫ i := sq.lift_snd _ _ _
-  have big : IsPullback (m ≫ pullback.fst _ p) g (affineMap k) (i ≫ p) := by
-    rw [mf, affineBaseBlowupChart_over]
-    exact affine_pushout_isPullback k (coeff S a)
-  have middle := big.of_right ms sq
-  obtain ⟨hm, rm⟩ := openPullback_properties middle
-  have cc : i' ≫ l = affineMap q ≫ m := sq.hom_ext (by
-    rw [Category.assoc, lf, Category.assoc, mf, affineBaseBlowupChart_over,
-      ← chart_affineMap_comp, chartQuotient_coeff]) (by
-    rw [Category.assoc, ls, Category.assoc, ms, ← Category.assoc, ← chart_affineMap_comp]
-    exact chartTransport_map k S a)
-  have rr : Set.range i'.val.hom.base = l.val.hom.base ⁻¹' Set.range m.val.hom.base := by
-    rw [rm]
-    change Set.range i'.val.hom.base = (l ≫ pullback.snd _ p).val.hom.base ⁻¹' _
-    rw [ls]
-    exact chartTransport_range k S a
-  exact ⟨_, _, m, i', affineMap q, hm, rm.symm ▸ ⟨x, hx⟩, isPullback_of_open_range cc rr,
-    affineMap_isClosedImmersion q (exists_surjective_blowupChart_baseChange k S a).choose_spec.1⟩
+/-- Filling a proper model of a chart. The open common to the two models
+has cancellable boundary on the proper side, while the given open in the
+target has cancellable boundary along the chart. -/
+theorem isIso_of_cancellable_boundary_and_proper_extension {f : Y ⟶ S}
+    (U : Opens Y.toSheafedSpace) (boundary : HasCancellableBoundary Y U)
+    (h : HasValuativeExistenceOn f U)
+    (a : X ⟶ Y) [SheafedSpace.IsOpenImmersion a.val]
+    (j : X ⟶ H) (o : H ⟶ C) [SheafedSpace.IsOpenImmersion o.val]
+    (p : H ⟶ Y) (hp : IsProper p) (g : C ⟶ S) (hg : IsSeparated g)
+    (over : o ≫ g = p ≫ f) (jp : j ≫ p = a)
+    [jo : SheafedSpace.IsOpenImmersion (j ≫ o).val]
+    (bh : HasCancellableBoundary C ⟨_, jo.base_open.isOpen_range⟩) : IsIso o := by
+  apply isIso_of_generalizations_and_valuative_lifts U h o p hp g hg over
+  intro y
+  obtain ⟨q, hq, spec⟩ := bh.exists_generalization y
+  have rq : q ∈ Set.range (map (j ≫ o)) := by
+    rw [range_map_openImmersion]
+    exact hq
+  obtain ⟨z, rfl⟩ := rq
+  obtain ⟨z', hz', zz⟩ := (boundary.extend_open a).exists_generalization z
+  have hit : (map p (map j z')).point ∈ U := by
+    rw [← map_comp, jp]
+    exact hz'
+  refine ⟨map j z', hit, ?_⟩
+  rw [← map_comp]
+  exact (zz.map (continuous_map (j ≫ o))).trans spec
+
+/-- A cover by charts that extend through proper schemes over the base
+suffices for the full valuative existence criterion. -/
+theorem valuativeExistence_of_chart_extensions (f : Y ⟶ S)
+    (localExt : ∀ y : Y.toSheafedSpace, ∃ (X C : PointedMonoidScheme.{u})
+      (i : X ⟶ Y) (j : X ⟶ C) (p : C ⟶ Y),
+      SheafedSpace.IsOpenImmersion i.val ∧ y ∈ Set.range i.val.hom.base ∧
+      j ≫ p = i ∧ IsProper (p ≫ f)) : HasValuativeExistence f := by
+  intro R K _ _ e hv b a w
+  obtain ⟨X, C, i, j, p, hi, hit, ji, proper⟩ := localExt (a.val.hom.base maximalPoint)
+  obtain ⟨a', ea⟩ := affine_factors_open a i hit
+  have triangle : (a' ≫ j) ≫ (p ≫ f) = affineMap e ≫ b := by
+    rw [Category.assoc, ← Category.assoc j p, ji, ← Category.assoc, ea, w]
+  obtain ⟨r, rf, er⟩ := proper.2.2.hasValuativeExistence _ _ e hv b (a' ≫ j) triangle
+  exact ⟨r ≫ p, by rw [Category.assoc, rf], by rw [← Category.assoc, er, Category.assoc, ji, ea]⟩
+
+/-- A modification extending an affine chart yields a model proper over the
+base on which the chart has the prescribed map to the original source. -/
+theorem exists_proper_chart_model_of_modification
+    {A : Type u} [CommMonoidWithZero A] {H C C' Y S : PointedMonoidScheme.{u}}
+    {f : Y ⟶ S} (U : Opens Y.toSheafedSpace) (boundary : HasCancellableBoundary Y U)
+    (test : HasValuativeExistenceOn f U)
+    (i : affine A ⟶ Y) [SheafedSpace.IsOpenImmersion i.val]
+    (b : affine A ⟶ C) [hb : SheafedSpace.IsOpenImmersion b.val]
+    (q : C ⟶ S) (proper : IsProper q)
+    (bound : HasCancellableBoundary C ⟨_, hb.base_open.isOpen_range⟩)
+    (m : C' ⟶ C) (hm : IsModificationPreserving ⟨_, hb.base_open.isOpen_range⟩ m)
+    (j : affine A ⟶ H) (o : H ⟶ C') [SheafedSpace.IsOpenImmersion o.val]
+    (p : H ⟶ Y) (hp : IsProper p)
+    (sq : IsPullback j (𝟙 _) p i) (above : IsPullback (j ≫ o) (𝟙 _) m b)
+    (over : o ≫ m ≫ q = p ≫ f) :
+    ∃ (t : affine A ⟶ C') (s : C' ⟶ Y), t ≫ s = i ∧ IsProper (s ≫ f) := by
+  have jp : j ≫ p = i := sq.w.trans (Category.id_comp _)
+  obtain ⟨jo, range⟩ := openPullback_properties above
+  let W : Opens C.toSheafedSpace := ⟨_, hb.base_open.isOpen_range⟩
+  have opEq : (⟨Set.range (j ≫ o).val.hom.base, jo.base_open.isOpen_range⟩ :
+      Opens C'.toSheafedSpace) = (Opens.map m.val.hom.base).obj W := SetLike.ext' range
+  have work := hm.hasCancellableBoundary bound
+  have pr := hm.proper_and_isoOver.1.comp proper
+  have : IsIso o := isIso_of_cancellable_boundary_and_proper_extension U boundary test i j o p hp
+    (m ≫ q) pr.1 over jp (opEq.symm ▸ work)
+  refine ⟨j ≫ o, inv o ≫ p, by simp [jp], ?_⟩
+  have eq : (inv o ≫ p) ≫ f = m ≫ q := by
+    rw [Category.assoc, ← over, IsIso.inv_hom_id_assoc]
+  exact eq.symm ▸ pr
+
+/-- For an open immersion, membership of the generic point is equivalent to
+supplying the generic morphism into the open, as in the valuative square. -/
+theorem valuativeExistenceOn_iff_open_squares (f : Y ⟶ S) (o : X ⟶ Y)
+    [ho : SheafedSpace.IsOpenImmersion o.val] :
+    HasValuativeExistenceOn f ⟨_, ho.base_open.isOpen_range⟩ ↔
+      ∀ (R K : Type u) [CommMonoidWithZero R] [CommGroupWithZero K]
+        (e : R →*₀ K), IsValuationIn e → ∀ (b : affine R ⟶ S) (a : affine K ⟶ X),
+        (a ≫ o) ≫ f = affineMap e ≫ b →
+        ∃ l : affine R ⟶ Y, l ≫ f = b ∧ affineMap e ≫ l = a ≫ o := by
+  constructor
+  · intro test R K _ _ e hv b a w
+    exact test R K e hv b (a ≫ o) ⟨_, rfl⟩ w
+  · intro test R K _ _ e hv b a hit w
+    obtain ⟨a', ea⟩ := affine_factors_open a o hit
+    rw [← ea] at w ⊢
+    exact test R K e hv b a' w
+
+/-- Lemma 4.13. Over a quasi-compact quasi-separated base, a separated morphism
+of finite type is proper exactly when all valuation squares with generic
+point in the complement of a locally cancellable boundary admit a lift. -/
+theorem isProper_iff_valuativeExistenceOn (f : Y ⟶ S) (sep : IsSeparated f)
+    (ft : OfFiniteType f) (c : IsQuasiCompactScheme S) (qs : IsQuasiSeparatedScheme S)
+    (U : Opens Y.toSheafedSpace) (boundary : HasCancellableBoundary Y U) :
+    IsProper f ↔ HasValuativeExistenceOn f U := by
+  refine ⟨fun proper => proper.2.2.hasValuativeExistence.onOpen U, fun test => ?_⟩
+  apply (isProper_iff_valuativeExistence_of_separated sep ft).mpr
+  apply valuativeExistence_of_chart_extensions
+  intro y
+  obtain ⟨A, i, hi, hit⟩ := exists_affineChart Y y
+  obtain ⟨C, b, q, hb, fac, hq, _, bound⟩ := affine_compactification_with_cancellable_boundary
+    (i ≫ f) (isAffine_affine A) ((IsOpenImmersion.locallyOfFiniteType i hi).comp ft.1) c qs
+  obtain ⟨C', m, H, j, o, p, hm, ho, hp, sq, above, over, _⟩ := exists_proper_extension f q sep ft hq c qs
+    i b (affineSpectrum_isCompact (B := A)) fac.symm
+  have : SheafedSpace.IsOpenImmersion o.val := ho
+  obtain ⟨t, s, ts, proper⟩ := exists_proper_chart_model_of_modification U boundary test
+    i b q hq bound m hm j o p hp sq above over.symm
+  exact ⟨_, C', i, t, s, hi, hit, ts, proper⟩
 
 end NagataVerification.PointedMonoidScheme

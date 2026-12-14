@@ -1,503 +1,314 @@
-import NagataVerification.Corollary4_9
-import NagataVerification.Proposition4_8
-import NagataVerification.Proposition4_15Models
-import NagataVerification.Lemma4_5Geometry
 import NagataVerification.Definition4_2
-import NagataVerification.Lemma4_6
-import NagataVerification.Lemma4_11
-import NagataVerification.Definition2_23
-import NagataVerification.Proposition3_8
-import NagataVerification.Definition2_18Geometry
+import NagataVerification.Construction2_30Localization
+import NagataVerification.Construction2_30Gluing
 
 set_option linter.style.header false
 
-/-! # Lemma 4.14 — isomorphism near the closure of a closed subset
+/-! # Lemma 4.14 — affine charts of a strict transform under a Rees blowup
 
-Quasi-compact neighborhoods and finite-type ideal unit loci provide the
-neighborhoods used in the modification. A proper open strict transform
-with cancellable boundary is an isomorphism.
+STATUS: The base-changed Rees charts admit the prescribed coordinate
+quotients, and the resulting closed immersions realize the indicated
+schematic images. Schematic density persists up a finite tower preserving
+the open. The comparison from the blowup of an extended family to the
+base-changed original blowup is a closed immersion over arbitrary affines.
+Global descent is in Lemma4_14Global.
 -/
 
 namespace NagataVerification.PointedMonoidScheme
 
-open CategoryTheory Limits TopologicalSpace AlgebraicGeometry PointedMonoidSpectrum
-
+open CategoryTheory Limits AlgebraicGeometry PointedMonoidSpectrum
 universe u
-variable {X Y Z U T : PointedMonoidScheme.{u}}
+variable {A B : Type u} [CommMonoidWithZero A] [CommMonoidWithZero B]
 
-/-- A compact subset of an open in a pointed monoid scheme has a
-quasi-compact open neighborhood contained in that open. -/
-theorem exists_quasiCompact_open_neighborhood (W : Opens X.toSheafedSpace)
-    (T : Set X.toSheafedSpace) (cT : IsCompact T) (hT : T ⊆ W) :
-    ∃ G : Opens X.toSheafedSpace, IsCompact G.carrier ∧ T ⊆ G ∧ G ≤ W := by
-  classical
-  choose A j hj hit sub using fun t : T => exists_affine_in_open X W.carrier W.isOpen t.val (hT t.property)
-  let O (t : T) := Set.range (j t).val.hom.base
-  obtain ⟨s, cov⟩ := cT.elim_finite_subcover O (fun i => (hj i).base_open.isOpen_range)
-    (fun t ht => Set.mem_iUnion.mpr ⟨⟨t, ht⟩, hit _⟩)
-  let G : Opens X.toSheafedSpace := ⟨⋃ i ∈ s, O i,
-    isOpen_iUnion fun i => isOpen_iUnion fun _ => (hj i).base_open.isOpen_range⟩
-  refine ⟨G, s.isCompact_biUnion (fun i _ => isCompact_range_affine (j i)), cov, ?_⟩
-  exact Set.iUnion_subset fun i => Set.iUnion_subset fun _ => sub i
+private abbrev chart (S : Set A) (a : S) :=
+  blowupChart (Localization.Away.monoidOf (a : A)) ⟨a, Submonoid.mem_powers _⟩ S
 
-private theorem unitLocus_affine_eq_union {A : Type u} [CommMonoidWithZero A] (S : Set A) :
-    (IdealSheaf.affineGenerated S).unitLocus.carrier = ⋃ a ∈ S, basicOpen a := by
-  classical
+private abbrev coeff (S : Set A) (a : S) :=
+  blowupChartCoefficientMap (Localization.Away.monoidOf (a : A)) ⟨a, Submonoid.mem_powers _⟩ S
+
+private abbrev imageIndex (k : A →*₀ B) {S : Set A} (a : S) : k '' S := ⟨k a, a, a.property, rfl⟩
+
+/-- The canonical map from the base change of a Rees chart to the chart of the
+extended ideal is surjective on coordinates, even in the presence of zero divisors. -/
+theorem exists_surjective_blowupChart_baseChange (k : A →*₀ B) (S : Set A) (a : S) :
+    ∃ q : pointedPushout k (coeff S a) →*₀ chart (k '' S) (imageIndex k a),
+      Function.Surjective q ∧ q.comp (pointedPushoutInl _ _) = coeff (k '' S) (imageIndex k a) ∧
+      ∀ t : S, q (pointedPushoutInr _ _ (blowupChartRatio S a t)) =
+        blowupChartRatio (k '' S) (imageIndex k a) (imageIndex k t) := by
+  let T := k '' S
+  let b := imageIndex k a
+  let c := coeff T b
+  have reg : IsLeftRegular (c (k a)) :=
+    fun _ _ h => blowupChart_generator_cancellable _ _ _ _ _ h
+  have dvd (x : A) (hx : x ∈ S) : c (k a) ∣ c (k x) :=
+    ⟨blowupChartRatio T b (imageIndex k ⟨x, hx⟩),
+      (blowupChartRatio_spec T b (imageIndex k (⟨x, hx⟩ : S))).symm⟩
+  obtain ⟨v, hv, _⟩ :=
+    blowupChart_existsUnique_lift (a : A) (Localization.Away.monoidOf (a : A)) S (c.comp k) reg dvd
+  let q := pointedPushoutDesc k (coeff S a) c v hv.symm
+  have ql : q.comp (pointedPushoutInl k (coeff S a)) = c := pointedPushoutDesc_inl _ _ _ _ _
+  have qr : q.comp (pointedPushoutInr k (coeff S a)) = v := pointedPushoutDesc_inr _ _ _ _ _
+  have hrat (t : S) : q (pointedPushoutInr _ _ (blowupChartRatio S a t)) =
+      blowupChartRatio T b (imageIndex k t) := by
+    apply (DFunLike.congr_fun qr (blowupChartRatio S a t)).trans
+    apply reg
+    change c (k a) * v (blowupChartRatio S a t) = c (k a) * blowupChartRatio T b (imageIndex k t)
+    rw [blowupChartRatio_spec T b (imageIndex k t),
+      ← show v (coeff S a a) = c (k a) from DFunLike.congr_fun hv (a : A),
+      ← map_mul, blowupChartRatio_spec]
+    exact DFunLike.congr_fun hv (t : A)
+  refine ⟨q, ?_, ql, hrat⟩
+  apply (MonoidHom.mrange_eq_top (f := q.toMonoidHom)).mp
+  apply top_unique
+  rw [← blowupChart_generators T b]
+  apply Submonoid.closure_le.mpr
+  rintro x (⟨z, rfl⟩ | ⟨t, rfl⟩)
+  · exact ⟨_, DFunLike.congr_fun ql z⟩
+  · obtain ⟨z, hz, eq⟩ := t.property
+    have id : imageIndex k (⟨z, hz⟩ : S) = t := Subtype.ext eq
+    exact ⟨pointedPushoutInr k (coeff S a) (blowupChartRatio S a ⟨z, hz⟩), id ▸ hrat ⟨z, hz⟩⟩
+
+/-- Inclusion of the Rees fraction chart in its ambient principal localization. -/
+def blowupChartInLocalization (S : Set A) (a : S) : chart S a →*₀ Localization.Away (a : A) where
+  toFun := Subtype.val
+  map_zero' := rfl
+  map_one' := rfl
+  map_mul' _ _ := rfl
+
+/-- An injective map of affine coordinate monoids induces an injection on
+sections over every open of the target affine scheme. -/
+theorem injectiveOnSections_affineMap_of_injective (f : A →*₀ B) (hf : Function.Injective f) :
+    InjectiveOnSections (affineMap f) := by
+  apply injectiveOnSections_of_injective_globalCoefficients (affineMap f)
+    (affineSpectrum_isCompact (B := B))
+  intro x y eq
+  apply hf
+  apply coefficientSection_top_bijective.injective
+  exact (affineSectionMap_coefficient f ⊤ x).symm.trans
+    (eq.trans (affineSectionMap_coefficient f ⊤ y))
+
+/-- The image of a schematically dominant test over B[(k a)⁻¹] in the
+base-changed blowup chart is exactly the chart of the blowup on B. -/
+theorem schematicImage_blowupChart_baseChange (k : A →*₀ B) (S : Set A) (a : S)
+    {W : PointedMonoidScheme.{u}} (w : W ⟶ affine (Localization.Away (k a)))
+    (hw : InjectiveOnSections w) :
+    ∃ (q : pointedPushout k (coeff S a) →*₀ chart (k '' S) (imageIndex k a))
+      (l : W ⟶ affine (chart (k '' S) (imageIndex k a))),
+      Function.Surjective q ∧ q.comp (pointedPushoutInl _ _) = coeff (k '' S) (imageIndex k a) ∧
+      (∀ t : S, q (pointedPushoutInr _ _ (blowupChartRatio S a t)) =
+        blowupChartRatio (k '' S) (imageIndex k a) (imageIndex k t)) ∧
+      l = w ≫ affineMap (blowupChartInLocalization (k '' S) (imageIndex k a)) ∧
+      IsSchematicImage (l ≫ affineMap q) l (affineMap q) := by
+  obtain ⟨q, hq, over, ratios⟩ := exists_surjective_blowupChart_baseChange k S a
+  let inc := blowupChartInLocalization (k '' S) (imageIndex k a)
+  have dense := hw.comp (injectiveOnSections_affineMap_of_injective inc Subtype.val_injective)
+  exact ⟨q, _, hq, over, ratios, rfl,
+    dense.isSchematicImage (affineMap q) (affineMap_isClosedImmersion q hq)⟩
+
+private theorem dense_lift_from_charts {U X Y : PointedMonoidScheme.{u}} (f : X ⟶ Y)
+    (o : U ⟶ Y) (j : U ⟶ X) (above : IsPullback j (𝟙 _) f o) (dense : InjectiveOnSections o)
+    {ι : Type u} {V K : ι → PointedMonoidScheme.{u}} (v : ∀ i, V i ⟶ X)
+    [hv : ∀ i, SheafedSpace.IsOpenImmersion (v i).val]
+    (cover : ∀ x : X.toSheafedSpace, ∃ i, x ∈ Set.range (v i).val.hom.base)
+    (s : ∀ i, K i ⟶ V i) (hs : ∀ i, InjectiveOnSections (s i))
+    (hopen : ∀ i, SheafedSpace.IsOpenImmersion (s i ≫ v i ≫ f).val) : InjectiveOnSections j := by
+  let d := fun i => s i ≫ v i ≫ f
+  have (i : ι) : SheafedSpace.IsOpenImmersion (d i).val := hopen i
+  let a := fun i => openBaseChangeFst o (d i)
+  let b := fun i => openBaseChangeSnd o (d i)
+  have square i : IsPullback (a i) (b i) o (d i) := openBaseChange_isPullback o (d i)
+  apply injectiveOnSections_of_open_cover j v cover a (fun i => b i ≫ s i) _
+    (fun i => (dense.restrict_open (square i)).comp (hs i))
+  intro i
+  have e : ((b i ≫ s i) ≫ v i) ≫ f = a i ≫ o := by
+    simpa only [d, Category.assoc] using (square i).w.symm
+  obtain ⟨r, rj, ra⟩ := above.exists_lift _ _ e
+  rw [Category.comp_id] at ra
+  exact ra ▸ rj
+
+/-- A schematically dense open that lifts isomorphically through a Rees
+blowup remains schematically dense there. On every chart the localization
+at its distinguished coefficient embeds the chart coordinates. -/
+theorem injectiveOnSections_blowup {U Y : PointedMonoidScheme.{u}} {I : IdealSheaf Y}
+    (D : AffineBlowupCover I) (o : U ⟶ Y) (j : U ⟶ D.blowup)
+    (above : IsPullback j (𝟙 _) D.blowupMap o) (dense : InjectiveOnSections o) :
+    InjectiveOnSections j := by
+  let ι := Σ i : D.index, D.generators i
+  let v := fun ij : ι => affineBaseBlowupChart (D.generators ij.1) ij.2 ≫ D.inclusion ij.1
+  have (ij : ι) : SheafedSpace.IsOpenImmersion (v ij).val :=
+    inferInstanceAs (SheafedSpace.IsOpenImmersion
+      ((affineBaseBlowupChart _ _).val ≫ (D.inclusion ij.1).val))
+  have cover (x : D.blowup.toSheafedSpace) : ∃ ij, x ∈ Set.range (v ij).val.hom.base := by
+    obtain ⟨i, p, ep⟩ := D.inclusion_covers x
+    obtain ⟨a, t, et⟩ := affineBaseBlowupChart_cover (D.generators i) p
+    exact ⟨⟨i, a⟩, t,(congrArg (D.inclusion i).val.hom.base et).trans ep⟩
+  let s := fun ij : ι => affineMap (blowupChartInLocalization (D.generators ij.1) ij.2)
+  apply dense_lift_from_charts D.blowupMap o j above dense v cover s
+    (fun _ => injectiveOnSections_affineMap_of_injective _ Subtype.val_injective)
+  intro ⟨i, a⟩
+  let t := MonoidWithZeroHom.ofClass (Localization.Away.monoidOf (a : D.coord i))
+  have eq : s ⟨i, a⟩ ≫ v ⟨i, a⟩ ≫ D.blowupMap = affineMap t ≫ D.incl i := by
+    change s ⟨i, a⟩ ≫ (affineBaseBlowupChart _ a ≫ D.inclusion i) ≫ D.blowupMap = _
+    rw [Category.assoc, D.inclusion_over]
+    change s ⟨i, a⟩ ≫ affineBaseBlowupChart _ a ≫ affineBaseBlowupMap _ ≫ D.incl i = _
+    rw [← Category.assoc, ← Category.assoc]
+    exact congrArg (· ≫ D.incl i) (affineBaseBlowupPrincipalSection_over (D.generators i) a)
+  rw [eq]
+  have : SheafedSpace.IsOpenImmersion (affineMap t).val :=
+    principalLocalization_isOpenImmersion _ (Localization.Away.monoidOf (a : D.coord i))
+  exact inferInstanceAs (SheafedSpace.IsOpenImmersion ((affineMap t).val ≫ (D.incl i).val))
+
+/-- A schematically dense open stays schematically dense after every finite
+tower of blowups used in Lemma 4.14. -/
+theorem IsModificationPreserving.exists_schematicallyDense_lift {Y Z : PointedMonoidScheme.{u}}
+    {W : TopologicalSpace.Opens Y.toSheafedSpace} {p : Z ⟶ Y} (h : IsModificationPreserving W p)
+    (dense : InjectiveOnSections (Y.ofRestrict W)) :
+    ∃ j : Y.restrict W ⟶ Z, IsPullback j (𝟙 _) p (Y.ofRestrict W) ∧ IsSchematicallyDense j := by
+  induction h with
+  | id => exact ⟨_, IsPullback.id_vert _, ⟨ofRestrict_isOpenImmersion Y W, dense⟩⟩
+  | @blowup T q prev I D fin unit ih =>
+    obtain ⟨j, sq, hj⟩ := ih
+    have : SheafedSpace.IsOpenImmersion j.val := hj.1
+    have sub : Set.range j.val.hom.base ⊆ I.unitLocus := by
+      rw [(openPullback_properties sq).2]
+      rintro z ⟨w, hw⟩
+      apply unit
+      change q.val.hom.base z ∈ W
+      exact hw ▸ w.property
+    obtain ⟨k, above⟩ :=
+      D.isPullback_of_invertible j (I.isInvertible_extend_of_range_unitLocus j sub)
+    exact ⟨k, by simpa only [Category.id_comp] using above.paste_vert sq,
+      (openPullback_properties above).1, injectiveOnSections_blowup D j k above hj.2⟩
+  | @iso T P q prev e ih =>
+    obtain ⟨j, sq, hj⟩ := ih
+    have step : IsPullback (j ≫ e.inv) (𝟙 _) e.hom j := by
+      apply IsPullback.of_vert_isIso
+      constructor
+      simp
+    have : SheafedSpace.IsOpenImmersion j.val := hj.1
+    exact ⟨j ≫ e.inv, by simpa only [Category.id_comp] using step.paste_vert sq,
+      (openPullback_properties step).1, hj.2.comp (injectiveOnSections_of_isIso e.inv)⟩
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.defeqAttrib.useBackward true
+
+private theorem chart_affineMap_comp {C : Type u} [CommMonoidWithZero C]
+    (k : A →*₀ B) (l : B →*₀ C) : affineMap (l.comp k) = affineMap l ≫ affineMap k :=
+  Subtype.ext (affineSheafedSpaceMap_comp _ _)
+
+private noncomputable def chartQuotient (k : A →*₀ B) (S : Set A) (a : S) :
+    pointedPushout k (coeff S a) →*₀ chart (k '' S) (imageIndex k a) :=
+  (exists_surjective_blowupChart_baseChange k S a).choose
+
+private theorem chartQuotient_coeff (k : A →*₀ B) (S : Set A) (a : S) :
+    (chartQuotient k S a).comp (pointedPushoutInl k (coeff S a)) =
+      coeff (k '' S) (imageIndex k a) :=
+  (exists_surjective_blowupChart_baseChange k S a).choose_spec.2.1
+
+private noncomputable abbrev chartTransport (k : A →*₀ B) (S : Set A) (a : S) :=
+  (chartQuotient k S a).comp (pointedPushoutInr k (coeff S a))
+
+private theorem chartTransport_over (k : A →*₀ B) (S : Set A) (a : S) :
+    (chartTransport k S a).comp (coeff S a) = (coeff (k '' S) (imageIndex k a)).comp k := by
+  rw [← chartQuotient_coeff k S a, chartTransport, MonoidWithZeroHom.comp_assoc,
+    ← pointedPushout_comm, MonoidWithZeroHom.comp_assoc]
+
+private theorem chartTransport_ratio (k : A →*₀ B) (S : Set A) (a t : S) :
+    chartTransport k S a (blowupChartRatio S a t) =
+      blowupChartRatio (k '' S) (imageIndex k a) (imageIndex k t) :=
+  (exists_surjective_blowupChart_baseChange k S a).choose_spec.2.2 t
+
+private theorem chartTransport_map (k : A →*₀ B) (S : Set A) (a : S) :
+    affineBaseBlowupChart (k '' S) (imageIndex k a) ≫ affineBaseBlowupMapOfImage S k =
+      affineMap (chartTransport k S a) ≫ affineBaseBlowupChart S a := by
+  let T := k '' S
+  let b := imageIndex k a
+  let c := coeff T b
+  let φ := c.comp k
+  have reg : IsLeftRegular (φ a) :=
+    fun _ _ H => blowupChart_generator_cancellable _ _ _ _ _ H
+  have dvd (s : A) (hs : s ∈ S) : φ a ∣ φ s :=
+    ⟨blowupChartRatio T b (imageIndex k ⟨s, hs⟩),
+      (blowupChartRatio_spec T b (imageIndex k (⟨s, hs⟩ : S))).symm⟩
+  apply (affineBaseBlowup_existsUnique_lift S a φ reg dvd).unique
+  · rw [Category.assoc, affineBaseBlowupMapOfImage_over,
+      ← Category.assoc, affineBaseBlowupChart_over]
+    exact (chart_affineMap_comp k c).symm
+  · rw [Category.assoc, affineBaseBlowupChart_over, ← chart_affineMap_comp, chartTransport_over]
+
+private theorem away_range {M : Type u} [CommMonoidWithZero M] (z : M) :
+    Set.range (affineMap (MonoidWithZeroHom.ofClass (Localization.Away.monoidOf z))).val.hom.base =
+      basicOpen z := principalLocalization_range z (Localization.Away.monoidOf z)
+
+private theorem chart_overlap_range (S : Set A) (a t : S) :
+    (affineBaseBlowupChart S a).val.hom.base ⁻¹'
+      Set.range (affineBaseBlowupChart S t).val.hom.base = basicOpen (blowupChartRatio S a t) := by
+  have h := @openPullback_properties _ _ _ _ _ (affineBaseBlowupChart S t) _ _
+    (affineBaseBlowupChart_isOpenImmersion S t) (blowupChart_isPullback_overlap S a t)
+  exact h.2.symm.trans (away_range (blowupChartRatio S a t))
+
+private theorem chartTransport_range (k : A →*₀ B) (S : Set A) (a : S) :
+    Set.range (affineBaseBlowupChart (k '' S) (imageIndex k a)).val.hom.base =
+      (affineBaseBlowupMapOfImage S k).val.hom.base ⁻¹'
+        Set.range (affineBaseBlowupChart S a).val.hom.base := by
   ext x
-  constructor
-  · intro h
-    by_contra! bad
-    apply (show x ∈ (IdealSheaf.affineGenerated S).vanishingLocus from
-      (IdealSheaf.mem_vanishingLocus_affineGenerated S x).mpr (by
-        intro a ha
-        by_contra hn
-        exact bad (Set.mem_iUnion₂.mpr ⟨a,ha,hn⟩))) h
-  · intro h
-    obtain ⟨a, ha, hx⟩ := Set.mem_iUnion₂.mp h
-    by_contra hn
-    exact hx ((IdealSheaf.mem_vanishingLocus_affineGenerated S x).mp hn ha)
+  obtain ⟨b', p, rfl⟩ := affineBaseBlowupChart_cover (k '' S) x
+  obtain ⟨t, ht, eq⟩ := b'.property
+  let i : S := ⟨t, ht⟩
+  have bi : b' = imageIndex k i := Subtype.ext eq.symm
+  subst b'
+  have h := congrArg (fun f => f.val.hom.base p) (chartTransport_map k S i)
+  change p ∈ (affineBaseBlowupChart _ _).val.hom.base ⁻¹' Set.range _ ↔
+    ((affineBaseBlowupChart _ _ ≫ affineBaseBlowupMapOfImage S k).val.hom.base p) ∈ Set.range _
+  rw [h, chart_overlap_range]
+  change p ∈ basicOpen _ ↔ (affineMap (chartTransport k S i)).val.hom.base p ∈
+    (affineBaseBlowupChart S i).val.hom.base ⁻¹' Set.range (affineBaseBlowupChart S a).val.hom.base
+  rw [chart_overlap_range]
+  change _ ∉ p.asIdeal ↔ chartTransport k S i (blowupChartRatio S i a) ∉ p.asIdeal
+  rw [chartTransport_ratio]
 
-/-- The unit locus of a locally finitely generated ideal of a quasi-compact
-pointed monoid scheme is a quasi-compact open. -/
-theorem IdealSheaf.HasFiniteAffinePresentations.isCompact_unitLocus {I : IdealSheaf X}
-    (hi : I.HasFiniteAffinePresentations) (qc : IsQuasiCompactScheme X) :
-    IsCompact I.unitLocus.carrier := by
-  classical
-  choose A j S hj hit finite present using hi
-  let O (i : X.toSheafedSpace) := Set.range (j i).val.hom.base
-  obtain ⟨s, cov⟩ := qc.elim_finite_subcover O (fun i => (hj i).base_open.isOpen_range)
-    (fun t _ => Set.mem_iUnion.mpr ⟨t, hit t⟩)
-  let L (i : X.toSheafedSpace) := (j i).val.hom.base '' (IdealSheaf.affineGenerated (S i)).unitLocus.carrier
-  have cs (i : X.toSheafedSpace) : IsCompact (L i) := by
-    apply IsCompact.image _ (j i).val.hom.base.hom.continuous
-    rw [unitLocus_affine_eq_union]
-    apply (finite i).isCompact_biUnion
-    intro a _
-    rw [← principalLocalization_range a (Localization.Away.monoidOf a)]
-    exact isCompact_range_affine (affineMap (MonoidWithZeroHom.ofClass (Localization.Away.monoidOf a)))
-  have eq : I.unitLocus.carrier = ⋃ i ∈ s, L i := by
-    ext x
-    constructor
-    · intro hx
-      obtain ⟨i, is, y, hy⟩ := Set.mem_iUnion₂.mp (cov (Set.mem_univ x))
-      have yy := IdealSheaf.mem_unitLocus_extend I (j i) y (hy.symm ▸ hx)
-      exact Set.mem_iUnion₂.mpr ⟨i, is, y, (present i) ▸ yy, hy⟩
-    · rintro hx
-      obtain ⟨i, _, y, hy, rfl⟩ := Set.mem_iUnion₂.mp hx
-      exact (IdealSheaf.mem_unitLocus_extend_open_iff I (j i) y).mp ((present i).symm ▸ hy)
-  exact eq.symm ▸ s.isCompact_biUnion (fun i _ => cs i)
-
-/-- A proper morphism modified into an open strict transform over a
-cancellable boundary becomes an isomorphism there. -/
-theorem IsStrictTransform.isIso_of_open_proper {f : X ⟶ Y} {p : Z ⟶ Y}
-    {i : U ⟶ Y} {j : U ⟶ T} {k : T ⟶ pullback f p}
-    (im : IsStrictTransform (IsPullback.of_hasPullback f p) i j k)
-    (proper : IsProper f) (openMap : SheafedSpace.IsOpenImmersion (k ≫ pullback.snd f p).val)
-    (W : Opens Y.toSheafedSpace) (rangeI : Set.range i.val.hom.base = W.carrier)
-    (boundary : HasCancellableBoundary Z ((Opens.map p.val.hom.base).obj W)) :
-    IsIso (k ≫ pullback.snd f p) := by
-  have hi : SheafedSpace.IsOpenImmersion i.val := im.open_base
-  have h := openPullback_properties im.baseOver
-  apply boundary.isIso_of_proper (k ≫ pullback.snd f p)
-    (im.image.closed.isProper.comp (proper.baseChange (IsPullback.of_hasPullback _ _)))
-  rw [rangeI] at h
-  intro z hz
-  obtain ⟨v, hv⟩ := h.2.ge hz
-  exact ⟨j.val.hom.base v, hv⟩
-
-end NagataVerification.PointedMonoidScheme
-
-namespace NagataVerification.PointedMonoidScheme
-
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
-universe u
-variable {X Y : PointedMonoidScheme.{u}}
-
-/-- On one modification preserving V, the closure of its relative closed
-subset has a quasi-compact open neighborhood whose intersection with V
-lies in any chosen neighborhood of that subset. The closed set C is kept
-explicit so that all subsequent inverse images of it still contain the closure. -/
-theorem exists_separated_closure_neighborhood (qc : IsQuasiCompactScheme Y)
-    (qs : IsQuasiSeparatedScheme Y) (V : Opens Y.toSheafedSpace) (cV : IsCompact V.carrier)
-    (T : Set V) (closed : IsClosed T) (O : Opens Y.toSheafedSpace)
-    (sub : (Subtype.val '' T : Set Y.toSheafedSpace) ⊆ O) :
-    ∃ (B : PointedMonoidScheme.{u}) (p : B ⟶ Y) (v : Y.restrict V ⟶ B)
-      (N : Opens B.toSheafedSpace) (C : Set B.toSheafedSpace),
-      IsModificationPreserving V p ∧ IsPullback v (𝟙 _) p (Y.ofRestrict V) ∧
-      IsCompact N.carrier ∧ IsClosed C ∧ v.val.hom.base '' T ⊆ C ∧ C ⊆ N ∧
-      (∀ z ∈ N, p.val.hom.base z ∈ V → p.val.hom.base z ∈ O) := by
-  classical
-  let v₀ := Y.ofRestrict V
-  have cs : CompactSpace V := isCompact_iff_compactSpace.mp cV
-  have compactT := closed.isCompact.image (f := (Subtype.val : V → Y.toSheafedSpace)) continuous_subtype_val
-  obtain ⟨G, cG, coverT, subO⟩ := exists_quasiCompact_open_neighborhood (V ⊓ O)
-    (Subtype.val '' T) compactT (fun x hx => ⟨by obtain ⟨z, _, rfl⟩ := hx; exact z.property, sub hx⟩)
-  let F : Opens V := ⟨Tᶜ, closed.isOpen_compl⟩
-  let E := (Opens.isOpenEmbedding V).functor.obj F
-  have noT : Disjoint (Subtype.val '' T : Set Y.toSheafedSpace) E.carrier := by
-    apply Set.disjoint_left.mpr
-    rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, eq⟩
-    exact hy ((Subtype.ext eq : y = x).symm ▸ hx)
-  have gap : V.carrier \ G.carrier ⊆ E.carrier := by
-    rintro z ⟨hz, hn⟩
-    exact ⟨⟨z,hz⟩, (fun h => hn (coverT ⟨⟨z,hz⟩, h, rfl⟩)), rfl⟩
-  obtain ⟨H, cH, coverGap, subE⟩ := exists_quasiCompact_open_neighborhood E
-    (V.carrier \ G.carrier) (cV.diff G.isOpen) gap
-  obtain ⟨I, _, hI, iu⟩ := IdealSheaf.exists_finite_ideal_with_unitLocus qc qs G cG
-  obtain ⟨J, _, hJ, ju⟩ := IdealSheaf.exists_finite_ideal_with_unitLocus qc qs H cH
-  have unionV (y : Y.toSheafedSpace) (hy : y ∈ V) : y ∈ I.unitLocus ∨ y ∈ J.unitLocus := by
-    rw [iu,ju]
-    by_cases hg : y ∈ G
-    · exact Or.inl hg
-    · exact Or.inr (coverGap ⟨hy,hg⟩)
-  obtain ⟨D⟩ := IdealSheaf.exists_boundarySeparation I J hI hJ V unionV
-  have unit : V ≤ (I.join J).unitLocus := by
-    intro y hy
-    rcases unionV y hy with ⟨W, hw, one⟩ | ⟨W, hw, one⟩
-    · exact ⟨W, hw, ((I.join_contains J W).1) one⟩
-    · exact ⟨W, hw, ((I.join_contains J W).2) one⟩
-  have tower : IsModificationPreserving V D.cover.blowupMap := by
-    simpa only [Category.comp_id] using (IsModificationPreserving.id (W := V)).blowup D.cover D.finite unit
-  refine ⟨D.cover.blowup, D.cover.blowupMap, D.lift, D.leftIdeal.unitLocus, D.rightIdeal.vanishingLocus,
-    tower, D.pullback, D.leftFinite.isCompact_unitLocus (D.proper.2.1.2.source qc),
-    D.rightIdeal.isClosed_vanishingLocus, ?_, ?_, ?_⟩
-  · rintro _ ⟨x,hx,rfl⟩
-    apply (Set.ext_iff.mp D.right_on_open x).mpr
-    change x.val ∉ J.unitLocus
-    rw [ju]
-    exact fun hz => Set.disjoint_left.mp noT ⟨x,hx,rfl⟩ (subE hz)
-  · intro y hy
-    by_contra hn
-    exact Set.disjoint_left.mp D.disjoint hn hy
-  · intro y hy hV
-    have over : D.lift ≫ D.cover.blowupMap = v₀ := by
-      simpa only [Category.id_comp] using D.pullback.w
-    have full := (openPullback_properties D.pullback).2
-    have inV : y ∈ D.cover.blowupMap.val.hom.base ⁻¹' Set.range v₀.val.hom.base :=
-      ⟨⟨_,hV⟩,rfl⟩
-    obtain ⟨z, rfl⟩ := full.ge inV
-    have zg : z.val ∈ G := by
-      rw [← iu]
-      by_contra hn
-      exact ((Set.ext_iff.mp D.left_on_open z).mpr hn) hy
-    have eq := congrArg (fun f : Y.restrict V ⟶ Y => f.val.hom.base z) over
-    exact eq.symm ▸ (subO zg).2
-
-end NagataVerification.PointedMonoidScheme
-
-namespace NagataVerification.PointedMonoidScheme
-
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
-universe u
-variable {X Y Z U E H M K : PointedMonoidScheme.{u}}
-
-private theorem unique_over_fixed_open {f : X ⟶ Y} {O : Opens Y.toSheafedSpace}
-    (iso : IsIsoOver f O) (a b : K ⟶ X) (eq : a ≫ f = b ≫ f)
-    (sub : Set.range (b ≫ f).val.hom.base ⊆ O.carrier) : a = b := by
-  obtain ⟨o,sq⟩ := iso
-  obtain ⟨t,ht⟩ := factor_through_open (Y.ofRestrict O) (b ≫ f)
-    (fun y hy => ⟨⟨y,sub hy⟩,rfl⟩)
-  obtain ⟨a',ha,hat⟩ := sq.exists_lift a t (eq.trans ht.symm)
-  obtain ⟨b',hb,hbt⟩ := sq.exists_lift b t ht.symm
-  rw [Category.comp_id] at hat hbt
-  rw [← ha,← hb,hat,hbt]
-
-/-- A closed image is an isomorphism over an open model with a compatible
-section, whenever the original morphism is an isomorphism over the part of
-the preserved open meeting this model and that part is schematically dense. -/
-theorem schematicImage_isPullback_over_model
-    (f : X ⟶ Y) (sep : IsSeparated f) (V O : Opens Y.toSheafedSpace) (iso : IsIsoOver f O)
-    (p : Z ⟶ Y) (v : Y.restrict V ⟶ Z) (pv : IsPullback v (𝟙 _) p (Y.ofRestrict V))
-    (n : M ⟶ Z) [no : SheafedSpace.IsOpenImmersion n.val]
-    (l : M ⟶ X) (over : l ≫ f = n ≫ p)
-    (good : ∀ x : M.toSheafedSpace, (n ≫ p).val.hom.base x ∈ V → (n ≫ p).val.hom.base x ∈ O)
-    (denseM : InjectiveOnSections (M.ofRestrict ((Opens.map (n ≫ p).val.hom.base).obj V)))
-    (e : E ⟶ X) (a : E ⟶ Y.restrict V) (sqE : IsPullback e a f (Y.ofRestrict V))
-    (d : E ⟶ H) (i : H ⟶ pullback f p) (ci : IsClosedImmersion i) (dense : InjectiveOnSections d)
-    (fst : d ≫ i ≫ pullback.fst f p = e) (snd : d ≫ i ≫ pullback.snd f p = a ≫ v) :
-    ∃ h : M ⟶ H, IsPullback h (𝟙 M) (i ≫ pullback.snd f p) n := by
-  let D := (Opens.map (n ≫ p).val.hom.base).obj V
-  let g := M.ofRestrict D
-  let F := pullback.lift l n over
-  let z := i ≫ pullback.snd f p
-  have vhp : v ≫ p = Y.ofRestrict V := by simpa only [Category.id_comp] using pv.w
-  obtain ⟨s, sV⟩ := factor_through_open (Y.ofRestrict V) (g ≫ n ≫ p)
-    (by rintro _ ⟨x,rfl⟩; exact ⟨⟨_, x.property⟩, rfl⟩)
-  have toE : (g ≫ l) ≫ f = s ≫ Y.ofRestrict V := by rw [Category.assoc, over, sV]
-  obtain ⟨m, me, ma⟩ := sqE.exists_lift (g ≫ l) s toE
-  have vs : s ≫ v = g ≫ n := by
-    obtain ⟨w, wv, ws⟩ := pv.exists_lift (g ≫ n) s (by rw [Category.assoc, sV])
-    rw [Category.comp_id] at ws
-    exact ws ▸ wv
-  have agreement : (m ≫ d) ≫ i = g ≫ F := by
-    apply pullback.hom_ext
-    · simpa only [Category.assoc, fst, F, pullback.lift_fst] using me
-    · simp only [Category.assoc, snd, F, pullback.lift_snd]
-      rw [← Category.assoc, ma, vs]
-  obtain ⟨h, hf, _⟩ := denseM.factor_closed F i ci (m ≫ d) agreement
-  have hn : h ≫ z = n := by change h ≫ i ≫ _ = _; rw [← Category.assoc,hf,pullback.lift_snd]
-  let r := openBaseChangeFst z n
-  let b := openBaseChangeSnd z n
-  have sq := openBaseChange_isPullback z n
-  obtain ⟨c, cr, cb⟩ := sq.exists_lift h (𝟙 M) (by simpa using hn)
-  have cbcl := (isClosedImmersion_of_isIso (𝟙 M)).of_comp_separated c b
-    ((ci.isProper.1.comp (sep.baseChange (IsPullback.of_hasPullback f p))).baseChange sq) cb
-  let s₁ := openBaseChangeFst d r
-  let s₂ := openBaseChangeSnd d r
-  have sq' := openBaseChange_isPullback d r
-  have dom := dense.restrict_open sq'
-  have sr : s₁ ≫ d = s₂ ≫ r := sq'.w
-  have rb : r ≫ z = b ≫ n := sq.w
-  have zv : s₁ ≫ a ≫ v = s₂ ≫ b ≫ n := by
-    calc
-      _ = (s₁ ≫ d) ≫ z := by simp only [z, Category.assoc, snd]
-      _ = _ := by rw [sr, Category.assoc, rb]
-  have comm₁ : s₁ ≫ e ≫ f = s₂ ≫ b ≫ n ≫ p := by
-    rw [sqE.w, ← vhp]
-    simpa only [Category.assoc] using congrArg (· ≫ p) zv
-  have xeq : s₁ ≫ e = (s₂ ≫ b) ≫ l := by
-    apply unique_over_fixed_open iso
-    · simpa only [Category.assoc, over] using comm₁
-    · rintro _ ⟨x, rfl⟩
-      change ((s₂ ≫ b) ≫ l ≫ f).val.hom.base x ∈ O
-      rw [over]
-      apply good ((s₂ ≫ b).val.hom.base x)
-      have eqV : (s₂ ≫ b) ≫ n ≫ p = (s₁ ≫ a) ≫ Y.ofRestrict V := by
-        simpa only [Category.assoc, ← sqE.w] using comm₁.symm
-      exact (congrArg (fun m => (m : _ ⟶ Y).val.hom.base x) eqV).symm ▸
-        ((s₁ ≫ a).val.hom.base x).property
-  have : Mono i := ci.mono
-  have : Mono c := cbcl.mono
-  have mc : (s₂ ≫ b) ≫ c = s₂ := by
-    apply sq.hom_ext
-    · change ((s₂ ≫ b) ≫ c) ≫ r = s₂ ≫ r
-      rw [Category.assoc, cr, ← sr]
-      apply (cancel_mono i).mp
-      rw [Category.assoc, hf]
-      apply pullback.hom_ext
-      · simpa only [Category.assoc, F, pullback.lift_fst, fst] using xeq.symm
-      · simpa only [Category.assoc, F, pullback.lift_snd, snd] using zv.symm
-    · change ((s₂ ≫ b) ≫ c) ≫ b = s₂ ≫ b
-      rw [Category.assoc, cb, Category.comp_id]
-  obtain ⟨inv, invc, _⟩ := dom.factor_closed (𝟙 _) c cbcl (s₂ ≫ b) (by simpa using mc)
-  have : IsIso c := ⟨inv, (cancel_mono c).mp (by simp only [Category.assoc,invc,Category.comp_id,
-    Category.id_comp]), invc⟩
-  have left : IsPullback c (𝟙 M) b (𝟙 M) := IsPullback.of_horiz_isIso ⟨by simpa using cb⟩
-  exact ⟨h, by simpa only [cr,Category.id_comp] using left.paste_horiz sq⟩
-
-end NagataVerification.PointedMonoidScheme
-
-namespace NagataVerification.PointedMonoidScheme
-
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
-universe u
-variable {X Y A : PointedMonoidScheme.{u}}
-
-/-- Base-changing an isomorphism over an open along a morphism taking a
-prescribed open into it again yields an isomorphism over that open. -/
-theorem IsIsoOver.baseChange_on_open {f : X ⟶ Y} {O : Opens Y.toSheafedSpace}
-    (iso : IsIsoOver f O) (s : A ⟶ Y) (W : Opens A.toSheafedSpace)
-    (sub : W.carrier ⊆ s.val.hom.base ⁻¹' O.carrier) : IsIsoOver (pullback.snd f s) W := by
-  obtain ⟨v, sq⟩ := iso
-  let o := A.ofRestrict W
-  obtain ⟨w, wo⟩ := factor_through_open (Y.ofRestrict O) (o ≫ s)
-    (by rintro _ ⟨x,rfl⟩; exact ⟨⟨_,sub x.property⟩,rfl⟩)
-  have fac : (w ≫ v) ≫ f = o ≫ s := by
-    rw [Category.assoc, sq.w, Category.id_comp, wo]
-  let l := pullback.lift (w ≫ v) o fac
-  refine ⟨l, IsPullback.of_isLimit' ⟨by simp [l,o]⟩ ?_⟩
-  apply PullbackCone.isLimitAux'
-  intro c
-  refine ⟨c.snd, ?_, Category.comp_id _, fun {m} _ eq => (Category.comp_id m).symm.trans eq⟩
-  apply pullback.hom_ext
-  · change (c.snd ≫ l) ≫ pullback.fst f s = _
-    simp only [Category.assoc, l, pullback.lift_fst]
-    apply unique_over_fixed_open ⟨v,sq⟩
-    · simp only [Category.assoc, sq.w, Category.id_comp, wo, pullback.condition]
-      simpa only [Category.assoc] using congrArg (· ≫ s) c.condition.symm
-    · rintro _ ⟨x,rfl⟩
-      have h : (c.fst ≫ pullback.fst f s) ≫ f = c.snd ≫ o ≫ s := by
-        simpa only [Category.assoc, pullback.condition] using congrArg (· ≫ s) c.condition
-      exact (congrArg (fun t : c.pt ⟶ Y => t.val.hom.base x) h).symm ▸
-        sub ((c.snd.val.hom.base x).property)
-  · change (c.snd ≫ l) ≫ pullback.snd f s = _
-    simpa only [Category.assoc, l, pullback.lift_snd] using c.condition.symm
-
-private theorem compact_restriction {S : PointedMonoidScheme.{u}} (N : Opens S.toSheafedSpace)
-    (hn : IsCompact N.carrier) : IsQuasiCompactScheme (S.restrict N) := by
-  have : CompactSpace N := isCompact_iff_compactSpace.mp hn
-  exact isCompact_univ (X := N)
-
-private theorem dense_restriction_of_boundary {S : PointedMonoidScheme.{u}}
-    (W : Opens S.toSheafedSpace) (h : HasCancellableBoundary S W) :
-    InjectiveOnSections (S.ofRestrict W) := by
-  let i := S.ofRestrict W
-  have hi : SheafedSpace.IsOpenImmersion i.val := ofRestrict_isOpenImmersion _ _
-  have eq : (⟨Set.range i.val.hom.base,hi.base_open.isOpen_range⟩ : Opens S.toSheafedSpace) = W :=
-    SetLike.ext' Subtype.range_coe
-  exact (HasCancellableBoundary.isSchematicallyDense i (eq.symm ▸ h)).2
-
-/-- A modification preserving the full open, with a local section over the
-required neighborhood. The intersection of the neighborhood with the original
-open is schematically dense. -/
-private theorem exists_local_model_near_closure (f : X ⟶ Y) (hf : IsProper f)
-    (qc : IsQuasiCompactScheme Y) (qs : IsQuasiSeparatedScheme Y)
-    (V : Opens Y.toSheafedSpace) (cV : IsCompact V.carrier) (T : Set V) (closed : IsClosed T)
-    (O : Opens Y.toSheafedSpace) (sub : (Subtype.val '' T : Set Y.toSheafedSpace) ⊆ O)
-    (iso : IsIsoOver f O) :
-    ∃ (B : PointedMonoidScheme.{u}) (p : B ⟶ Y) (v : Y.restrict V ⟶ B)
-      (M : PointedMonoidScheme.{u}) (n : M ⟶ B) (l : M ⟶ X),
-      IsModificationPreserving V p ∧ IsPullback v (𝟙 _) p (Y.ofRestrict V) ∧
-      SheafedSpace.IsOpenImmersion n.val ∧ l ≫ f = n ≫ p ∧
-      closure (v.val.hom.base '' T) ⊆ Set.range n.val.hom.base ∧
-      (∀ x : M.toSheafedSpace, (n ≫ p).val.hom.base x ∈ V → (n ≫ p).val.hom.base x ∈ O) ∧
-      InjectiveOnSections (M.ofRestrict ((Opens.map (n ≫ p).val.hom.base).obj V)) := by
-  obtain ⟨B₁,p₁,v₁,N,C,tower₁,sq₁,cN,clC,tC,csub,good⟩ :=
-    exists_separated_closure_neighborhood qc qs V cV T closed O sub
-  let A := B₁.restrict N
-  let n₀ := B₁.ofRestrict N
-  let s := n₀ ≫ p₁
-  let V₁ := (Opens.map p₁.val.hom.base).obj V
-  let W := (Opens.map s.val.hom.base).obj V
-  let F := pullback.snd f s
-  have pr₁ := tower₁.proper_and_isoOver.1
-  have cB₁ := pr₁.2.1.2.source qc
-  have qsB₁ := pr₁.1.isQuasiSeparated.source qs
-  have cA := compact_restriction N cN
-  have qsA := (isSeparated_of_mono n₀).isQuasiSeparated.source qsB₁
-  have cV₁ : IsCompact V₁.carrier := pr₁.2.1.2 _ V.isOpen cV
-  have cW : IsCompact W.carrier := (qsB₁.isQuasiCompact_open n₀ (Subtype.range_coe.symm ▸ cN))
-    _ V₁.isOpen cV₁
-  have prF : IsProper F := hf.baseChange (IsPullback.of_hasPullback f s)
-  have localIso : IsIsoOver F W := iso.baseChange_on_open s W fun x hx => good x.val x.property hx
-  obtain ⟨M,q,Z,j,k,tower,bdry,strict,openK⟩ :=
-    exists_open_strictTransform_modification F prF.1 prF.2.1 cA qsA W cW localIso
-  let t := k ≫ pullback.snd F q
-  have it : IsIso t := strict.isIso_of_open_proper prF openK W Subtype.range_coe bdry
-  let l : M ⟶ X := inv t ≫ k ≫ pullback.fst F q ≫ pullback.fst f s
-  have lf : l ≫ f = q ≫ s := by
-    change (inv t ≫ k ≫ pullback.fst F q ≫ pullback.fst f s) ≫ f = _
-    simp only [Category.assoc, pullback.condition]
-    change inv t ≫ k ≫ pullback.fst F q ≫ F ≫ s = _
-    rw [pullback.condition_assoc]
-    change inv t ≫ (k ≫ pullback.snd F q) ≫ q ≫ s = _
-    exact IsIso.inv_hom_id_assoc t _
-  obtain ⟨B,r,n,global,sqN,hn⟩ :=
-    tower.exists_extension_from_open n₀ cA cB₁ qsB₁ V₁ cV₁
-  have total := tower₁.comp global
-  obtain ⟨v,sqV⟩ := total.proper_and_isoOver.2
-  have cmp : n ≫ (r ≫ p₁) = q ≫ s := by simp only [s, ← Category.assoc, sqN.w]
-  have vr : v ≫ r = v₁ := by
-    obtain ⟨a, av, aid⟩ := sq₁.exists_lift (v ≫ r) (𝟙 _) (by
-      simpa only [Category.assoc] using sqV.w)
-    rw [Category.comp_id] at aid
-    simpa only [aid,Category.id_comp] using av.symm
-  refine ⟨B,r ≫ p₁,v,M,n,l,total,sqV,hn,lf.trans cmp.symm,?_,?_,?_⟩
-  · have rb : Set.range n.val.hom.base = r.val.hom.base ⁻¹' N.carrier := by
-      rw [(openPullback_properties sqN).2]
-      exact congrArg (Set.preimage r.val.hom.base) (show Set.range n₀.val.hom.base = N.carrier from Subtype.range_coe)
-    rw [rb]
-    apply (closure_minimal (t := r.val.hom.base ⁻¹' C) ?_
-      (clC.preimage r.val.hom.base.hom.continuous)).trans (Set.preimage_mono csub)
-    rintro _ ⟨x,hx,rfl⟩
-    change (v ≫ r).val.hom.base x ∈ C
-    rw [vr]
-    exact tC ⟨x,hx,rfl⟩
-  · intro x
-    rw [cmp]
-    exact good (q.val.hom.base x).val (q.val.hom.base x).property
-  · rw [cmp]
-    exact dense_restriction_of_boundary _ bdry
-
-end NagataVerification.PointedMonoidScheme
-
-namespace NagataVerification.PointedMonoidScheme
-
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
-universe u
-variable {X Y E V' : PointedMonoidScheme.{u}}
-
-/-- Lemma 4.14. A proper map which is an isomorphism on a neighborhood of
-a closed subset of a quasi-compact open admits a finite modification preserving
-the whole open. Its strict transform is an isomorphism on a neighborhood of the
-ordinary closure of that subset. The transforming source is the full inverse
-image of the preserved open in the original source. -/
-theorem exists_isomorphism_near_closure (f : X ⟶ Y) (hf : IsProper f)
-    (qc : IsQuasiCompactScheme Y) (qs : IsQuasiSeparatedScheme Y)
-    (V : Opens Y.toSheafedSpace) (cV : IsCompact V.carrier) (T : Set V) (closed : IsClosed T)
-    (O : Opens Y.toSheafedSpace) (sub : (Subtype.val '' T : Set Y.toSheafedSpace) ⊆ O)
-    (iso : IsIsoOver f O) (e : E ⟶ X) (a : E ⟶ Y.restrict V)
-    (sqE : IsPullback e a f (Y.ofRestrict V)) :
-    ∃ (B : PointedMonoidScheme.{u}) (p : B ⟶ Y) (v : Y.restrict V ⟶ B)
-      (H : PointedMonoidScheme.{u}) (d : E ⟶ H) (i : H ⟶ pullback f p) (N : Opens B.toSheafedSpace),
-      IsModificationPreserving V p ∧ IsPullback v (𝟙 _) p (Y.ofRestrict V) ∧
-      IsSchematicImage (d ≫ i) d i ∧ InjectiveOnSections d ∧
-      d ≫ i ≫ pullback.fst _ _ = e ∧ d ≫ i ≫ pullback.snd _ _ = a ≫ v ∧
-      closure (v.val.hom.base '' T) ⊆ N ∧ IsIsoOver (i ≫ pullback.snd _ _) N := by
-  obtain ⟨B,p,v,M,n,l,tower,sqV,hn,over,cl,good,denseM⟩ :=
-    exists_local_model_near_closure f hf qc qs V cV T closed O sub iso
-  have vopen := (openPullback_properties sqV).1
-  have vp : v ≫ p = Y.ofRestrict V := by simpa only [Category.id_comp] using sqV.w
-  have square : e ≫ f = (a ≫ v) ≫ p := by rw [Category.assoc, vp, sqE.w]
-  let F := pullback.lift e (a ≫ v) square
-  have qsv := tower.proper_and_isoOver.1.1.isQuasiSeparated.source qs
-  have rangev : IsCompact (Set.range v.val.hom.base) := by
-    rw [← Set.image_univ]
-    exact (compact_restriction V cV).image v.val.hom.base.hom.continuous
-  have qcF : IsQuasiCompact F :=
-    ((hf.2.1.2.baseChange sqE).comp (qsv.isQuasiCompact_open v rangev)).of_comp_separated
-      F (pullback.snd f p) (hf.1.baseChange (IsPullback.of_hasPullback f p)) (pullback.lift_snd ..)
-  obtain ⟨H,d,i,img,dom⟩ := exists_schematicImage F qcF
-  have fst : d ≫ i ≫ pullback.fst f p = e := by rw [← Category.assoc,img.fac,pullback.lift_fst]
-  have snd : d ≫ i ≫ pullback.snd f p = a ≫ v := by rw [← Category.assoc,img.fac,pullback.lift_snd]
-  obtain ⟨h,pb⟩ := schematicImage_isPullback_over_model f hf.1 V O iso p v sqV n l over good
-    denseM e a sqE d i img.closed dom fst snd
-  let N : Opens B.toSheafedSpace := ⟨Set.range n.val.hom.base,hn.base_open.isOpen_range⟩
-  obtain ⟨u,un⟩ := exists_open_iso_of_range n N rfl
-  have uin : u.inv ≫ n = B.ofRestrict N := by rw [← un]; simp
-  exact ⟨B,p,v,H,d,i,N,tower,sqV,img.fac.symm ▸ img,dom,fst,snd,cl,
-    u.inv ≫ h,uin ▸ (IsPullback.id_vert u.inv).paste_horiz pb⟩
-
-/-- Lemma 4.14 with the preserved open given by an arbitrary open immersion. -/
-theorem exists_isomorphism_near_closure_of_open (f : X ⟶ Y) (hf : IsProper f)
-    (qc : IsQuasiCompactScheme Y) (qs : IsQuasiSeparatedScheme Y)
-    (v₀ : V' ⟶ Y) [hv : SheafedSpace.IsOpenImmersion v₀.val] (cV : IsQuasiCompactScheme V')
-    (T : Set V'.toSheafedSpace) (closed : IsClosed T) (O : Opens Y.toSheafedSpace)
-    (sub : v₀.val.hom.base '' T ⊆ O.carrier) (iso : IsIsoOver f O)
-    (e : E ⟶ X) (a : E ⟶ V') (sqE : IsPullback e a f v₀) :
-    let V : Opens Y.toSheafedSpace := ⟨Set.range v₀.val.hom.base,hv.base_open.isOpen_range⟩
-    ∃ (B : PointedMonoidScheme.{u}) (p : B ⟶ Y) (v : V' ⟶ B)
-      (H : PointedMonoidScheme.{u}) (d : E ⟶ H) (i : H ⟶ pullback f p) (N : Opens B.toSheafedSpace),
-      IsModificationPreserving V p ∧ IsPullback v (𝟙 _) p v₀ ∧
-      IsSchematicImage (d ≫ i) d i ∧ InjectiveOnSections d ∧
-      d ≫ i ≫ pullback.fst _ _ = e ∧ d ≫ i ≫ pullback.snd _ _ = a ≫ v ∧
-      closure (v.val.hom.base '' T) ⊆ N ∧ IsIsoOver (i ≫ pullback.snd _ _) N := by
-  let V : Opens Y.toSheafedSpace := ⟨Set.range v₀.val.hom.base,hv.base_open.isOpen_range⟩
-  obtain ⟨u,eq⟩ := exists_open_iso_of_range v₀ V rfl
-  let T' := u.inv.val.hom.base ⁻¹' T
-  have ct : IsClosed T' := closed.preimage u.inv.val.hom.base.hom.continuous
-  have tsub : (Subtype.val '' T' : Set Y.toSheafedSpace) ⊆ O := by
-    rintro _ ⟨x,hx,rfl⟩
-    apply sub
-    refine ⟨u.inv.val.hom.base x,hx,?_⟩
-    have comp : u.inv ≫ v₀ = Y.ofRestrict V := by rw [← eq]; simp
-    exact congrArg (fun k : Y.restrict V ⟶ Y => k.val.hom.base x) comp
-  have cc : IsCompact V.carrier := by
-    change IsCompact (Set.range v₀.val.hom.base)
-    rw [← Set.image_univ]
-    exact cV.image v₀.val.hom.base.hom.continuous
-  have sq : IsPullback e (a ≫ u.hom) f (Y.ofRestrict V) :=
-    sqE.of_iso (Iso.refl _) (Iso.refl _) u (Iso.refl _)
-      (by simp) (by simp) (by simp) (by simpa using eq.symm)
-  obtain ⟨B,p,v,H,d,i,N,tower,over,img,dom,fst,snd,cl,io⟩ :=
-    exists_isomorphism_near_closure f hf qc qs V cc T' ct O tsub iso e (a ≫ u.hom) sq
-  refine ⟨B,p,u.hom ≫ v,H,d,i,N,tower,eq ▸ (IsPullback.id_vert u.hom).paste_horiz over,
-    img,dom,fst,by simpa only [Category.assoc] using snd,?_,io⟩
-  apply (closure_mono ?_).trans cl
-  rintro _ ⟨x,hx,rfl⟩
-  refine ⟨u.hom.val.hom.base x, ?_, rfl⟩
-  change (u.hom ≫ u.inv).val.hom.base x ∈ T
-  rw [u.hom_inv_id]
-  exact hx
+/-- The blowup of an extended generating family is a closed subscheme of
+the base change of the original blowup, for an arbitrary map of affines. -/
+theorem affineBaseBlowup_isClosedImmersion_baseChange (k : A →*₀ B) (S : Set A) :
+    IsClosedImmersion (pullback.lift (affineBaseBlowupMap (k '' S))
+      (affineBaseBlowupMapOfImage S k) (affineBaseBlowupMapOfImage_over S k).symm) := by
+  let p := affineBaseBlowupMap S
+  let p' := affineBaseBlowupMap (k '' S)
+  let v := affineBaseBlowupMapOfImage S k
+  let sq := IsPullback.of_hasPullback (affineMap k) p
+  let l := pullback.lift p' v (affineBaseBlowupMapOfImage_over S k).symm
+  have lf : l ≫ pullback.fst _ p = p' := pullback.lift_fst _ _ _
+  have ls : l ≫ pullback.snd _ p = v := pullback.lift_snd _ _ _
+  apply IsClosedImmersion.of_targetOpenCover (f := l)
+  intro z
+  obtain ⟨a, x, hx⟩ := affineBaseBlowupChart_cover S ((pullback.snd (affineMap k) p).val.hom.base z)
+  let i := affineBaseBlowupChart S a
+  let i' := affineBaseBlowupChart (k '' S) (imageIndex k a)
+  let f := affineMap (pointedPushoutInl k (coeff S a))
+  let g := affineMap (pointedPushoutInr k (coeff S a))
+  let q := chartQuotient k S a
+  have hfg : f ≫ affineMap k = (g ≫ i) ≫ p := by
+    rw [Category.assoc, affineBaseBlowupChart_over]
+    exact (affine_pushout_isPullback k (coeff S a)).w
+  let m := sq.lift f (g ≫ i) hfg
+  have mf : m ≫ pullback.fst _ p = f := sq.lift_fst _ _ _
+  have ms : m ≫ pullback.snd _ p = g ≫ i := sq.lift_snd _ _ _
+  have big : IsPullback (m ≫ pullback.fst _ p) g (affineMap k) (i ≫ p) := by
+    rw [mf, affineBaseBlowupChart_over]
+    exact affine_pushout_isPullback k (coeff S a)
+  have middle := big.of_right ms sq
+  obtain ⟨hm, rm⟩ := openPullback_properties middle
+  have cc : i' ≫ l = affineMap q ≫ m := sq.hom_ext (by
+    rw [Category.assoc, lf, Category.assoc, mf, affineBaseBlowupChart_over,
+      ← chart_affineMap_comp, chartQuotient_coeff]) (by
+    rw [Category.assoc, ls, Category.assoc, ms, ← Category.assoc, ← chart_affineMap_comp]
+    exact chartTransport_map k S a)
+  have rr : Set.range i'.val.hom.base = l.val.hom.base ⁻¹' Set.range m.val.hom.base := by
+    rw [rm]
+    change Set.range i'.val.hom.base = (l ≫ pullback.snd _ p).val.hom.base ⁻¹' _
+    rw [ls]
+    exact chartTransport_range k S a
+  exact ⟨_, _, m, i', affineMap q, hm, rm.symm ▸ ⟨x, hx⟩, isPullback_of_open_range cc rr,
+    affineMap_isClosedImmersion q (exists_surjective_blowupChart_baseChange k S a).choose_spec.1⟩
 
 end NagataVerification.PointedMonoidScheme

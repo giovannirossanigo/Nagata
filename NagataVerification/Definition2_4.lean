@@ -1,4 +1,4 @@
-import NagataVerification.Definition2_10
+import NagataVerification.PointedMonoidSchemes
 
 set_option linter.style.header false
 

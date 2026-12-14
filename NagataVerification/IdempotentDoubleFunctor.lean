@@ -1,4 +1,4 @@
-import NagataVerification.Theorem3_6Counterexample
+import NagataVerification.Example3_16
 import NagataVerification.IdempotentDoubleRealization
 import NagataVerification.RealizationPullbacks
 import Mathlib.AlgebraicGeometry.Morphisms.Proper

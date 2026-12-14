@@ -1,41 +1,90 @@
 {
+  "schema_version": 2,
   "source": "../nagata.tex",
-  "source_sha256": "53d912238a61024b3410f952f9778afc68233621fcf28a2d39cbd07b7319f72e",
-  "scope": "All named statement environments, including unlabelled remarks. References are syntactic and do not include all implicit or external dependencies.",
+  "source_sha256": "f4c1de85743e70e6468208dba40473125dd3cda76ec38d3560fb9b57097a64d3",
+  "scope": "All numbered statement environments, warnings, and unnumbered introductory definitions and theorems. Declaration links are a correspondence index, not a certification that a changed manuscript statement has been fully formalized. A successful Lean build and axiom audit certify the Lean declarations only.",
   "statements": [
     {
-      "id": "theorem@line60",
-      "kind": "theorem",
-      "source_line": 60,
-      "content_sha256": "eef6a9c83b42e5249558202dad9032c2323a4feee14e1bc3a9d4b223fce70d0c",
-      "status": "formalized",
+      "id": "unlabelled:definition*:fe27a25232469018",
+      "kind": "definition*",
+      "number": null,
+      "labels": [],
+      "source_line": 78,
+      "statement_sha256": "fe27a2523246901805c5dac857ce6e337382f2ffdc85816cf09ce69c9091dc6e",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "fe27a2523246901805c5dac857ce6e337382f2ffdc85816cf09ce69c9091dc6e",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/Proposition4_3.lean"
+      ],
+      "subject": "Compactification",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
+      "explicit_references": []
+    },
+    {
+      "id": "unlabelled:theorem*:3b7dfaf0e4bda9e0",
+      "kind": "theorem*",
+      "number": null,
+      "labels": [],
+      "source_line": 83,
+      "statement_sha256": "3b7dfaf0e4bda9e02448049b595aa98ea13117ecda24579a027dfe455daa67da",
+      "proof_sha256": "fe00380b66477a3f7576bd4e89229fd86e7458795769f093b9f486566d294c08",
+      "content_sha256": "b2417ca126e1239d8913bb83af13e50e39138f32d8cc6e8abe0d1a7235d810fd",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.hasCompactification_iff",
         "NagataVerification.PointedMonoidScheme.nagata_compactification"
       ],
-      "notes": "Existence follows from the full compactification theorem. The converse combines the factorization with Proposition 4.1.",
-      "explicit_references": []
+      "lean_sources": [
+        "NagataVerification/Theorem4_18.lean"
+      ],
+      "subject": "Compactification theorem",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [
+        "thm:discrete-pointed-nagata"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "theorem@line60"
     },
     {
       "id": "def:pointed-monoids",
       "kind": "definition",
-      "source_line": 123,
-      "content_sha256": "3b9a5e05c565b4b3641fdc3b09f951dfc1b6a95192f174527a3f45d5b07e6f0c",
-      "status": "formalized",
+      "number": "2.1",
+      "labels": [
+        "def:pointed-monoids"
+      ],
+      "source_line": 131,
+      "statement_sha256": "2d8ee16a5c49ed8ca02e108df2673fe4deb0ab1316863504d74eb1a90db7008a",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "2d8ee16a5c49ed8ca02e108df2673fe4deb0ab1316863504d74eb1a90db7008a",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedCommMonCat",
         "NagataVerification.PointedCommMonCat.fieldOneIsInitial",
         "NagataVerification.PointedCommMonCat.zeroMonoidIsTerminal"
       ],
-      "notes": "Definition2_1.lean bundles the category of pointed commutative monoids and zero-preserving multiplicative homomorphisms, allowing the zero monoid. The following initial and terminal object assertions are proved using WithZero PUnit and PUnit.",
-      "explicit_references": []
+      "lean_sources": [
+        "NagataVerification/Definition2_1.lean"
+      ],
+      "subject": "Pointed commutative monoids",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:pointed-monoids"
     },
     {
       "id": "def:monoid-algebras",
-      "kind": "definition",
-      "source_line": 129,
-      "content_sha256": "65cabd9106ffcded59fb61b42232c8ba69571df1c0037bfd42f77994fd7f6426",
-      "status": "formalized",
+      "kind": "remark",
+      "number": "2.2",
+      "labels": [
+        "def:monoid-algebras"
+      ],
+      "source_line": 138,
+      "statement_sha256": "0a768f77bbb6a9b1ab0bc9b7414c7f6b4583a7828dbc243a0adb4e6948eb47c3",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "0a768f77bbb6a9b1ab0bc9b7414c7f6b4583a7828dbc243a0adb4e6948eb47c3",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.FreePointedMonoid",
         "NagataVerification.PolynomialPointedMonoid",
@@ -43,28 +92,52 @@
         "NagataVerification.PolynomialPointedMonoid.underHomEquiv_natural",
         "NagataVerification.PolynomialPointedMonoid.range_eval"
       ],
-      "notes": "Polynomial pointed monoids extend the coefficients of free monomials. Evaluation gives the natural bijection on actual hom-sets in the undercategory, and its image is precisely the submonoid generated by the coefficients and chosen values.",
-      "explicit_references": []
+      "lean_sources": [
+        "NagataVerification/Remark2_2.lean"
+      ],
+      "subject": "Polynomial pointed monoids",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:monoid-algebras"
     },
     {
       "id": "def:finite-type-monoids",
       "kind": "definition",
-      "source_line": 137,
-      "content_sha256": "e706dc868a20375afdbef954bd679ca02ae20b2b25685be4705c1b5c45b622c7",
-      "status": "formalized",
+      "number": "2.3",
+      "labels": [
+        "def:finite-type-monoids"
+      ],
+      "source_line": 147,
+      "statement_sha256": "9dbf3f8af9ee0063910a9d65156a82922010251ced0fe3a83791e428957518d3",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "9dbf3f8af9ee0063910a9d65156a82922010251ced0fe3a83791e428957518d3",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.MonoidFiniteType",
         "NagataVerification.monoidFiniteType_iff_polynomial_quotient"
       ],
-      "notes": "Finite generation over the coefficient monoid is equivalent to existence of a surjection of coefficient algebras from a polynomial pointed monoid in finitely many variables.",
-      "explicit_references": []
+      "lean_sources": [
+        "NagataVerification/Definition2_3.lean"
+      ],
+      "subject": "Finite type for monoids",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:finite-type-monoids"
     },
     {
       "id": "def:monoid-ideals",
       "kind": "definition",
-      "source_line": 141,
-      "content_sha256": "9279775f4d40a9cc1b6de922211096a5c1f9ce65a76b9a1bd55ece6ed8e1f825",
-      "status": "formalized",
+      "number": "2.4",
+      "labels": [
+        "def:monoid-ideals"
+      ],
+      "source_line": 151,
+      "statement_sha256": "3e51d141484782b54ef68ca74dfea03ea4090dbe3c13052e6431e8d29e1b93f5",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "3e51d141484782b54ef68ca74dfea03ea4090dbe3c13052e6431e8d29e1b93f5",
+      "status": "needs_review",
       "lean_declarations": [
         "SemigroupIdeal",
         "NagataVerification.congruenceNullIdeal",
@@ -75,87 +148,289 @@
         "NagataVerification.PointedIdeal.prime_iff",
         "NagataVerification.PointedIdeal.le_nonunits_of_proper"
       ],
-      "notes": "Ideals containing zero have the generated-ideal formula; the union of two ideals is an ideal, every proper ideal is contained in the nonunits, and the complement characterizes primality.",
+      "lean_sources": [
+        "NagataVerification/Definition2_4.lean"
+      ],
+      "subject": "Ideals and prime ideals",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:monoid-ideals"
+    },
+    {
+      "id": "unlabelled:notation:047d19a3c79804ed",
+      "kind": "notation",
+      "number": "2.5",
+      "labels": [],
+      "source_line": 156,
+      "statement_sha256": "047d19a3c79804ed47ff5f5943bb55e345d15c3d8b4839c7f43572478bd9a8f8",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "047d19a3c79804ed47ff5f5943bb55e345d15c3d8b4839c7f43572478bd9a8f8",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/Definition2_4.lean"
+      ],
+      "subject": "Finitely generated ideals",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
+      "explicit_references": []
+    },
+    {
+      "id": "remark: unique",
+      "kind": "remark",
+      "number": "2.6",
+      "labels": [
+        "remark: unique"
+      ],
+      "source_line": 161,
+      "statement_sha256": "8f3fae71a5f87d149158926d48eaf93c2c84e81459eb7c0f7f7114367c8af359",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "8f3fae71a5f87d149158926d48eaf93c2c84e81459eb7c0f7f7114367c8af359",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/Definition2_4.lean"
+      ],
+      "subject": "Union of ideals and the unique maximal ideal",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
+      "explicit_references": []
+    },
+    {
+      "id": "def:local-monoid-homomorphisms",
+      "kind": "definition",
+      "number": "2.7",
+      "labels": [
+        "def:local-monoid-homomorphisms"
+      ],
+      "source_line": 165,
+      "statement_sha256": "4fe07d77a18a8ef0072bc4db92223f370a3631f09021b517480f0b98069f6ee8",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "4fe07d77a18a8ef0072bc4db92223f370a3631f09021b517480f0b98069f6ee8",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/PointedMonoidSchemes.lean"
+      ],
+      "subject": "Local homomorphisms",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
       "explicit_references": []
     },
     {
       "id": "def:congruences",
       "kind": "definition",
-      "source_line": 150,
-      "content_sha256": "6e443f3f4699f42ed9abd4591f2ed71c43c038b9299ae2e71b3552862cc1ae53",
-      "status": "formalized",
+      "number": "2.8",
+      "labels": [
+        "def:congruences"
+      ],
+      "source_line": 171,
+      "statement_sha256": "ea36000bb7ac54d852c5cac28fb0e7810382a08c6cabd4feaf2c6732a9c99e38",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "ea36000bb7ac54d852c5cac28fb0e7810382a08c6cabd4feaf2c6732a9c99e38",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.congruenceQuotient_universal",
         "NagataVerification.congruenceNullIdeal",
         "NagataVerification.idealCongruence",
         "NagataVerification.surjectiveQuotientEquiv"
       ],
-      "notes": "Pointed quotient, universal property, null ideal, ideal quotient and the following surjection assertion are formalized.",
+      "lean_sources": [
+        "NagataVerification/Definition2_8.lean"
+      ],
+      "subject": "Congruences and quotients",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:congruences"
+    },
+    {
+      "id": "lemma:surjection-kernel-congruence",
+      "kind": "lemma",
+      "number": "2.9",
+      "labels": [
+        "lemma:surjection-kernel-congruence"
+      ],
+      "source_line": 177,
+      "statement_sha256": "7e813dcbb7915d6ebd34faf5cfb897f4d2886dfbd8442d3127fc23d1f283e757",
+      "proof_sha256": "b92d074308b1871aeb4d195030c3259df82d912594c29d0e8568c7fa01a50d2e",
+      "content_sha256": "f41b985713b22abcb7a0e7a7c306d6fe1ca5c89c2638a8398421f861539ac6a0",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/Definition2_8.lean"
+      ],
+      "subject": "Quotients by kernel congruences",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
+      "explicit_references": []
+    },
+    {
+      "id": "unlabelled:remark:c3523edc0db13b19",
+      "kind": "remark",
+      "number": "2.10",
+      "labels": [],
+      "source_line": 190,
+      "statement_sha256": "c3523edc0db13b193087f6f3165a086b7636d2008c2ef579f4f415a4e7c51fac",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "c3523edc0db13b193087f6f3165a086b7636d2008c2ef579f4f415a4e7c51fac",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/Definition2_8.lean"
+      ],
+      "subject": "Quotient by an ideal",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
       "explicit_references": []
     },
     {
       "id": "def:localization",
       "kind": "definition",
-      "source_line": 160,
-      "content_sha256": "b46ed0f78c4b7ac1437ca6a1b51ef06458e142e290a09f468fdee6e1a4b4b1d7",
-      "status": "formalized",
+      "number": "2.11",
+      "labels": [
+        "def:localization"
+      ],
+      "source_line": 201,
+      "statement_sha256": "bc98d932eb05bedf5b11eae9803cc852f50cdc6df028f51d30ef7b6cebaec694",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "bc98d932eb05bedf5b11eae9803cc852f50cdc6df028f51d30ef7b6cebaec694",
+      "status": "needs_review",
       "lean_declarations": [
         "Submonoid.LocalizationMap",
         "Submonoid.LocalizationMap.lift₀",
         "NagataVerification.PointedLocalization.existsUnique_lift",
         "NagataVerification.PointedLocalization.fraction_eq_iff"
       ],
-      "notes": "The pointed localization has the required fraction relation and universal property, including localization at a family containing zero.",
+      "lean_sources": [
+        "NagataVerification/Definition2_11.lean"
+      ],
+      "subject": "Localization",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:localization"
+    },
+    {
+      "id": "constr:localization",
+      "kind": "construction",
+      "number": "2.12",
+      "labels": [
+        "constr:localization"
+      ],
+      "source_line": 206,
+      "statement_sha256": "c4acf6a93f621fbe6394dea70953f5daa17392ada92b6a8ed7d1720fad54c93a",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "c4acf6a93f621fbe6394dea70953f5daa17392ada92b6a8ed7d1720fad54c93a",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/Definition2_11.lean"
+      ],
+      "subject": "Construction by fractions",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
+      "explicit_references": [
+        "def:localization"
+      ]
+    },
+    {
+      "id": "unlabelled:notation:1fb62cfd82aba5d1",
+      "kind": "notation",
+      "number": "2.13",
+      "labels": [],
+      "source_line": 228,
+      "statement_sha256": "1fb62cfd82aba5d1afe0398d0ecae85f0b56183d5e72965df63655818d3ee4b6",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "1fb62cfd82aba5d1afe0398d0ecae85f0b56183d5e72965df63655818d3ee4b6",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/Definition2_11.lean"
+      ],
+      "subject": "Localization at one element",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
       "explicit_references": []
     },
     {
       "id": "def:cancellation",
       "kind": "definition",
-      "source_line": 170,
-      "content_sha256": "f5d53d267e5803014e18167ec73281c7c04d9fcea6c73dab14820727e947ae3b",
-      "status": "formalized",
+      "number": "2.14",
+      "labels": [
+        "def:cancellation"
+      ],
+      "source_line": 232,
+      "statement_sha256": "a491bc2714b3d23ba258b5cbdc1b41ccc54267722856235d7730d14e712e427f",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "a491bc2714b3d23ba258b5cbdc1b41ccc54267722856235d7730d14e712e427f",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.cancellation_iff_isCancelMulZero",
         "NagataVerification.PointedFractionGroup",
         "NagataVerification.pointedFractionGroupMap",
         "NagataVerification.pointedFractionGroup_is_pointed_group"
       ],
-      "notes": "Cancellation is represented by IsCancelMulZero with Nontrivial required separately. The equivalence with the explicit elementwise condition is proved. The pointed fraction group is WithZero of the Grothendieck group of nonZeroDivisors, which equal the nonzero elements under these hypotheses; its structural map and pointed-group property are verified. Reviewed against the current manuscript: nonzero means Nontrivial, cancellation includes zero arguments, and the fraction-group construction has the specified structural map. The terminology citation introduces no additional mathematical assertion.",
-      "explicit_references": []
+      "lean_sources": [
+        "NagataVerification/Definition2_14.lean"
+      ],
+      "subject": "Cancellation and fraction groups",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:cancellation"
     },
     {
-      "id": "remark@line178",
+      "id": "remark:cancellation-localization",
       "kind": "remark",
-      "source_line": 178,
-      "content_sha256": "2fb95b1a4318c022ddaf55e6226c6eaacecdb7f7e725705a9cd40417d540f82d",
-      "status": "formalized",
+      "number": "2.15",
+      "labels": [
+        "remark:cancellation-localization"
+      ],
+      "source_line": 242,
+      "statement_sha256": "d395646e175140b17d6fd9684d7eeaec79097ebd7fcb4be9af37480955a787b2",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "d395646e175140b17d6fd9684d7eeaec79097ebd7fcb4be9af37480955a787b2",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.cancellable_iff_localizationAway_injective",
         "NagataVerification.pointedFractionGroupMap_injective"
       ],
-      "notes": "Both assertions checked against the current unlabelled Remark 2.8: cancellation iff injectivity of principal localization, and injectivity into the pointed fraction group. Status restored after the unlabelled statement moved lines.",
-      "explicit_references": []
+      "lean_sources": [
+        "NagataVerification/Remark2_15.lean"
+      ],
+      "subject": "Cancellation under localization",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "remark@line178"
     },
     {
-      "id": "notation@line183",
-      "kind": "notation",
-      "source_line": 183,
-      "content_sha256": "12424e2a941143a60d7b6fbe4aaebf82db0e085804a2b4f2393b5960de527434",
-      "status": "formalized",
-      "lean_declarations": [
-        "NagataVerification.pointedPushout_isPushout",
-        "NagataVerification.pointedPushout_exists_pair",
-        "NagataVerification.pointedPushoutInr_surjective"
+      "id": "constr:monoid-spectrum",
+      "kind": "construction",
+      "number": "2.16",
+      "labels": [
+        "constr:monoid-spectrum"
       ],
-      "notes": "The balanced quotient has the categorical pushout universal property among pointed commutative monoids. Every element is a product of images from the two factors.",
+      "source_line": 251,
+      "statement_sha256": "b621e880cc577b030b20efa258582899cd52ce913d8a96ff7f5a37ec6718e82e",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "b621e880cc577b030b20efa258582899cd52ce913d8a96ff7f5a37ec6718e82e",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/PointedMonoidSchemes.lean"
+      ],
+      "subject": "Spectrum and structure sheaf",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
       "explicit_references": []
     },
     {
       "id": "def:monoid-schemes",
       "kind": "definition",
-      "source_line": 198,
-      "content_sha256": "6481579005bc36effa26c5a13a4540bffce3db8f5f09fa61c460ff61e3fde0dc",
-      "status": "formalized",
+      "number": "2.17",
+      "labels": [
+        "def:monoid-schemes"
+      ],
+      "source_line": 273,
+      "statement_sha256": "c5efc1a12c62852971f6fea6f35c3c3831b9f8a203d00dba1e725cdbf23b6ee3",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "c5efc1a12c62852971f6fea6f35c3c3831b9f8a203d00dba1e725cdbf23b6ee3",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidSpectrum",
         "NagataVerification.PointedMonoidSpectrum.principalOpen_basis",
@@ -287,15 +562,67 @@
         "NagataVerification.PointedMonoidScheme.hom_ext_affine_opens",
         "NagataVerification.PointedMonoidScheme.existsUnique_lift_of_affine_opens"
       ],
-      "notes": "Definition 2.10 checked against nagata.tex: prime spectra with principal opens and closed vanishing sets; the pointed-monoid structure sheaf with compatible principal-section localization isomorphisms; locally affine pointed-monoid sheafed spaces, affine objects, and their category of local morphisms are constructed. Morphisms use mathlib’s standard pushforward formulation of sheaf maps. Neighborhood locality is proved equivalent to preservation and reflection of units on general categorical pointed-monoid stalks; the stalk colimit universal property is proved. The following affine assertions are also proved: spectrumFunctorFullyFaithful reconstructs every local affine morphism from global sections, with both inverse laws; spectrumFunctor_essImage_iff identifies the essential image with affine schemes; global sections recover coefficients and the zero monoid has empty spectrum. Supporting arbitrary open restrictions and generic open gluing with unique descent are proved. This status does not claim the specific global blowups, schematic images, or chapter 4 lemmas, which retain their separate incomplete statuses.",
+      "lean_sources": [
+        "NagataVerification/PointedMonoidSchemes.lean"
+      ],
+      "subject": "Pointed monoid schemes",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:monoid-schemes"
+    },
+    {
+      "id": "def:monoid-scheme-morphisms",
+      "kind": "definition",
+      "number": "2.18",
+      "labels": [
+        "def:monoid-scheme-morphisms"
+      ],
+      "source_line": 278,
+      "statement_sha256": "357ed4d16b66307c47e54c211bc0e436e8c6003a3dda3c4040e07c58d39809ad",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "357ed4d16b66307c47e54c211bc0e436e8c6003a3dda3c4040e07c58d39809ad",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/PointedMonoidSchemes.lean"
+      ],
+      "subject": "Morphisms of pointed monoid schemes",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
+      "explicit_references": [
+        "def:local-monoid-homomorphisms"
+      ]
+    },
+    {
+      "id": "unlabelled:remark:dbfa29d93d494489",
+      "kind": "remark",
+      "number": "2.19",
+      "labels": [],
+      "source_line": 283,
+      "statement_sha256": "dbfa29d93d4944891e0f18855e1a578b1491c0b20a05235aebf20eeaa9e75f38",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "dbfa29d93d4944891e0f18855e1a578b1491c0b20a05235aebf20eeaa9e75f38",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/PointedMonoidSchemes.lean"
+      ],
+      "subject": "Global sections and the spectrum functor",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
       "explicit_references": []
     },
     {
       "id": "def:immersions",
       "kind": "definition",
-      "source_line": 226,
-      "content_sha256": "458cc0a20695c09dcd25841e0d88442a83ed9e12e3dd66bb64a7ff118453bfc1",
-      "status": "formalized",
+      "number": "2.20",
+      "labels": [
+        "def:immersions"
+      ],
+      "source_line": 311,
+      "statement_sha256": "333f746026e2ce80969ac95d53c0160eb79b44031651c9cb2e87a6ac53f2ed28",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "333f746026e2ce80969ac95d53c0160eb79b44031651c9cb2e87a6ac53f2ed28",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.isOpenImmersion_iff_exists_iso_restrict",
         "NagataVerification.PointedMonoidScheme.IsAffineMorphism",
@@ -306,29 +633,458 @@
         "NagataVerification.PointedMonoidScheme.HasClosedDiagonal.isClosedImmersion",
         "NagataVerification.PointedMonoidScheme.IsClosedImmersion.isAffineMorphism"
       ],
-      "notes": "All three morphism predicates use affine tests or open restrictions as in the article. The closed-immersion presentation implies that the inverse image of every affine open is affine.",
+      "lean_sources": [
+        "NagataVerification/Definition2_20Affine.lean"
+      ],
+      "subject": "Open, closed and affine morphisms",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:immersions"
+    },
+    {
+      "id": "unlabelled:notation:8dd7dd523bab0510",
+      "kind": "notation",
+      "number": "2.21",
+      "labels": [],
+      "source_line": 321,
+      "statement_sha256": "8dd7dd523bab0510b9750198d6b0018314cbf31b86643efd922fd8a8eb485087",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "8dd7dd523bab0510b9750198d6b0018314cbf31b86643efd922fd8a8eb485087",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/Definition4_2.lean"
+      ],
+      "subject": "Boundary of an open subscheme",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
+      "explicit_references": []
+    },
+    {
+      "id": "lemma:affine-unique-closed-point",
+      "kind": "lemma",
+      "number": "2.22",
+      "labels": [
+        "lemma:affine-unique-closed-point"
+      ],
+      "source_line": 325,
+      "statement_sha256": "09cebe8620eae59e26a5643976e5bf568547dac08de549900a5b63394544cc7c",
+      "proof_sha256": "986e93768ff9877524007ec13748aceefba5ee9b88ec4738bd89fcba391a29fa",
+      "content_sha256": "9d2a8f1b3a802a0db3e5cf5be6469c33fe515274c29ef8fd47cc349226bfd52d",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/PointedMonoidSchemes.lean"
+      ],
+      "subject": "Unique closed point of an affine scheme",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
       "explicit_references": []
     },
     {
       "id": "lemma:affine-open-principal",
       "kind": "lemma",
-      "source_line": 237,
-      "content_sha256": "a1c43050be4c1289f6fbb722756380078d795ec2b03f30df08fcca1b9de74f58",
-      "status": "formalized",
+      "number": "2.23",
+      "labels": [
+        "lemma:affine-open-principal"
+      ],
+      "source_line": 341,
+      "statement_sha256": "87813c0cbbcf7f4151c33e3c996f92caba009c86ff99645d44e8cc62e7b7febb",
+      "proof_sha256": "ef7e8b101fe7ed5e5510283c41d2beca0d6692e73cb4201712eae7256415febd",
+      "content_sha256": "1dcb8327eab599eff5c22f879f31775e6c827f3a4dafa45e7df499fca7aa0980",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidSpectrum.open_range_eq_basicOpen",
         "NagataVerification.PointedMonoidScheme.affine_open_range_eq_basicOpen",
         "NagataVerification.PointedMonoidScheme.affine_open_is_principal"
       ],
-      "notes": "Full Lemma 2.12 proved for any nonempty affine scheme W and open immersion W → Spec(A). An affine presentation supplies a maximal point; a principal neighborhood of its image pulls back to the whole affine source. Hence the image is D(a). affine_open_is_principal constructs a scheme isomorphism W ≅ principalOpen a commuting with the original ambient inclusion, using the actual restricted structure sheaf. Nontriviality of the coordinate monoid of W is derived from nonemptiness, not added as an assumption.",
+      "lean_sources": [
+        "NagataVerification/Lemma2_23.lean"
+      ],
+      "subject": "Affine opens are principal",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [
+        "lemma:affine-unique-closed-point"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "lemma:affine-open-principal"
+    },
+    {
+      "id": "unlabelled:remark:6f8d8bbcd89921a0",
+      "kind": "remark",
+      "number": "2.24",
+      "labels": [],
+      "source_line": 350,
+      "statement_sha256": "6f8d8bbcd89921a0e522a1002af915707c995594b051fc38c3421f07e9c9edee",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "6f8d8bbcd89921a0e522a1002af915707c995594b051fc38c3421f07e9c9edee",
+      "status": "needs_review",
+      "lean_declarations": [
+        "NagataVerification.PointedMonoidScheme.existsUnique_openCover_desc",
+        "NagataVerification.PointedMonoidScheme.isPullback_of_affine_tests",
+        "NagataVerification.PointedMonoidScheme.affine_pushout_isPullback",
+        "NagataVerification.PointedMonoidScheme.hasPullback_of_open_cover",
+        "NagataVerification.PointedMonoidScheme.hasPullback_of_schemes",
+        "NagataVerification.PointedMonoidScheme.glue_existsUnique_desc"
+      ],
+      "lean_sources": [
+        "NagataVerification/MonoidPushouts.lean",
+        "NagataVerification/FiberProductsAndGluing.lean"
+      ],
+      "subject": "Pushouts, fiber products and gluing",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "remark@line257"
+    },
+    {
+      "id": "lemma:closed-immersion-calculus",
+      "kind": "lemma",
+      "number": "2.25",
+      "labels": [
+        "lemma:closed-immersion-calculus"
+      ],
+      "source_line": 371,
+      "statement_sha256": "54d4f1d978b015bdbcca6cf21f20ddb1af76b443b914132b67d5dee86cd3b1f1",
+      "proof_sha256": "28368e58ca54129dc2710938f8bf78a79d89a4c21bb6ce365d206e8434aea8bc",
+      "content_sha256": "a4bf91e6edff80f4c1959b03dffcb8398d463d1e7de17b8cdba01d1372301175",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/Proposition3_10.lean"
+      ],
+      "subject": "Properties of closed immersions",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
+      "explicit_references": [
+        "lemma:affine-unique-closed-point"
+      ]
+    },
+    {
+      "id": "def:realization",
+      "kind": "construction",
+      "number": "2.26",
+      "labels": [
+        "def:realization"
+      ],
+      "source_line": 409,
+      "statement_sha256": "9903a380ada8e47e6323ed18f333468f1453315814dc6ba1560069120ecd9e25",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "9903a380ada8e47e6323ed18f333468f1453315814dc6ba1560069120ecd9e25",
+      "status": "needs_review",
+      "lean_declarations": [
+        "NagataVerification.PointedMonoidAlgebra.basis",
+        "NagataVerification.PointedMonoidAlgebra.adjunction",
+        "NagataVerification.PointedMonoidAlgebra.awayEquiv",
+        "NagataVerification.Realization.overFunctor",
+        "NagataVerification.Realization.affineComparisonAll",
+        "NagataVerification.Realization.localPointEquiv"
+      ],
+      "lean_sources": [
+        "NagataVerification/Construction2_26.lean",
+        "NagataVerification/RealizationGluing.lean"
+      ],
+      "subject": "Realization over a field",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:realization"
+    },
+    {
+      "id": "def:qcqs",
+      "kind": "definition",
+      "number": "2.27",
+      "labels": [
+        "def:qcqs"
+      ],
+      "source_line": 426,
+      "statement_sha256": "3a4c7e903d3e0ebd6f1c8f9d4f87296cd1cea7ab9c1a0757831cdda77f3faaf1",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "3a4c7e903d3e0ebd6f1c8f9d4f87296cd1cea7ab9c1a0757831cdda77f3faaf1",
+      "status": "needs_review",
+      "lean_declarations": [
+        "NagataVerification.PointedMonoidScheme.IsQuasiCompactScheme",
+        "NagataVerification.PointedMonoidScheme.IsQuasiSeparatedScheme",
+        "NagataVerification.PointedMonoidScheme.exists_finite_affine_cover",
+        "NagataVerification.PointedMonoidScheme.isQuasiCompact_iff_affine_tests",
+        "NagataVerification.PointedMonoidScheme.IsQuasiSeparatedScheme.isCompact_inter"
+      ],
+      "lean_sources": [
+        "NagataVerification/Definition2_27.lean"
+      ],
+      "subject": "Quasi-compactness and quasi-separatedness",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:qcqs"
+    },
+    {
+      "id": "lemma:quasi-compactness-calculus",
+      "kind": "lemma",
+      "number": "2.28",
+      "labels": [
+        "lemma:quasi-compactness-calculus"
+      ],
+      "source_line": 435,
+      "statement_sha256": "8a0c50cdee0eb471340bbc477a93919f38ce47f270d3fef9f78171ba366ed80e",
+      "proof_sha256": "03f0327ae61704700df73dec1fbb21a93663f535906d3e447d47c74d83525e86",
+      "content_sha256": "c51d346469e2db961fbbeb6942695398f0d16e707de7c90335c074d292a396d4",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/Definition2_27Geometry.lean",
+        "NagataVerification/Definition3_7.lean",
+        "NagataVerification/Proposition3_10.lean"
+      ],
+      "subject": "Quasi-compactness calculus",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
+      "explicit_references": [
+        "lemma:affine-open-principal",
+        "lemma:affine-unique-closed-point"
+      ]
+    },
+    {
+      "id": "def:schematic-image",
+      "kind": "definition",
+      "number": "2.29",
+      "labels": [
+        "def:schematic-image"
+      ],
+      "source_line": 489,
+      "statement_sha256": "394a293c8c6ac118504503869d70c5ca9ec6f3847284c91d896d1c2dca189d4a",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "394a293c8c6ac118504503869d70c5ca9ec6f3847284c91d896d1c2dca189d4a",
+      "status": "needs_review",
+      "lean_declarations": [
+        "NagataVerification.PointedMonoidScheme.IsSchematicImage",
+        "NagataVerification.PointedMonoidScheme.IsSchematicImage.existsUnique_iso",
+        "NagataVerification.PointedMonoidScheme.IsSchematicImage.comp_closed"
+      ],
+      "lean_sources": [
+        "NagataVerification/Definition2_29.lean"
+      ],
+      "subject": "Schematic image",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:schematic-image"
+    },
+    {
+      "id": "constr:schematic-image",
+      "kind": "construction",
+      "number": "2.30",
+      "labels": [
+        "constr:schematic-image"
+      ],
+      "source_line": 495,
+      "statement_sha256": "64db6dd627f48109a67e024f3fbd4e3ba99ad50811d6c344f6772ca4f7355c0d",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "64db6dd627f48109a67e024f3fbd4e3ba99ad50811d6c344f6772ca4f7355c0d",
+      "status": "needs_review",
+      "lean_declarations": [
+        "NagataVerification.kernelQuotient_universal",
+        "NagataVerification.kernelQuotient_localization",
+        "NagataVerification.localizationFiniteProductEquiv",
+        "NagataVerification.localizationFiniteEqualizerEquiv",
+        "NagataVerification.PointedMonoidScheme.globalCoefficientMap",
+        "NagataVerification.PointedMonoidScheme.factors_affine_quotient_iff",
+        "NagataVerification.PointedMonoidScheme.exists_schematicImage_affine",
+        "NagataVerification.PointedMonoidScheme.exists_power_of_equal_on_principal",
+        "NagataVerification.PointedMonoidScheme.injectiveOnSections_of_injective_globalCoefficients",
+        "NagataVerification.PointedMonoidScheme.exists_schematicImage_affine_with_injective_sections",
+        "NagataVerification.PointedMonoidScheme.exists_schematicImage",
+        "NagataVerification.PointedMonoidScheme.schematicImage_open_restriction"
+      ],
+      "lean_sources": [
+        "NagataVerification/Construction2_30Gluing.lean"
+      ],
+      "subject": "Construction of the schematic image",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [
+        "def:schematic-image",
+        "lemma:closed-immersion-calculus",
+        "lemma:quasi-compactness-calculus",
+        "lemma:surjection-kernel-congruence"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "constr:schematic-image"
+    },
+    {
+      "id": "def:schematic-density",
+      "kind": "definition",
+      "number": "2.31",
+      "labels": [
+        "def:schematic-density"
+      ],
+      "source_line": 564,
+      "statement_sha256": "ea7d5e091a84f4fc436a80eb0f8fe49d6837b9786bf9bb94649604f7671d9582",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "ea7d5e091a84f4fc436a80eb0f8fe49d6837b9786bf9bb94649604f7671d9582",
+      "status": "needs_review",
+      "lean_declarations": [
+        "NagataVerification.PointedMonoidScheme.InjectiveOnSections",
+        "NagataVerification.PointedMonoidScheme.IsSchematicallyDense",
+        "NagataVerification.PointedMonoidScheme.InjectiveOnSections.restrict_open"
+      ],
+      "lean_sources": [
+        "NagataVerification/Definition2_31.lean"
+      ],
+      "subject": "Schematic density",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:schematic-density"
+    },
+    {
+      "id": "remark:cancellable-boundary-schematic-density",
+      "kind": "remark",
+      "number": "2.32",
+      "labels": [
+        "remark:cancellable-boundary-schematic-density"
+      ],
+      "source_line": 568,
+      "statement_sha256": "8d23034dd07ae061fd0a561ee0c64f89a6c27b60939a564fe41de42fc3d909b2",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "8d23034dd07ae061fd0a561ee0c64f89a6c27b60939a564fe41de42fc3d909b2",
+      "status": "needs_review",
+      "lean_declarations": [
+        "NagataVerification.PointedMonoidScheme.HasCancellableBoundary.on_affine_open",
+        "NagataVerification.PointedMonoidScheme.HasCancellableBoundary.isSchematicallyDense"
+      ],
+      "lean_sources": [
+        "NagataVerification/Remark2_32.lean"
+      ],
+      "subject": "Cancellable boundary and schematic density",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [
+        "remark:cancellation-localization"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "remark@line316"
+    },
+    {
+      "id": "def:strict-transform",
+      "kind": "definition",
+      "number": "2.33",
+      "labels": [
+        "def:strict-transform"
+      ],
+      "source_line": 575,
+      "statement_sha256": "a331ca77ae0426571fc45eddcf1b952b114c2a727d5a5581fb5f6dc8ce9ed76d",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "a331ca77ae0426571fc45eddcf1b952b114c2a727d5a5581fb5f6dc8ce9ed76d",
+      "status": "needs_review",
+      "lean_declarations": [
+        "NagataVerification.PointedMonoidScheme.IsStrictTransform",
+        "NagataVerification.PointedMonoidScheme.IsStrictTransform.existsUnique_iso"
+      ],
+      "lean_sources": [
+        "NagataVerification/Definition2_33.lean"
+      ],
+      "subject": "Strict transform",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:strict-transform"
+    },
+    {
+      "id": "lemma:schematic-image-compatibility",
+      "kind": "lemma",
+      "number": "2.34",
+      "labels": [
+        "lemma:schematic-image-compatibility"
+      ],
+      "source_line": 604,
+      "statement_sha256": "f75b920c764b34436b552860c7e22f42fc178cdcd470676acdfb417dc6cdf8a4",
+      "proof_sha256": "4cd2af64d6ad1cefe50eb2d3d2c01afff041b7191cafa5a82f9e0362c0fdd3da",
+      "content_sha256": "70d6df753bc5c9fe9ca9708d3ed99c797a3a035820e33230775c6c7035f485d1",
+      "status": "needs_review",
+      "lean_declarations": [
+        "NagataVerification.PointedMonoidScheme.InjectiveOnSections.factor_closed",
+        "NagataVerification.PointedMonoidScheme.IsSchematicImage.precomp_dense",
+        "NagataVerification.PointedMonoidScheme.IsStrictTransform.of_schematicImage_iterated",
+        "NagataVerification.PointedMonoidScheme.IsStrictTransform.iterate"
+      ],
+      "lean_sources": [
+        "NagataVerification/Lemma2_34.lean"
+      ],
+      "subject": "Compatibility of schematic images",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [
+        "constr:schematic-image",
+        "lemma:closed-immersion-calculus"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "lemma:schematic-image-compatibility"
+    },
+    {
+      "id": "def:projective-spectrum",
+      "kind": "construction",
+      "number": "2.35",
+      "labels": [
+        "def:projective-spectrum"
+      ],
+      "source_line": 633,
+      "statement_sha256": "e98da05844c8c0d000824c72a70da4b481d4c5be126bcb9bafd0933c2b19584b",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "e98da05844c8c0d000824c72a70da4b481d4c5be126bcb9bafd0933c2b19584b",
+      "status": "needs_review",
+      "lean_declarations": [
+        "NagataVerification.HomogeneousPolynomial.mem_range_iff_degreeZero",
+        "NagataVerification.ProjectiveSpace.affineChart_isPullback",
+        "NagataVerification.ProjectiveSpace.affineChart_gluing",
+        "NagataVerification.ProjectiveSpace.baseChange",
+        "NagataVerification.MonoidGrading.degreeZeroChart",
+        "NagataVerification.MonoidGrading.chartRestrict_isLocalization",
+        "NagataVerification.MonoidGrading.mProj",
+        "NagataVerification.MonoidGrading.mProjToBase",
+        "NagataVerification.MonoidGrading.mProj_closedImmersion_of_surjective",
+        "NagataVerification.HomogeneousPolynomial.toGradedChart_bijective",
+        "NagataVerification.MonoidGrading.standardChart_toBase",
+        "NagataVerification.MonoidGrading.mProjIsoOfGenerators",
+        "NagataVerification.HomogeneousPolynomial.exists_projectiveIso_over",
+        "NagataVerification.ProjectiveSpace.polynomialMProj_baseChange"
+      ],
+      "lean_sources": [
+        "NagataVerification/Construction2_35MProj.lean"
+      ],
+      "subject": "Projective spectrum",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:projective-spectrum"
+    },
+    {
+      "id": "constr:projective-space",
+      "kind": "construction",
+      "number": "2.36",
+      "labels": [
+        "constr:projective-space"
+      ],
+      "source_line": 684,
+      "statement_sha256": "255df91d1365d065b2008b3fa2ae830df0003e7077e390a2db9b59898a7e1d0b",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "255df91d1365d065b2008b3fa2ae830df0003e7077e390a2db9b59898a7e1d0b",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/PolynomialMProj.lean",
+        "NagataVerification/GradedProjectiveQuotientOver.lean"
+      ],
+      "subject": "Projective spaces",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
       "explicit_references": []
     },
     {
       "id": "def:ideal-sheaves",
       "kind": "definition",
-      "source_line": 247,
-      "content_sha256": "ce7fe4c7327db30c9a557c24b9cbb038deabf7a6c33903042bf28941121ba1df",
-      "status": "formalized",
+      "number": "2.37",
+      "labels": [
+        "def:ideal-sheaves"
+      ],
+      "source_line": 706,
+      "statement_sha256": "4e5867f8bb085f6170e22111301ad7af62ae00537782e35092ff8150edfdae9e",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "4e5867f8bb085f6170e22111301ad7af62ae00537782e35092ff8150edfdae9e",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidSpectrum.AffineIdealSheaf.presheaf_isSheaf",
         "NagataVerification.PointedMonoidSpectrum.AffineIdealSheaf.inclusion_mono",
@@ -389,220 +1145,52 @@
         "NagataVerification.PointedMonoidScheme.PointedAction.idealSheafOrderIsoSubobject",
         "NagataVerification.PointedMonoidScheme.PointedAction.isFreeOfRankOne_iff_actionIso"
       ],
-      "notes": "Sheaves of ideals correspond as an ordered set to categorical subobjects of the regular pointed action. The action-isomorphism characterization recovers freeness of rank one. Extension, open restriction, and cancellable generators on affine opens are checked.",
-      "explicit_references": []
+      "lean_sources": [
+        "NagataVerification/Definition2_37Subobject.lean"
+      ],
+      "subject": "Ideal sheaves and invertibility",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:ideal-sheaves"
     },
     {
-      "id": "notation@line254",
+      "id": "unlabelled:notation:272ac364bf599495",
       "kind": "notation",
-      "source_line": 254,
-      "content_sha256": "4f9eb6b6098075ac900dfef29dd1bfc20c5aceb0ac31c2e7793e30deb10f6176",
-      "status": "formalized",
+      "number": "2.38",
+      "labels": [],
+      "source_line": 715,
+      "statement_sha256": "272ac364bf59949508af549412437d9c046f818fed5b83101c3ee7f493ba0411",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "272ac364bf59949508af549412437d9c046f818fed5b83101c3ee7f493ba0411",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.IdealSheaf.unitLocus",
         "NagataVerification.PointedMonoidScheme.IdealSheaf.vanishingLocus",
         "NagataVerification.PointedMonoidScheme.IdealSheaf.isClosed_vanishingLocus",
         "NagataVerification.PointedMonoidScheme.IdealSheaf.mem_vanishingLocus_affineGenerated"
       ],
-      "notes": "The ordinary closed subset is the complement of the open where the unit section belongs to the ideal locally. On an affine scheme it is exactly the set of primes containing every coefficient generator.",
-      "explicit_references": []
-    },
-    {
-      "id": "remark@line257",
-      "kind": "remark",
-      "source_line": 257,
-      "content_sha256": "7de048d96504e1303dd1b522de2c04cce68323d28b9e1e749546c510b01e4917",
-      "status": "formalized",
-      "lean_declarations": [
-        "NagataVerification.PointedMonoidScheme.existsUnique_openCover_desc",
-        "NagataVerification.PointedMonoidScheme.isPullback_of_affine_tests",
-        "NagataVerification.PointedMonoidScheme.affine_pushout_isPullback",
-        "NagataVerification.PointedMonoidScheme.hasPullback_of_open_cover",
-        "NagataVerification.PointedMonoidScheme.hasPullback_of_schemes",
-        "NagataVerification.PointedMonoidScheme.glue_existsUnique_desc"
+      "lean_sources": [
+        "NagataVerification/Notation2_38.lean"
       ],
-      "notes": "Affine pushouts represent affine fiber products for arbitrary test schemes. Gluing affine products constructs pullbacks of arbitrary scheme morphisms. Compatible maps out of the components descend uniquely.",
-      "explicit_references": []
-    },
-    {
-      "id": "def:realization",
-      "kind": "definition",
-      "source_line": 266,
-      "content_sha256": "b25a4bf04d712208eeb4dcd634e65a68fdbe1ffb9e1880e52d62ed6f2ccbc09e",
-      "status": "formalized",
-      "lean_declarations": [
-        "NagataVerification.PointedMonoidAlgebra.basis",
-        "NagataVerification.PointedMonoidAlgebra.adjunction",
-        "NagataVerification.PointedMonoidAlgebra.awayEquiv",
-        "NagataVerification.Realization.overFunctor",
-        "NagataVerification.Realization.affineComparisonAll",
-        "NagataVerification.Realization.localPointEquiv"
-      ],
-      "notes": "For every commutative ring k, the contracted algebra has basis the nonzero monomials. Gluing its affine spectra gives a functor to schemes over Spec(k), including the empty monoid scheme and the zero coefficient ring. The affine comparison and the local-ring point comparison are verified.",
-      "explicit_references": []
-    },
-    {
-      "id": "prop:realization-properties",
-      "kind": "proposition",
-      "source_line": 273,
-      "content_sha256": "5f3ed7c94ddc0073e3a496eca282bc012d5829d8a289078d12a86dbf51f22689",
-      "status": "formalized",
-      "lean_declarations": [
-        "NagataVerification.PointedMonoidAlgebra.map_isPushout",
-        "NagataVerification.PointedMonoidAlgebra.map_finiteType",
-        "NagataVerification.PointedMonoidAlgebra.map_surjective",
-        "NagataVerification.PointedMonoidAlgebra.awayEquiv",
-        "NagataVerification.Realization.realizeMap_isOpenImmersion",
-        "NagataVerification.Realization.realizeMap_isClosedImmersion",
-        "NagataVerification.Realization.realizeMap_isPullback",
-        "NagataVerification.Realization.realizeMap_ofFiniteType",
-        "NagataVerification.Realization.realizeMap_isSeparated",
-        "NagataVerification.PointedMonoidAlgebra.pushoutTensorEquiv"
-      ],
-      "notes": "The global realization functor takes open and closed immersions to the corresponding scheme immersions, preserves fiber-product squares, and takes finite-type and separated morphisms to finite-type and separated morphisms. The affine tensor-product comparison is also checked.",
-      "explicit_references": []
-    },
-    {
-      "id": "def:qcqs",
-      "kind": "definition",
-      "source_line": 288,
-      "content_sha256": "f9210a60b322c00b60cbdac3d3b934dd9c189f2c601583a1baba6cbd4b0f3183",
-      "status": "formalized",
-      "lean_declarations": [
-        "NagataVerification.PointedMonoidScheme.IsQuasiCompactScheme",
-        "NagataVerification.PointedMonoidScheme.IsQuasiSeparatedScheme",
-        "NagataVerification.PointedMonoidScheme.exists_finite_affine_cover",
-        "NagataVerification.PointedMonoidScheme.isQuasiCompact_iff_affine_tests",
-        "NagataVerification.PointedMonoidScheme.IsQuasiSeparatedScheme.isCompact_inter"
-      ],
-      "notes": "Compactness of the underlying spectrum and compactness of pairwise affine intersections are the object conditions. The morphism test on affine opens is equivalent to the test on all compact opens.",
-      "explicit_references": []
-    },
-    {
-      "id": "def:schematic-image",
-      "kind": "definition",
-      "source_line": 294,
-      "content_sha256": "761775186b5aa0c4b041f3b3f5428c98ed0bae52024e7836c722e3dbd6a240df",
-      "status": "formalized",
-      "lean_declarations": [
-        "NagataVerification.PointedMonoidScheme.IsSchematicImage",
-        "NagataVerification.PointedMonoidScheme.IsSchematicImage.existsUnique_iso",
-        "NagataVerification.PointedMonoidScheme.IsSchematicImage.comp_closed"
-      ],
-      "notes": "A schematic image is a closed factorization initial among all closed factorizations. Its representing scheme is unique up to unique compatible isomorphism.",
-      "explicit_references": []
-    },
-    {
-      "id": "constr:schematic-image",
-      "kind": "construction",
-      "source_line": 300,
-      "content_sha256": "c319c0dd07faafc349ec960d2691370bb3907a91865868d5b78afe758c1e2503",
-      "status": "formalized",
-      "lean_declarations": [
-        "NagataVerification.kernelQuotient_universal",
-        "NagataVerification.kernelQuotient_localization",
-        "NagataVerification.localizationFiniteProductEquiv",
-        "NagataVerification.localizationFiniteEqualizerEquiv",
-        "NagataVerification.PointedMonoidScheme.globalCoefficientMap",
-        "NagataVerification.PointedMonoidScheme.factors_affine_quotient_iff",
-        "NagataVerification.PointedMonoidScheme.exists_schematicImage_affine",
-        "NagataVerification.PointedMonoidScheme.exists_power_of_equal_on_principal",
-        "NagataVerification.PointedMonoidScheme.injectiveOnSections_of_injective_globalCoefficients",
-        "NagataVerification.PointedMonoidScheme.exists_schematicImage_affine_with_injective_sections",
-        "NagataVerification.PointedMonoidScheme.exists_schematicImage",
-        "NagataVerification.PointedMonoidScheme.schematicImage_open_restriction"
-      ],
-      "notes": "For every quasi-compact morphism the affine kernel quotients glue to a global schematic image. Its source map is injective on sections over every open. Any open restriction is again the schematic image. A uniform denominator-clearing exponent exists on a quasi-compact source.",
-      "explicit_references": [
-        "def:schematic-image"
-      ]
-    },
-    {
-      "id": "def:schematic-density",
-      "kind": "definition",
-      "source_line": 312,
-      "content_sha256": "ce91d520678e8c6fd041e42e66d14363121856b575c835731c30e67b3f12d4cf",
-      "status": "formalized",
-      "lean_declarations": [
-        "NagataVerification.PointedMonoidScheme.InjectiveOnSections",
-        "NagataVerification.PointedMonoidScheme.IsSchematicallyDense",
-        "NagataVerification.PointedMonoidScheme.InjectiveOnSections.restrict_open"
-      ],
-      "notes": "Sectionwise injectivity of the comparison to the direct image of the structure sheaf defines schematic density of an open immersion. Injectivity is preserved by open restriction.",
-      "explicit_references": []
-    },
-    {
-      "id": "remark@line316",
-      "kind": "remark",
-      "source_line": 316,
-      "content_sha256": "438903c3b1709ae1c4d925f5573cf1bbfc4bfa61f859d73b29cc26696887883d",
-      "status": "formalized",
-      "lean_declarations": [
-        "NagataVerification.PointedMonoidScheme.HasCancellableBoundary.on_affine_open",
-        "NagataVerification.PointedMonoidScheme.HasCancellableBoundary.isSchematicallyDense"
-      ],
-      "notes": "A cancellable local boundary gives injectivity of the map of structure sheaves on sections over every open. On each affine chart the comparison is detected by an injective principal localization.",
-      "explicit_references": []
-    },
-    {
-      "id": "def:strict-transform",
-      "kind": "definition",
-      "source_line": 320,
-      "content_sha256": "9f082bc8aa92e6182742377985bd88df84531cc06969f02f531f2c9e5c67567f",
-      "status": "formalized",
-      "lean_declarations": [
-        "NagataVerification.PointedMonoidScheme.IsStrictTransform",
-        "NagataVerification.PointedMonoidScheme.IsStrictTransform.existsUnique_iso"
-      ],
-      "notes": "In any scheme representing the relative product, the strict transform is the schematic image of the common open. The open pullback squares and uniqueness up to unique isomorphism are verified.",
-      "explicit_references": []
-    },
-    {
-      "id": "lemma:schematic-image-compatibility",
-      "kind": "lemma",
-      "source_line": 326,
-      "content_sha256": "6ed112b7c0ed1d64afae0a48bc01ae39909dceafce2eae4cc43fc9cad585c885",
-      "status": "formalized",
-      "lean_declarations": [
-        "NagataVerification.PointedMonoidScheme.InjectiveOnSections.factor_closed",
-        "NagataVerification.PointedMonoidScheme.IsSchematicImage.precomp_dense",
-        "NagataVerification.PointedMonoidScheme.IsStrictTransform.of_schematicImage_iterated",
-        "NagataVerification.PointedMonoidScheme.IsStrictTransform.iterate"
-      ],
-      "notes": "Base change of the intermediate closed immersion identifies the iterated image with the image for the composite modification. Precomposition by a schematically dense open leaves the universal schematic image unchanged. These statements apply to any representatives of the images.",
-      "explicit_references": []
-    },
-    {
-      "id": "def:projective-spectrum",
-      "kind": "definition",
-      "source_line": 349,
-      "content_sha256": "170db38faa66a356a2edebc71f7b9ed7ce57ad53d7765c82a183ef6fda4587da",
-      "status": "formalized",
-      "lean_declarations": [
-        "NagataVerification.HomogeneousPolynomial.mem_range_iff_degreeZero",
-        "NagataVerification.ProjectiveSpace.affineChart_isPullback",
-        "NagataVerification.ProjectiveSpace.affineChart_gluing",
-        "NagataVerification.ProjectiveSpace.baseChange",
-        "NagataVerification.MonoidGrading.degreeZeroChart",
-        "NagataVerification.MonoidGrading.chartRestrict_isLocalization",
-        "NagataVerification.MonoidGrading.mProj",
-        "NagataVerification.MonoidGrading.mProjToBase",
-        "NagataVerification.MonoidGrading.mProj_closedImmersion_of_surjective",
-        "NagataVerification.HomogeneousPolynomial.toGradedChart_bijective",
-        "NagataVerification.MonoidGrading.standardChart_toBase",
-        "NagataVerification.MonoidGrading.mProjIsoOfGenerators",
-        "NagataVerification.HomogeneousPolynomial.exists_projectiveIso_over",
-        "NagataVerification.ProjectiveSpace.polynomialMProj_baseChange"
-      ],
-      "notes": "For every nonnegatively graded pointed monoid, MProj is glued from the degree-zero affine localizations, with a structural map to its degree-zero part. The weighted intersection formulas, the polynomial projective-space comparison over the coefficient base, localization in the base, and the closed immersion from a graded surjection are verified.",
-      "explicit_references": []
+      "subject": "Ordinary vanishing loci",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "notation@line254"
     },
     {
       "id": "def:blowup",
-      "kind": "definition",
-      "source_line": 363,
-      "content_sha256": "bf3eed88d88e4ffcb679edb20d69047eda0021946564762e9df71f9a27767ccf",
-      "status": "formalized",
+      "kind": "construction",
+      "number": "2.39",
+      "labels": [
+        "def:blowup"
+      ],
+      "source_line": 733,
+      "statement_sha256": "79fd495f2d7f423ae036e59457e6a9aa4c2456b468a0269cbe4b0284b7d7233d",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "79fd495f2d7f423ae036e59457e6a9aa4c2456b468a0269cbe4b0284b7d7233d",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.reesCoefficients_eq_idealPower",
         "NagataVerification.ReesMonoid.ofTerm_eq_iff",
@@ -621,15 +1209,29 @@
         "NagataVerification.ReesMonoid.relativeMProjBlowupIso",
         "NagataVerification.ReesMonoid.baseEquiv_symm_apply"
       ],
-      "notes": "Each affine-base Rees projective spectrum is isomorphic to the chart-glued blowup over the original affine base. The coefficient monoid identifies with degree zero. These comparisons are pullback squares on the affine presentation of every locally finitely generated ideal and give the global open cover.",
-      "explicit_references": []
+      "lean_sources": [
+        "NagataVerification/Construction2_39MProj.lean"
+      ],
+      "subject": "Rees monoid and blowup",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [
+        "def:projective-spectrum"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "def:blowup"
     },
     {
       "id": "def:congruence-space",
       "kind": "definition",
-      "source_line": 383,
-      "content_sha256": "4bda979597f3dc820d285fae626c4d10ac2775050d79bd000d728498f3553d3c",
-      "status": "formalized",
+      "number": "3.1",
+      "labels": [
+        "def:congruence-space"
+      ],
+      "source_line": 785,
+      "statement_sha256": "948cd66a42e1c375e63179a1d2ddc532188adb4c0542688d1bbb423d3118075d",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "948cd66a42e1c375e63179a1d2ddc532188adb4c0542688d1bbb423d3118075d",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PrimeCongruence.quotient_cancellative",
         "NagataVerification.PrimeCongruence.ofCancellativeQuotient",
@@ -638,15 +1240,49 @@
         "NagataVerification.PointedMonoidScheme.CongruencePoint.functor",
         "NagataVerification.PointedMonoidScheme.CongruencePoint.cover"
       ],
-      "notes": "Affine prime congruences, quotient cancellation, the inequality subbasis, contraction, and localization. The global stalk construction is naturally homeomorphic to the affine model, and open covers induce open covers of its congruence space.",
-      "explicit_references": []
+      "lean_sources": [
+        "NagataVerification/Definition3_1.lean"
+      ],
+      "subject": "Affine congruence spaces",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:congruence-space"
+    },
+    {
+      "id": "constr:congruence-space",
+      "kind": "construction",
+      "number": "3.2",
+      "labels": [
+        "constr:congruence-space"
+      ],
+      "source_line": 795,
+      "statement_sha256": "faccb4a1545b74287e2a855ac4a10c78dfc8502f12650bc3fcb93975ff4b9268",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "faccb4a1545b74287e2a855ac4a10c78dfc8502f12650bc3fcb93975ff4b9268",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/Construction3_2.lean"
+      ],
+      "subject": "Congruence spaces and their functoriality",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
+      "explicit_references": [
+        "remark:cancellation-localization"
+      ]
     },
     {
       "id": "def:null-ideal-map",
       "kind": "definition",
-      "source_line": 397,
-      "content_sha256": "ee7caf3b6f40a840ab965b78d0152edbe844f946c2d6202313f5f3429c301d15",
-      "status": "formalized",
+      "number": "3.3",
+      "labels": [
+        "def:null-ideal-map"
+      ],
+      "source_line": 844,
+      "statement_sha256": "5611ba037c4936febc7c01e520c08ff2b2e5396c9add3089c0470ca5deed058b",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "5611ba037c4936febc7c01e520c08ff2b2e5396c9add3089c0470ca5deed058b",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PrimeCongruence.continuous_nullIdeal",
         "NagataVerification.PrimeCongruence.nullIdeal_surjective",
@@ -658,15 +1294,89 @@
         "NagataVerification.PointedMonoidScheme.CongruencePoint.range_map_openImmersion",
         "NagataVerification.PointedMonoidScheme.CongruencePoint.isClosedEmbedding_map"
       ],
-      "notes": "The global projection is continuous, surjective, natural, and on affines is the null-ideal map. Open immersions identify with the full inverse image of their ordinary open. The specialization order and the closed embedding defined by an affine quotient are verified. Every closed immersion over an arbitrary target induces a closed embedding on congruence spaces.",
+      "lean_sources": [
+        "NagataVerification/Construction3_2.lean"
+      ],
+      "subject": "Null-ideal map",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:null-ideal-map"
+    },
+    {
+      "id": "remark:null-ideal-map-properties",
+      "kind": "remark",
+      "number": "3.4",
+      "labels": [
+        "remark:null-ideal-map-properties"
+      ],
+      "source_line": 852,
+      "statement_sha256": "fac6b448cb8e481cd1862f053a2a12f5c2fdeff32de3a9aeb94c1094cf498b60",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "fac6b448cb8e481cd1862f053a2a12f5c2fdeff32de3a9aeb94c1094cf498b60",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/Construction3_2.lean"
+      ],
+      "subject": "Properties of the null-ideal map",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
       "explicit_references": []
     },
     {
-      "id": "def:finite-type-separated",
+      "id": "remark:closed-immersions-congruence-spaces",
+      "kind": "remark",
+      "number": "3.5",
+      "labels": [
+        "remark:closed-immersions-congruence-spaces"
+      ],
+      "source_line": 859,
+      "statement_sha256": "20eab7c34bb29af8ef4472350ff4048c5130e3e30d5ebedb3a9f497341374793",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "20eab7c34bb29af8ef4472350ff4048c5130e3e30d5ebedb3a9f497341374793",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/Definition3_1.lean",
+        "NagataVerification/Construction3_2.lean"
+      ],
+      "subject": "Closed immersions on congruence spaces",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
+      "explicit_references": []
+    },
+    {
+      "id": "warning:congruence-embedding-not-closed-immersion",
+      "kind": "warningenv",
+      "number": "3.6",
+      "labels": [
+        "warning:congruence-embedding-not-closed-immersion"
+      ],
+      "source_line": 873,
+      "statement_sha256": "f6e241ba6ab8cdefa1f3c3fb19f2e695e509711dc94f0baa855019650426b43b",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "f6e241ba6ab8cdefa1f3c3fb19f2e695e509711dc94f0baa855019650426b43b",
+      "status": "not_formalized",
+      "lean_declarations": [],
+      "lean_sources": [],
+      "subject": "A congruence-space embedding need not be a closed immersion",
+      "notes": "New warning. No declaration has yet been associated with this specific nilpotent example.",
+      "explicit_references": [
+        "remark:closed-immersions-congruence-spaces"
+      ]
+    },
+    {
+      "id": "def:finite-type-morphisms",
       "kind": "definition",
-      "source_line": 412,
-      "content_sha256": "69a7bd03e17e1d84580b4720e5e4b764dd2179a84db7df1228a8aff3fe48c9a7",
-      "status": "formalized",
+      "number": "3.7",
+      "labels": [
+        "def:finite-type-morphisms",
+        "def:separated-morphisms"
+      ],
+      "source_line": 889,
+      "statement_sha256": "ab9b17919fdc9befd094317dcd6a44e4a45a184f92c8ebbc27ed0a4e3cf60c6d",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "ab9b17919fdc9befd094317dcd6a44e4a45a184f92c8ebbc27ed0a4e3cf60c6d",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.LocallyOfFiniteType",
         "NagataVerification.PointedMonoidScheme.OfFiniteType",
@@ -676,44 +1386,221 @@
         "NagataVerification.PointedMonoidScheme.IsClosedImmersion.isQuasiCompact",
         "NagataVerification.PointedMonoidScheme.IsSeparated.isQuasiSeparated"
       ],
-      "notes": "Finite type, quasi-separatedness, and separatedness use affine charts, quasi-compact opens, and an actual relative self-product. Every closed immersion is quasi-compact, so every separated morphism is quasi-separated.",
-      "explicit_references": []
+      "lean_sources": [
+        "NagataVerification/Definition3_7.lean"
+      ],
+      "subject": "Finite type and separatedness",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:finite-type-separated"
+    },
+    {
+      "id": "prop:realization-properties",
+      "kind": "proposition",
+      "number": "3.8",
+      "labels": [
+        "prop:realization-properties"
+      ],
+      "source_line": 900,
+      "statement_sha256": "6a551936c240ecdd2f7a66fd657c952ac629e9e0329ab3c508b7469f3c57acf4",
+      "proof_sha256": "bf5e65e7773fda085b2284f93aaf4e912f9502c173f56d0e8165920e679e549b",
+      "content_sha256": "38946572592a77b6dd8446b2403db8b3aee718ccf0c6342fd7fd63c79cb9ca23",
+      "status": "needs_review",
+      "lean_declarations": [
+        "NagataVerification.PointedMonoidAlgebra.map_isPushout",
+        "NagataVerification.PointedMonoidAlgebra.map_finiteType",
+        "NagataVerification.PointedMonoidAlgebra.map_surjective",
+        "NagataVerification.PointedMonoidAlgebra.awayEquiv",
+        "NagataVerification.Realization.realizeMap_isOpenImmersion",
+        "NagataVerification.Realization.realizeMap_isClosedImmersion",
+        "NagataVerification.Realization.realizeMap_isPullback",
+        "NagataVerification.Realization.realizeMap_ofFiniteType",
+        "NagataVerification.Realization.realizeMap_isSeparated",
+        "NagataVerification.PointedMonoidAlgebra.pushoutTensorEquiv"
+      ],
+      "lean_sources": [
+        "NagataVerification/Proposition3_8.lean",
+        "NagataVerification/RealizationPullbacks.lean"
+      ],
+      "subject": "Properties of realization",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "prop:realization-properties"
     },
     {
       "id": "def:properness",
       "kind": "definition",
-      "source_line": 420,
-      "content_sha256": "3c43a6f7e3ffcbe47be139e0b82a26e895fb6dfbf14e66597c75ea0897ee77d6",
-      "status": "formalized",
+      "number": "3.9",
+      "labels": [
+        "def:properness"
+      ],
+      "source_line": 921,
+      "statement_sha256": "43c14d68101b7b183bd16cd10c4ffb62989866619f7d5977d812ac3168d3b935",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "43c14d68101b7b183bd16cd10c4ffb62989866619f7d5977d812ac3168d3b935",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.IsUniversallyClosed",
         "NagataVerification.PointedMonoidScheme.IsProper",
         "NagataVerification.PointedMonoidScheme.IsProper.isClosedMap"
       ],
-      "notes": "Properness combines separatedness, finite type, and universal closedness on the constructed scheme congruence spaces. Existence of all required base changes is explicit.",
-      "explicit_references": []
+      "lean_sources": [
+        "NagataVerification/Definition3_9.lean"
+      ],
+      "subject": "Properness",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:properness"
+    },
+    {
+      "id": "prop:proper-calculus",
+      "kind": "proposition",
+      "number": "3.10",
+      "labels": [
+        "prop:proper-calculus"
+      ],
+      "source_line": 930,
+      "statement_sha256": "ebf20270824df8879b65c82865c7ba7b2f0e4eea2cab67fac43ae86016dc9548",
+      "proof_sha256": "e4ff1fafc58eba34692dc951f85921af0140159947bd49b7a1392f81deee8ff7",
+      "content_sha256": "2c258d2c30c716edd9c59d47ad2bdaf0c6a8d441c07e12b9f8083e4403923e30",
+      "status": "needs_review",
+      "lean_declarations": [
+        "NagataVerification.PointedMonoidScheme.LocallyOfFiniteType.affine_pair",
+        "NagataVerification.PointedMonoidScheme.IsSeparated.comp",
+        "NagataVerification.PointedMonoidScheme.IsSeparated.baseChange",
+        "NagataVerification.PointedMonoidScheme.IsSeparated.of_targetOpenCover",
+        "NagataVerification.PointedMonoidScheme.OfFiniteType.comp",
+        "NagataVerification.PointedMonoidScheme.OfFiniteType.baseChange",
+        "NagataVerification.PointedMonoidScheme.OfFiniteType.of_targetOpenCover",
+        "NagataVerification.PointedMonoidScheme.IsProper.comp",
+        "NagataVerification.PointedMonoidScheme.IsProper.baseChange",
+        "NagataVerification.PointedMonoidScheme.IsProper.of_targetOpenCover",
+        "NagataVerification.PointedMonoidScheme.IsClosedImmersion.isProper"
+      ],
+      "lean_sources": [
+        "NagataVerification/Proposition3_10.lean"
+      ],
+      "subject": "Properness calculus",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [
+        "constr:congruence-space",
+        "lemma:closed-immersion-calculus",
+        "lemma:quasi-compactness-calculus"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "prop:proper-calculus"
+    },
+    {
+      "id": "remark:finite-type-open",
+      "kind": "remark",
+      "number": "3.11",
+      "labels": [
+        "remark:finite-type-open"
+      ],
+      "source_line": 969,
+      "statement_sha256": "aada1cfe3ce04183f93b620ed74d5205556a46887644459d2f0146d98f298fa6",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "aada1cfe3ce04183f93b620ed74d5205556a46887644459d2f0146d98f298fa6",
+      "status": "needs_review",
+      "lean_declarations": [
+        "NagataVerification.PointedMonoidScheme.IsOpenImmersion.locallyOfFiniteType",
+        "NagataVerification.PointedMonoidScheme.OfFiniteType.comp_quasiCompact_open"
+      ],
+      "lean_sources": [
+        "NagataVerification/Remark3_11.lean"
+      ],
+      "subject": "Finite type on quasi-compact opens",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [
+        "prop:proper-calculus"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "remark:finite-type-open"
     },
     {
       "id": "def:valuation-monoids",
       "kind": "definition",
-      "source_line": 432,
-      "content_sha256": "c0fb86abf0e72a9a9c185f7846f107f337bb201188c2e05f64c6f4a7b56f7ae1",
-      "status": "formalized",
+      "number": "3.12",
+      "labels": [
+        "def:valuation-monoids"
+      ],
+      "source_line": 979,
+      "statement_sha256": "518783057dd0844b739d691bc8ca4f881aed660c22cde3768b5032b767fde7dd",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "518783057dd0844b739d691bc8ca4f881aed660c22cde3768b5032b767fde7dd",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.IsValuationIn",
         "NagataVerification.IsValuationIn.localization",
         "NagataVerification.ValuationSubmonoid",
         "NagataVerification.ValuationSubmonoid.isValuationIn"
       ],
-      "notes": "A valuation submonoid of a pointed group contains at least one of every nonzero element and its inverse. The ambient group has the universal property of the pointed fraction group.",
+      "lean_sources": [
+        "NagataVerification/Definition3_12.lean"
+      ],
+      "subject": "Valuation monoids",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:valuation-monoids"
+    },
+    {
+      "id": "def:valuative-diagram",
+      "kind": "definition",
+      "number": "3.13",
+      "labels": [
+        "def:valuative-diagram"
+      ],
+      "source_line": 983,
+      "statement_sha256": "70d2e74d5d4f18f8a3283bdf25762aa6ee2b8d155f38dd06b70a7202ae34fb98",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "70d2e74d5d4f18f8a3283bdf25762aa6ee2b8d155f38dd06b70a7202ae34fb98",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/Theorem3_15.lean"
+      ],
+      "subject": "Valuative diagrams and their lifts",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
       "explicit_references": []
+    },
+    {
+      "id": "remark:valuative-criterion-local-target",
+      "kind": "remark",
+      "number": "3.14",
+      "labels": [
+        "remark:valuative-criterion-local-target"
+      ],
+      "source_line": 1000,
+      "statement_sha256": "4d26646a9a42117e9fab5f8f538473810e29198fa69153affbad69e3d30ffec6",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "4d26646a9a42117e9fab5f8f538473810e29198fa69153affbad69e3d30ffec6",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/Theorem3_15.lean"
+      ],
+      "subject": "Valuative tests are local on the target",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
+      "explicit_references": [
+        "lemma:affine-unique-closed-point"
+      ]
     },
     {
       "id": "thm:monoid-valuative-criteria",
       "kind": "theorem",
-      "source_line": 454,
-      "content_sha256": "88915dbfbc57cfe7f112eb2f762dba2f0f14b00f34244020e0bef133504b97d9",
-      "status": "formalized",
+      "number": "3.15",
+      "labels": [
+        "thm:monoid-valuative-criteria"
+      ],
+      "source_line": 1012,
+      "statement_sha256": "3bce862ab1c7745654a807fa60ce9ccb3acbf831bab528b72aa786eb817b5924",
+      "proof_sha256": "4c214c7b1d8ec498044ddc8bfa5cfba93a363d97c04ab023f77b168838b595d4",
+      "content_sha256": "44d085629736bd58c0b4a4d1668acc198b26bd48583490912bddccffbada19af",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.CongruencePoint.isClosedMap_iff_specializing",
         "NagataVerification.exists_valuation_realizing_specialization",
@@ -735,66 +1622,54 @@
         "NagataVerification.PointedMonoidScheme.IdempotentDouble.exists_realized_closed_not_closed",
         "NagataVerification.PointedMonoidScheme.IdempotentDouble.exists_absolute_finite_type_counterexample"
       ],
-      "notes": "The corrected valuative criteria are fully proved. The explicit finite-type double over F₁ gives unique valuative lifts and fails to be separated. For every commutative coefficient ring its ordinary realization is finite and proper, and the image of the original open immersion under realization is a closed immersion.",
-      "explicit_references": []
+      "lean_sources": [
+        "NagataVerification/Theorem3_15.lean"
+      ],
+      "subject": "Valuative criteria",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [
+        "lemma:closed-immersion-calculus"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "thm:monoid-valuative-criteria"
     },
     {
-      "id": "thm:realization-valuative-comparison",
-      "kind": "theorem",
-      "source_line": 519,
-      "content_sha256": "03a2d26c4a536a45c36c3e20eff59eeea4fa411572b5cf5072363ebfc7c38e4b",
-      "status": "formalized",
-      "lean_declarations": [
-        "NagataVerification.IsValuationIn.fieldRealization",
-        "NagataVerification.IsValuationIn.FieldRealization.spectrum_isPushout",
-        "NagataVerification.Realization.valuativeExistence_iff_ordinary",
-        "NagataVerification.Realization.valuativeUniqueness_iff_ordinary",
-        "NagataVerification.Realization.unique_valuative_lifting_iff_ordinary"
+      "id": "example:monoid-valuative-separatedness",
+      "kind": "example",
+      "number": "3.16",
+      "labels": [
+        "example:monoid-valuative-separatedness"
       ],
-      "notes": "The valuative lifting conditions agree with those for the realized morphism of ordinary schemes over any field. The proof uses the valuation-field model, its integral pullback, and naturality of the local-ring point comparison. Both uniqueness alone and unique existence are checked.",
-      "explicit_references": []
-    },
-    {
-      "id": "prop:proper-calculus",
-      "kind": "proposition",
-      "source_line": 525,
-      "content_sha256": "0e9160c3495d36df1bf6e4f8b6bba65d2d85811a9057225595b51608f4989764",
-      "status": "formalized",
-      "lean_declarations": [
-        "NagataVerification.PointedMonoidScheme.LocallyOfFiniteType.affine_pair",
-        "NagataVerification.PointedMonoidScheme.IsSeparated.comp",
-        "NagataVerification.PointedMonoidScheme.IsSeparated.baseChange",
-        "NagataVerification.PointedMonoidScheme.IsSeparated.of_targetOpenCover",
-        "NagataVerification.PointedMonoidScheme.OfFiniteType.comp",
-        "NagataVerification.PointedMonoidScheme.OfFiniteType.baseChange",
-        "NagataVerification.PointedMonoidScheme.OfFiniteType.of_targetOpenCover",
-        "NagataVerification.PointedMonoidScheme.IsProper.comp",
-        "NagataVerification.PointedMonoidScheme.IsProper.baseChange",
-        "NagataVerification.PointedMonoidScheme.IsProper.of_targetOpenCover",
-        "NagataVerification.PointedMonoidScheme.IsClosedImmersion.isProper"
+      "source_line": 1083,
+      "statement_sha256": "a8cac18c4d452d7ceb187feb5599bca76cf2cb2e5c23daefbba8167ec044ffed",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "a8cac18c4d452d7ceb187feb5599bca76cf2cb2e5c23daefbba8167ec044ffed",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/Example3_16.lean",
+        "NagataVerification/IdempotentDoubleFunctor.lean"
       ],
-      "notes": "Morphisms of finite type, separated morphisms, and proper morphisms compose, are stable under arbitrary base change, and descend from open covers of the target. Closed immersions are proper.",
-      "explicit_references": []
-    },
-    {
-      "id": "remark:finite-type-open",
-      "kind": "remark",
-      "source_line": 542,
-      "content_sha256": "4b13faac6d375b0d884d71a274daf30fe104b8aea7d91f49769481d4b7a246ea",
-      "status": "formalized",
-      "lean_declarations": [
-        "NagataVerification.PointedMonoidScheme.IsOpenImmersion.locallyOfFiniteType",
-        "NagataVerification.PointedMonoidScheme.OfFiniteType.comp_quasiCompact_open"
-      ],
-      "notes": "Open immersions are locally of finite type. Restricting a morphism of finite type along a quasi-compact open immersion preserves finite type.",
-      "explicit_references": []
+      "subject": "The idempotent-double counterexample",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
+      "explicit_references": [
+        "constr:congruence-space",
+        "lemma:affine-unique-closed-point",
+        "lemma:closed-immersion-calculus"
+      ]
     },
     {
       "id": "prop:projective-proper",
       "kind": "proposition",
-      "source_line": 549,
-      "content_sha256": "4ddc82221f0cf058635b768313c1381b8c94c7743162784381486e776c395590",
-      "status": "formalized",
+      "number": "3.17",
+      "labels": [
+        "prop:projective-proper"
+      ],
+      "source_line": 1235,
+      "statement_sha256": "b79e633fad61346bebb25438a56dcedfca6c00d32061c6d1332f510b6481a4c1",
+      "proof_sha256": "90b6c473f4e6913bdb4bc97f6364194f676eec1372ea7018aeb2db9bd0076100",
+      "content_sha256": "a4b97bc5195d3e77b5c775f3adfb9f158c7a358ae9a81115349aa687311cb11b",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.ProjectiveSpace.projection_isProper",
         "NagataVerification.ProjectiveSpace.isProper_of_locally_projective",
@@ -803,62 +1678,109 @@
         "NagataVerification.ProjectiveSpace.mProjProjection_isProper",
         "NagataVerification.ProjectiveSpace.isProper_of_locally_mProj"
       ],
-      "notes": "Projection from the actual relative homogeneous projective spectrum is proper over every base. A finite-type projective factorization locally on the target yields properness, including the arbitrary closed-subscheme case. The projective model and all its named charts agree over the base.",
+      "lean_sources": [
+        "NagataVerification/Proposition3_17.lean",
+        "NagataVerification/ProjectiveCompactificationMProj.lean"
+      ],
+      "subject": "Properness of projective space",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
       "explicit_references": [
+        "constr:projective-space",
         "prop:proper-calculus",
         "thm:monoid-valuative-criteria"
-      ]
+      ],
+      "previous_status": "formalized",
+      "previous_id": "prop:projective-proper"
     },
     {
-      "id": "lemma:proper-graph",
-      "kind": "lemma",
-      "source_line": 565,
-      "content_sha256": "296678a2c866f6bd79a782e5859e0fba97ddf163e1521a2abc67520b9b11f340",
-      "status": "formalized",
-      "lean_declarations": [
-        "NagataVerification.PointedMonoidScheme.IsSeparated.isClosedImmersion_graph",
-        "NagataVerification.PointedMonoidScheme.IsProper.of_comp_separated"
+      "id": "example:realization-separatedness",
+      "kind": "example",
+      "number": "3.18",
+      "labels": [
+        "example:realization-separatedness"
       ],
-      "notes": "The graph over a separated target is a closed immersion. Every morphism over the base from a proper scheme to a separated one is proper.",
+      "source_line": 1250,
+      "statement_sha256": "725bf94a22eaca9906b0b582d2d972aba792d8d4e9c19bc3fa807cbb58f6c500",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "725bf94a22eaca9906b0b582d2d972aba792d8d4e9c19bc3fa807cbb58f6c500",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/IdempotentDoubleRealization.lean",
+        "NagataVerification/IdempotentDoubleFunctor.lean"
+      ],
+      "subject": "Realization and failure of reflection",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
       "explicit_references": [
-        "prop:proper-calculus"
+        "example:monoid-valuative-separatedness"
       ]
     },
     {
       "id": "prop:compactification-necessary-conditions",
       "kind": "proposition",
-      "source_line": 582,
-      "content_sha256": "dea79133f609a9319b7d371ca09f001d8d9ef167b00b96f0e4baf3e686e643d5",
-      "status": "formalized",
+      "number": "4.1",
+      "labels": [
+        "prop:compactification-necessary-conditions"
+      ],
+      "source_line": 1339,
+      "statement_sha256": "3a19ba1f6e6b6b6d72a19f947813d3d89aa1753348bf20bb40014bf9c42a4294",
+      "proof_sha256": "76e4340ba923c300cc7d9e5f15fb3cb2ee0512ef5099c4f389ce747980ac2c3b",
+      "content_sha256": "608ed1f3cfc42abdda0234b0165cab68c09db8ab2cfe6ced53948d0c42380f92",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.separated_finiteType_of_compactification"
       ],
-      "notes": "A factorization as a quasi-compact open immersion followed by a proper map forces separatedness and finite type for the original morphism over any base.",
+      "lean_sources": [
+        "NagataVerification/Proposition4_1.lean"
+      ],
+      "subject": "Necessary conditions for compactification",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
       "explicit_references": [
-        "prop:proper-calculus"
-      ]
+        "prop:proper-calculus",
+        "remark:finite-type-open"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "prop:compactification-necessary-conditions"
     },
     {
       "id": "def:modification",
       "kind": "definition",
-      "source_line": 594,
-      "content_sha256": "571ef0f5f6d6c7bfbf5fa8f96862f95dc307cee4c07ea702072dd9b5906cad83",
-      "status": "formalized",
+      "number": "4.2",
+      "labels": [
+        "def:modification"
+      ],
+      "source_line": 1352,
+      "statement_sha256": "53e889e4e3ba964665a6b1d2a6349f7afe4031b2d988285d1a22b4ade56df311",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "53e889e4e3ba964665a6b1d2a6349f7afe4031b2d988285d1a22b4ade56df311",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.IsModificationPreserving",
         "NagataVerification.PointedMonoidScheme.IsModificationPreserving.proper_and_isoOver",
         "NagataVerification.PointedMonoidScheme.IdealSheaf.restrict_eq_unitIdeal_iff",
         "NagataVerification.PointedMonoidScheme.IsModificationPreserving.comp"
       ],
-      "notes": "Finite towers of Rees blowups in ideals with finite affine presentations are defined up to isomorphism over the base. Each center restricts to the unit ideal over the original open. The tower is proper and the original open represents its pullback.",
-      "explicit_references": []
+      "lean_sources": [
+        "NagataVerification/Definition4_2.lean"
+      ],
+      "subject": "Modifications preserving an open subscheme",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [],
+      "previous_status": "formalized",
+      "previous_id": "def:modification"
     },
     {
       "id": "thm:affine-pointed-compactification",
       "kind": "proposition",
-      "source_line": 601,
-      "content_sha256": "2240afec746f092e51193d24f1d147b3cbd4fbb5d9d1709efd01a6390d9e2fcb",
-      "status": "formalized",
+      "number": "4.3",
+      "labels": [
+        "thm:affine-pointed-compactification"
+      ],
+      "source_line": 1362,
+      "statement_sha256": "5d2fe9ac0d6ceba57e69e185527845b6fe3edd834826a2c08bcaee3033e35af0",
+      "proof_sha256": "2e97df0ad4b26628fc0b92869b185861f043a972c82bb0df174fb0b2aed62103",
+      "content_sha256": "d747b1e85fe8293076297319dbea904c10e64836f2249cf6251a26bf080f9579",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.isOpenImmersion_into_schematic_closure",
         "NagataVerification.PointedMonoidScheme.compactification_of_locally_closed_immersion",
@@ -872,18 +1794,33 @@
         "NagataVerification.ProjectiveSpace.affine_projective_compactification",
         "NagataVerification.ProjectiveSpace.affine_mProj_compactification"
       ],
-      "notes": "The affine finite-type source has a schematically dense proper compactification in the named relative homogeneous projective spectrum. The theorem includes the finite coordinate quotient and its realization in the distinguished projective chart.",
+      "lean_sources": [
+        "NagataVerification/ProjectiveCompactificationMProj.lean"
+      ],
+      "subject": "Compactification of an affine source",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
       "explicit_references": [
+        "constr:projective-space",
         "constr:schematic-image",
-        "prop:projective-proper"
-      ]
+        "lemma:quasi-compactness-calculus",
+        "prop:projective-proper",
+        "prop:proper-calculus"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "thm:affine-pointed-compactification"
     },
     {
       "id": "lemma:monoid-blowup-universal-property",
       "kind": "lemma",
-      "source_line": 629,
-      "content_sha256": "946a40c3c42144ff7a4d7a452528a39743d5043283200de0fc3a9c7933c31cc2",
-      "status": "formalized",
+      "number": "4.4",
+      "labels": [
+        "lemma:monoid-blowup-universal-property"
+      ],
+      "source_line": 1416,
+      "statement_sha256": "36f1b008c84372fbaeabf76447a6d7034e2efcc481c463f92d7b9a81c98f894a",
+      "proof_sha256": "d09563b68b2f6e27bb46d2f539fd6db4eabc206d719d26999daef0cc5deab3dc",
+      "content_sha256": "c9c97a478af1ebaa7a57e0fe10461081a2b8550b72bf4a44420b1a1b320a061b",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.mem_blowupChart_iff",
         "NagataVerification.reesDegreeZeroEquivChart",
@@ -959,17 +1896,57 @@
         "NagataVerification.ReesMonoid.affineBaseBlowup_projective",
         "NagataVerification.AffineBlowupCover.locallyProjective"
       ],
-      "notes": "The global blowup represents invertible extensions of the ideal, is proper, and is the identity on the ordinary complement of its center. Cancellability on the charts and the local closed immersion of the blowup into relative projective space via its finite Rees presentation are verified.",
+      "lean_sources": [
+        "NagataVerification/Lemma4_4.lean"
+      ],
+      "subject": "Universal property and charts of blowups",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
       "explicit_references": [
-        "prop:projective-proper"
+        "constr:projective-space",
+        "def:blowup",
+        "def:projective-spectrum",
+        "prop:projective-proper",
+        "prop:proper-calculus"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "lemma:monoid-blowup-universal-property"
+    },
+    {
+      "id": "remark:modifications-proper",
+      "kind": "remark",
+      "number": "4.5",
+      "labels": [
+        "remark:modifications-proper"
+      ],
+      "source_line": 1534,
+      "statement_sha256": "87e17def369f5ff1d055ad89c652185713403639a4c2d94b4dcbb39fc07a340c",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "87e17def369f5ff1d055ad89c652185713403639a4c2d94b4dcbb39fc07a340c",
+      "status": "needs_review",
+      "lean_declarations": [],
+      "lean_sources": [
+        "NagataVerification/Definition4_2.lean"
+      ],
+      "subject": "Properness of modifications",
+      "notes": "New or separately stated manuscript entry. Listed modules are candidate sources; full statement coverage needs a separate review.",
+      "explicit_references": [
+        "def:modification",
+        "lemma:monoid-blowup-universal-property",
+        "prop:proper-calculus"
       ]
     },
     {
       "id": "lemma:monoid-boundary-separation",
       "kind": "lemma",
-      "source_line": 684,
-      "content_sha256": "c2480b2731267744e99a5dc67862f02295a6f38be6bd8158f74d017787ff322c",
-      "status": "formalized",
+      "number": "4.6",
+      "labels": [
+        "lemma:monoid-boundary-separation"
+      ],
+      "source_line": 1545,
+      "statement_sha256": "538ae174b57b50ea32e562bf10722a5952444301d81d58c4425c2b171ba1a5cd",
+      "proof_sha256": "980a43a8cb56f3549eb0f92c2f950b6fc6d20d7fdf4cd9e97a464da1aad6ffad",
+      "content_sha256": "b708d98c2bf40e188f263b6554df5b270645893c2170f4829168b7dca3db974f",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.dividedIdeal",
         "NagataVerification.dividedIdeal_eq_of_isUnit",
@@ -984,83 +1961,155 @@
         "NagataVerification.PointedMonoidScheme.IdealSheaf.exists_boundarySeparation",
         "NagataVerification.PointedMonoidScheme.IdealSheaf.BoundarySeparation.disjoint_closures"
       ],
-      "notes": "The divided ideal sheaves are constructed, their vanishing loci are disjoint, and the proper blowup separates the closures of the two original boundary pieces.",
+      "lean_sources": [
+        "NagataVerification/Lemma4_6Geometry.lean"
+      ],
+      "subject": "Separation of boundary closures",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
       "explicit_references": [
         "lemma:monoid-blowup-universal-property"
-      ]
+      ],
+      "previous_status": "formalized",
+      "previous_id": "lemma:monoid-boundary-separation"
     },
     {
       "id": "lemma:monoid-ideal-extension",
       "kind": "lemma",
-      "source_line": 706,
-      "content_sha256": "8fe6d33c0f68cfed47d99ec596669aae132be68c6f6352be87020c8e6d747303",
-      "status": "formalized",
+      "number": "4.7",
+      "labels": [
+        "lemma:monoid-ideal-extension"
+      ],
+      "source_line": 1604,
+      "statement_sha256": "be238f8daf07a722dfac582dd934e42902e468c4f96e49d35545aa8874efc68a",
+      "proof_sha256": "2113197b2b53717590f09cfc7e8af770d422df4add1ce80dbd68680a8e56ca2c",
+      "content_sha256": "febc4da799786eb5b091688e9340e40dc468889c3e7122862211ee9cfa0532b2",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.IdealSheaf.exists_finite_unitLocus_eq",
         "NagataVerification.PointedMonoidScheme.IdealSheaf.exists_finite_extension_affine",
         "NagataVerification.PointedMonoidScheme.IdealSheaf.exists_extension_of_quasiCompact_open",
         "NagataVerification.PointedMonoidScheme.IdealSheaf.exists_finite_ideal_with_unitLocus"
       ],
-      "notes": "Over a quasi-compact quasi-separated base, a locally finitely generated ideal on any quasi-compact open extends inside the given quasi-coherent ambient ideal. The extension can be chosen with unit locus contained in that open. Extending the unit ideal gives a quasi-coherent locally finitely generated ideal with exactly the prescribed unit locus.",
-      "explicit_references": []
+      "lean_sources": [
+        "NagataVerification/Lemma4_7.lean"
+      ],
+      "subject": "Extension of ideals",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [
+        "def:ideal-sheaves",
+        "lemma:quasi-compactness-calculus"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "lemma:monoid-ideal-extension"
     },
     {
       "id": "lemma:monoid-fraction-charts",
       "kind": "lemma",
-      "source_line": 756,
-      "content_sha256": "ffd865f80c411ff677291fb668ac1dc755db9877104256312fd4735729d829cb",
-      "status": "formalized",
+      "number": "4.8",
+      "labels": [
+        "lemma:monoid-fraction-charts"
+      ],
+      "source_line": 1711,
+      "statement_sha256": "9bfc6933e2d3b3f8dfd1f2e81886d47a173e438d481b0a49a23572484129303c",
+      "proof_sha256": "ccae30c6ddcf74906cf53396f6e636d5cfca501b1c347a2491fabf89c9ea3417",
+      "content_sha256": "4c8dfa2e875ef30df542ad2f01942b9e358539f2b59446b88bd891e07811a0d4",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.monoid_fraction_charts",
         "NagataVerification.reesDegreeZeroEquivChart",
         "NagataVerification.monoid_fraction_charts_schemes"
       ],
-      "notes": "The two affine coordinate witnesses are realized as open subschemes of the respective global blowups. Their images are exactly the designated standard charts, and their maps commute with the blowup projections.",
+      "lean_sources": [
+        "NagataVerification/Lemma4_8Geometry.lean"
+      ],
+      "subject": "Construction using fractions",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
       "explicit_references": [
         "lemma:monoid-blowup-universal-property"
-      ]
+      ],
+      "previous_status": "formalized",
+      "previous_id": "lemma:monoid-fraction-charts"
     },
     {
       "id": "prop:monoid-open-modification",
       "kind": "proposition",
-      "source_line": 815,
-      "content_sha256": "9d6107115fdf75a2386fccc84c7bd615eb6c9bc6f75571d32de41cef6c342e4e",
-      "status": "formalized",
+      "number": "4.9",
+      "labels": [
+        "prop:monoid-open-modification"
+      ],
+      "source_line": 1772,
+      "statement_sha256": "f69f5caf451fb5bf98c2d1b3fb278865e254c1c182374c1f23626092f6bb3463",
+      "proof_sha256": "6ca1e4ed3277b0a6021bdd7faae20223d13fed652e1bf23dddac920c4b502beb",
+      "content_sha256": "691cffdfd540af2dd52ec3119d0886e29b5bd30dbb0cfaf39eb871be7396cd7f",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.exists_open_strictTransform_modification",
         "NagataVerification.PointedMonoidScheme.exists_open_strictTransform_modification_of_open"
       ],
-      "notes": "After a finite tower of blowups preserving the given open, the strict transform is an open immersion. The affine fraction argument is glued and the open and isomorphism data are carried through each step.",
+      "lean_sources": [
+        "NagataVerification/Proposition4_9.lean"
+      ],
+      "subject": "An open immersion after modification",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
       "explicit_references": [
+        "constr:schematic-image",
         "lemma:affine-open-principal",
+        "lemma:closed-immersion-calculus",
         "lemma:monoid-blowup-universal-property",
         "lemma:monoid-fraction-charts",
         "lemma:monoid-ideal-extension",
+        "lemma:quasi-compactness-calculus",
         "lemma:schematic-image-compatibility",
+        "prop:proper-calculus",
+        "remark:cancellable-boundary-schematic-density",
         "remark:finite-type-open"
-      ]
+      ],
+      "previous_status": "formalized",
+      "previous_id": "prop:monoid-open-modification"
     },
     {
       "id": "cor:monoid-proper-extension",
       "kind": "corollary",
-      "source_line": 947,
-      "content_sha256": "b3428aca9689f18aa04c494857225162c4cd65712f107ba0a728d9a40fdf1b94",
-      "status": "formalized",
+      "number": "4.10",
+      "labels": [
+        "cor:monoid-proper-extension"
+      ],
+      "source_line": 1922,
+      "statement_sha256": "19ccd52aa86f1bec18ca6f0f283c0a2870ccfc5c90bb440c70ec500305b36502",
+      "proof_sha256": "2e32ac3de8e0f54716d29f535321ff0329a519896f4b6064f53359d8d081540d",
+      "content_sha256": "76bb96d8e2d9963fa1466ddbd2c7c23e5dd43c9791963a67d0b16a3596e378fa",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.exists_common_graph_closure",
         "NagataVerification.PointedMonoidScheme.exists_proper_extension"
       ],
-      "notes": "Proper extension after modifying the compactification, including the closed immersion of its graph in the product.",
+      "lean_sources": [
+        "NagataVerification/Corollary4_10Extension.lean"
+      ],
+      "subject": "Proper extension with a closed graph",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
       "explicit_references": [
-        "prop:monoid-open-modification"
-      ]
+        "constr:schematic-image",
+        "lemma:closed-immersion-calculus",
+        "lemma:quasi-compactness-calculus",
+        "prop:monoid-open-modification",
+        "prop:proper-calculus"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "cor:monoid-proper-extension"
     },
     {
       "id": "example:monoid-dense-valuative-test",
       "kind": "example",
-      "source_line": 1002,
-      "content_sha256": "b970eb5e207bd7301131b6e06023b68256f5ae4dd9867e4277be56ea3c4c298b",
-      "status": "formalized",
+      "number": "4.11",
+      "labels": [
+        "example:monoid-dense-valuative-test"
+      ],
+      "source_line": 1990,
+      "statement_sha256": "62ec2c448c2db73049111f19b204fd67f2547d5c2ec34eb3843afeff94c8c567",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "62ec2c448c2db73049111f19b204fd67f2547d5c2ec34eb3843afeff94c8c567",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.DenseValuativeExample.presentation",
         "NagataVerification.PointedMonoidScheme.DenseValuativeExample.prime_classification",
@@ -1071,15 +2120,30 @@
         "NagataVerification.DenseValuativeRealization.irreducible_components",
         "NagataVerification.DenseValuativeRealization.closure_basicOpen"
       ],
-      "notes": "The three prime ideals, the dense monoid open, all restricted valuation lifts, and an explicit obstruction to properness are verified. The realized open has coordinates k[a,b,b⁻¹]/(a(b−1)), two irreducible components, and closure V(b−1) for D(a).",
-      "explicit_references": []
+      "lean_sources": [
+        "NagataVerification/Example4_11.lean"
+      ],
+      "subject": "A dense open missing a valuative obstruction",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [
+        "remark:finite-type-open",
+        "thm:monoid-valuative-criteria"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "example:monoid-dense-valuative-test"
     },
     {
       "id": "lemma:monoid-cancellable-boundary-density",
       "kind": "lemma",
-      "source_line": 1036,
-      "content_sha256": "762cdac81eb1d4102c96b5671c8dbd0e464448af1a9eadefc4a49266b5913682",
-      "status": "formalized",
+      "number": "4.12",
+      "labels": [
+        "lemma:monoid-cancellable-boundary-density"
+      ],
+      "source_line": 2061,
+      "statement_sha256": "05b575d5ceac883bb68e5a9cca59b7253817c41c7b743be794438750ea15c346",
+      "proof_sha256": "4289bb9aac05b4a867bfbe335d433058654d1d360865cc930945ec51b06f4737",
+      "content_sha256": "95249cd2a8eee72873d609afe4bcc9512e3f1cfbb25de0a793628d050883a1e3",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.exists_generalization_away",
         "NagataVerification.dense_inequality_of_cancellable",
@@ -1087,89 +2151,162 @@
         "NagataVerification.PointedMonoidScheme.HasCancellableBoundary.dense",
         "NagataVerification.PointedMonoidScheme.HasCancellableBoundary.isIso_of_proper"
       ],
-      "notes": "Lemma 4.11 in full. Every affine prime congruence has a generalization avoiding the cancellable coefficient. The result globalizes to every locally cancellable boundary. Any proper open immersion containing its complement is an isomorphism.",
-      "explicit_references": []
+      "lean_sources": [
+        "NagataVerification/Lemma4_12.lean"
+      ],
+      "subject": "Density of the complement of a cancellable boundary",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
+      "explicit_references": [
+        "constr:congruence-space",
+        "remark:cancellation-localization",
+        "remark:closed-immersions-congruence-spaces",
+        "remark:null-ideal-map-properties"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "lemma:monoid-cancellable-boundary-density"
     },
     {
       "id": "lemma:monoid-boundary-valuative-criterion",
       "kind": "lemma",
-      "source_line": 1085,
-      "content_sha256": "abf91b32e3c5253b200f8a34567d30d506633231dcfe5f75f0f48a123ca97af0",
-      "status": "formalized",
+      "number": "4.13",
+      "labels": [
+        "lemma:monoid-boundary-valuative-criterion"
+      ],
+      "source_line": 2122,
+      "statement_sha256": "0ac88370944a027edcbb113406a2d6dace15e31652ecfe2ef5ffacd0bfc70610",
+      "proof_sha256": "438693a8406320f3aa6e92332eba6e724bb7dd7d4360032735e10e1712ad419e",
+      "content_sha256": "a77dc80ed3fde3a5de88f24aa6571ba9073dc023846376e6cb2f30f951c47538",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.CongruencePoint.exists_valuation_of_specializes",
         "NagataVerification.PointedMonoidScheme.isProper_iff_valuativeExistenceOn"
       ],
-      "notes": "The restricted valuation test is equivalent to properness. The formal proof takes the intrinsic route through affine chart compactifications, cancellable boundaries and valuative specialization.",
+      "lean_sources": [
+        "NagataVerification/Lemma4_13.lean"
+      ],
+      "subject": "Properness tested on the boundary complement",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
       "explicit_references": [
         "cor:monoid-proper-extension",
         "lemma:monoid-blowup-universal-property",
         "lemma:monoid-cancellable-boundary-density",
         "lemma:monoid-ideal-extension",
-        "prop:realization-properties",
+        "remark:closed-immersions-congruence-spaces",
+        "remark:null-ideal-map-properties",
         "thm:affine-pointed-compactification",
-        "thm:monoid-valuative-criteria",
-        "thm:realization-valuative-comparison"
-      ]
+        "thm:monoid-valuative-criteria"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "lemma:monoid-boundary-valuative-criterion"
     },
     {
       "id": "lemma:monoid-blowup-strict-transform",
       "kind": "lemma",
-      "source_line": 1176,
-      "content_sha256": "3b6cdcc71d8af8ecc646163663e914c037b80c63e22b1f2914bb0b4acf9ae4ca",
-      "status": "formalized",
+      "number": "4.14",
+      "labels": [
+        "lemma:monoid-blowup-strict-transform"
+      ],
+      "source_line": 2248,
+      "statement_sha256": "0b77171095dab967013e6a7f4903956666a0e0bcb6a091213b9f5a3f26e44204",
+      "proof_sha256": "b0ef3f4b4098ec3862dc3c8221794e2e38f599646c441ce5bf39a826a7b518bc",
+      "content_sha256": "50996822773d293e804066bf995f3e4bb869187c6026ad3640a4283bcbbe85c7",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.schematicImage_blowup_of_extended_ideal",
         "NagataVerification.PointedMonoidScheme.IsModificationPreserving.exists_closed_transform",
         "NagataVerification.PointedMonoidScheme.IsStrictTransform.isModificationPreserving",
         "NagataVerification.PointedMonoidScheme.exists_common_schematicImage_modification"
       ],
-      "notes": "The modification of a strict transform is identified with the corresponding schematic image after a tower of blowups. The simultaneous common refinement is constructed as the schematic image in the fiber product of the two models.",
+      "lean_sources": [
+        "NagataVerification/Lemma4_14Towers.lean"
+      ],
+      "subject": "Strict transforms and common refinements",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
       "explicit_references": [
+        "constr:schematic-image",
+        "lemma:monoid-blowup-universal-property",
         "lemma:schematic-image-compatibility"
-      ]
+      ],
+      "previous_status": "formalized",
+      "previous_id": "lemma:monoid-blowup-strict-transform"
     },
     {
       "id": "lemma:monoid-isomorphism-near-closure",
       "kind": "lemma",
-      "source_line": 1218,
-      "content_sha256": "1ef2eb157111103ad5eea98e35018f81281cb7e4e003651aef222b77cd9125b6",
-      "status": "formalized",
+      "number": "4.15",
+      "labels": [
+        "lemma:monoid-isomorphism-near-closure"
+      ],
+      "source_line": 2344,
+      "statement_sha256": "e8d58f525ab1690f220416728c04858044d61983f16a8e5476a0e245577aabd5",
+      "proof_sha256": "78cf4d6b50c627b0d2d1310115ee7ab0adbf1e7859a3e288ef0adc069793e38f",
+      "content_sha256": "ba7d83fd9bd2b76c7ae4dcc33886f1987f3be6951cf471501c2282853c53dbda",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.exists_isomorphism_near_closure",
         "NagataVerification.PointedMonoidScheme.exists_isomorphism_near_closure_of_open"
       ],
-      "notes": "After modifying away from the specified open, the proper strict transform is an isomorphism on a neighborhood of the given closure.",
+      "lean_sources": [
+        "NagataVerification/Lemma4_15.lean"
+      ],
+      "subject": "Isomorphism near a closure",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
       "explicit_references": [
+        "constr:schematic-image",
         "lemma:monoid-boundary-separation",
         "lemma:monoid-cancellable-boundary-density",
         "lemma:monoid-ideal-extension",
-        "prop:monoid-open-modification"
-      ]
+        "prop:monoid-open-modification",
+        "prop:proper-calculus"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "lemma:monoid-isomorphism-near-closure"
     },
     {
       "id": "prop:monoid-separated-gluing",
       "kind": "proposition",
-      "source_line": 1270,
-      "content_sha256": "9d64e2898761654e17d3a8aff09202a81d07c72472156f5694d70c77886b9930",
-      "status": "formalized",
+      "number": "4.16",
+      "labels": [
+        "prop:monoid-separated-gluing"
+      ],
+      "source_line": 2411,
+      "statement_sha256": "181866438e611da04c805de8b4df49e3ea16c1cf505a166c6adb762b9104b921",
+      "proof_sha256": "dee4b07c535a8d30338c854e8bdf93d213e5bc041fb2ffc33a9eda9bfd21e286",
+      "content_sha256": "107c8e111ac25660e8876719e54fbab0323d21781d14b83881cfc6ab85acfecb",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.exists_separated_gluing"
       ],
-      "notes": "The two modified schemes glue along the specified strict transform. Its closed graph in their product gives separatedness of the glued finite-type model.",
+      "lean_sources": [
+        "NagataVerification/Proposition4_16Gluing.lean"
+      ],
+      "subject": "Separated gluing",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
       "explicit_references": [
+        "constr:schematic-image",
+        "lemma:closed-immersion-calculus",
         "lemma:monoid-blowup-strict-transform",
         "lemma:monoid-blowup-universal-property",
         "lemma:monoid-ideal-extension",
-        "prop:monoid-open-modification"
-      ]
+        "lemma:quasi-compactness-calculus",
+        "prop:monoid-open-modification",
+        "prop:proper-calculus"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "prop:monoid-separated-gluing"
     },
     {
       "id": "prop:monoid-binary-compactification",
       "kind": "proposition",
-      "source_line": 1343,
-      "content_sha256": "c1b3a425302ce934008f666ab4f2ddb2f49134128d70fda1598198b4df2ac7f6",
-      "status": "formalized",
+      "number": "4.17",
+      "labels": [
+        "prop:monoid-binary-compactification"
+      ],
+      "source_line": 2546,
+      "statement_sha256": "24835754fe1ca78e5fe485202f3a7b27048e54564e0a4dbc82a93c7865233fa0",
+      "proof_sha256": "9aeb56723654b8e891c1a0664497e0f04cc143c0889bbc99d0ad234181b4120e",
+      "content_sha256": "3ee173d24d2c658cee881824fefec587c9af7c1bb79f023e178dc6715ee5f169",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.BinaryGraphExtension.exists_separated_boundary",
         "NagataVerification.PointedMonoidScheme.BinaryGraphComparison.exists_disjoint_comparison",
@@ -1177,42 +2314,76 @@
         "NagataVerification.PointedMonoidScheme.PreparedBinaryCompactification.hasCompactification",
         "NagataVerification.PointedMonoidScheme.binaryCompactification"
       ],
-      "notes": "Two compactifiable quasi-compact opens covering a separated finite-type scheme over a qcqs base have a common compactification. Properness is verified by the restricted valuation test. All graph, comparison, neighborhood, and final gluing data are constructed.",
+      "lean_sources": [
+        "NagataVerification/Proposition4_17Complete.lean"
+      ],
+      "subject": "Binary compactification",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
       "explicit_references": [
         "constr:schematic-image",
         "cor:monoid-proper-extension",
+        "lemma:affine-unique-closed-point",
+        "lemma:closed-immersion-calculus",
         "lemma:monoid-boundary-separation",
         "lemma:monoid-boundary-valuative-criterion",
+        "lemma:monoid-ideal-extension",
         "lemma:monoid-isomorphism-near-closure",
+        "lemma:quasi-compactness-calculus",
         "lemma:schematic-image-compatibility",
-        "prop:monoid-separated-gluing"
-      ]
+        "prop:monoid-separated-gluing",
+        "prop:proper-calculus",
+        "remark:finite-type-open",
+        "thm:monoid-valuative-criteria"
+      ],
+      "previous_status": "formalized",
+      "previous_id": "prop:monoid-binary-compactification"
     },
     {
       "id": "thm:discrete-pointed-nagata",
       "kind": "theorem",
-      "source_line": 1481,
-      "content_sha256": "2e7fe54d76f6a94643dec19d2654773e5a273c5c89b0bfe6a3aa3a90ed4b92bd",
-      "status": "formalized",
+      "number": "4.18",
+      "labels": [
+        "thm:discrete-pointed-nagata"
+      ],
+      "source_line": 2763,
+      "statement_sha256": "9f07776127a56b28c203aa4a9118d7fb8e6369e9a8173b3290f29b47083dda3f",
+      "proof_sha256": "19f51537b0cb6ec518e9dd996d99c68a1b991092a6e444f0c46992b36f7e547e",
+      "content_sha256": "9e84a6380b24d5447ab38f980fd68233d69dde6b1915ea6d11d32bc57bfc552a",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.nagata_compactification",
         "NagataVerification.PointedMonoidScheme.hasCompactification_iff",
         "NagataVerification.PointedMonoidScheme.exists_schematicallyDense_compactification"
       ],
-      "notes": "The complete theorem for arbitrary quasi-compact quasi-separated bases follows by finite induction and boundary refinement. Its only assumptions are separatedness, finite type, and the two base hypotheses. The resulting open immersion is quasi-compact and has locally cancellable principal boundary. The companion corollary deduces schematic density.",
+      "lean_sources": [
+        "NagataVerification/Theorem4_18.lean"
+      ],
+      "subject": "Nagata compactification",
+      "notes": "Declaration correspondence retained from the earlier manuscript. The current statement and proof have not been recertified by this numbering migration.",
       "explicit_references": [
+        "lemma:monoid-blowup-universal-property",
         "lemma:monoid-ideal-extension",
+        "lemma:quasi-compactness-calculus",
         "prop:monoid-binary-compactification",
+        "prop:proper-calculus",
         "remark:finite-type-open",
         "thm:affine-pointed-compactification"
-      ]
+      ],
+      "previous_status": "formalized",
+      "previous_id": "thm:discrete-pointed-nagata"
     },
     {
       "id": "remark:toric-compactification",
       "kind": "remark",
-      "source_line": 1514,
-      "content_sha256": "d0558d0661f87e22c002a52d0571179880965cd56efd6c588e2b5923f4ce5585",
-      "status": "partial",
+      "number": "4.19",
+      "labels": [
+        "remark:toric-compactification"
+      ],
+      "source_line": 2806,
+      "statement_sha256": "f4edde679b20a5267e9ee1baf24158b544b0e0f85595a75007936411375623d9",
+      "proof_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_sha256": "f4edde679b20a5267e9ee1baf24158b544b0e0f85595a75007936411375623d9",
+      "status": "needs_review",
       "lean_declarations": [
         "NagataVerification.PointedMonoidScheme.relative_compactification_by_graph_closure",
         "NagataVerification.RankOneFan.cone_classification",
@@ -1225,10 +2396,68 @@
         "NagataVerification.RankOneFan.inverse_coordinates",
         "NagataVerification.RankOneFan.complete_open"
       ],
-      "notes": "The relative graph construction and the necessary absolute and relative existence results over F₁ are proved. The rank-one cones give a complete fan containing each rank-one fan, and its compactifying monoid scheme is the projective line with reciprocal torus coordinates. The classification by fans and completion of fans in arbitrary dimension remain external.",
+      "lean_sources": [
+        "NagataVerification/Remark4_19Fan.lean",
+        "NagataVerification/Remark4_19Geometry.lean",
+        "NagataVerification/Remark4_19Lattice.lean"
+      ],
+      "subject": "Toric compactification",
+      "notes": "The existing code proves rank-one fan completion and constructs the projective-line model. Classification by fans and fan completion in arbitrary rank are external ingredients. The former relative graph argument is retained as supporting code, but is no longer part of this manuscript remark.",
       "explicit_references": [
         "thm:monoid-valuative-criteria"
-      ]
+      ],
+      "previous_status": "partial",
+      "previous_id": "remark:toric-compactification"
+    }
+  ],
+  "archived_statements": [
+    {
+      "id": "notation@line183",
+      "kind": "notation",
+      "source_line": 183,
+      "content_sha256": "12424e2a941143a60d7b6fbe4aaebf82db0e085804a2b4f2393b5960de527434",
+      "status": "formalized",
+      "lean_declarations": [
+        "NagataVerification.pointedPushout_isPushout",
+        "NagataVerification.pointedPushout_exists_pair",
+        "NagataVerification.pointedPushoutInr_surjective"
+      ],
+      "notes": "The balanced quotient has the categorical pushout universal property among pointed commutative monoids. Every element is a product of images from the two factors.",
+      "explicit_references": [],
+      "migration_note": "Merged into Remark 2.24; see MonoidPushouts.lean."
+    },
+    {
+      "id": "thm:realization-valuative-comparison",
+      "kind": "theorem",
+      "source_line": 519,
+      "content_sha256": "03a2d26c4a536a45c36c3e20eff59eeea4fa411572b5cf5072363ebfc7c38e4b",
+      "status": "formalized",
+      "lean_declarations": [
+        "NagataVerification.IsValuationIn.fieldRealization",
+        "NagataVerification.IsValuationIn.FieldRealization.spectrum_isPushout",
+        "NagataVerification.Realization.valuativeExistence_iff_ordinary",
+        "NagataVerification.Realization.valuativeUniqueness_iff_ordinary",
+        "NagataVerification.Realization.unique_valuative_lifting_iff_ordinary"
+      ],
+      "notes": "The valuative lifting conditions agree with those for the realized morphism of ordinary schemes over any field. The proof uses the valuation-field model, its integral pullback, and naturality of the local-ring point comparison. Both uniqueness alone and unique existence are checked.",
+      "explicit_references": [],
+      "migration_note": "Now cited in the prose before Example 3.18; retained in ValuativeRealization.lean."
+    },
+    {
+      "id": "lemma:proper-graph",
+      "kind": "lemma",
+      "source_line": 565,
+      "content_sha256": "296678a2c866f6bd79a782e5859e0fba97ddf163e1521a2abc67520b9b11f340",
+      "status": "formalized",
+      "lean_declarations": [
+        "NagataVerification.PointedMonoidScheme.IsSeparated.isClosedImmersion_graph",
+        "NagataVerification.PointedMonoidScheme.IsProper.of_comp_separated"
+      ],
+      "notes": "The graph over a separated target is a closed immersion. Every morphism over the base from a proper scheme to a separated one is proper.",
+      "explicit_references": [
+        "prop:proper-calculus"
+      ],
+      "migration_note": "Removed as a numbered manuscript lemma; retained as supporting code in ProperGraph.lean."
     }
   ]
 }

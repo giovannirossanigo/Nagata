@@ -1,6 +1,6 @@
 import NagataVerification.Definition2_3
 import NagataVerification.Lemma4_4
-import NagataVerification.Proposition3_8
+import NagataVerification.Proposition3_10
 
 set_option linter.style.header false
 

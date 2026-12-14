@@ -4,7 +4,7 @@ import Mathlib.AlgebraicGeometry.Limits
 set_option linter.style.header false
 set_option backward.isDefEq.respectTransparency false
 
-/-! # Definition 2.16 — realization of a pointed monoid scheme
+/-! # Construction 2.26 — realization of a pointed monoid scheme
 
 The affine opens form a basis of the space. Their ordinary realizations form
 a locally directed diagram of open immersions. The colimit glues the ordinary
@@ -275,7 +275,7 @@ theorem realizeMap_over (f : X ⟶ Y) : realizeMap k f ≫ base k Y = base k X :
   rw [← Category.assoc, realizeMap_chart, fromAffine_eq k _ j g hg, Category.assoc,
     base_chart, aff_over, base_chart]
 
-/-- Definition 2.16, with the target expressed as the actual category of schemes over Spec k. -/
+/-- Construction 2.26, with the target expressed as the actual category of schemes over Spec k. -/
 noncomputable def overFunctor :
     PointedMonoidScheme.{u} ⥤ Over (Spec (CommRingCat.of k)) where
   obj X := Over.mk (base k X)

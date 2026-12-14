@@ -1,6 +1,6 @@
-import NagataVerification.Definition2_10
-import NagataVerification.Definition2_5
-import NagataVerification.Definition2_7
+import NagataVerification.PointedMonoidSchemes
+import NagataVerification.Definition2_8
+import NagataVerification.Definition2_14
 import Mathlib.Topology.Ultrafilter
 
 set_option linter.style.header false

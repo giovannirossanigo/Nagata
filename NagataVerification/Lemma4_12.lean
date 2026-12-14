@@ -1,224 +1,161 @@
-import NagataVerification.Corollary4_9Extension
-import NagataVerification.Remark3_9
-import NagataVerification.Proposition4_3Boundary
+import NagataVerification.Definition3_9
 
 set_option linter.style.header false
-set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
 
-/-! # Lemma 4.12 — valuation squares starting in the boundary complement -/
+/-!
+# Lemma 4.12 — density of a cancellable boundary complement
+
+The affine proof uses the residue congruence of the twice-localized monoid.
+-/
+
+namespace NagataVerification
+
+open PointedMonoidSpectrum
+
+/-- The residue congruence collapses the nonunits and distinguishes the units. -/
+def PrimeCongruence.residue (M : Type*) [CommMonoidWithZero M] [Nontrivial M] :
+    PrimeCongruence M where
+  relation := {
+    r := fun x y => x = y ∨ (¬IsUnit x ∧ ¬IsUnit y)
+    iseqv := ⟨fun _ => Or.inl rfl,
+      fun {_ _} h => h.elim (fun e => Or.inl e.symm) (fun n => Or.inr n.symm),
+      fun {_ _ _} h k => by
+        rcases h with rfl | h
+        · exact k
+        rcases k with rfl | k
+        · exact Or.inr h
+        exact Or.inr ⟨h.1, k.2⟩⟩
+    mul' := by
+      intro a b c d h k
+      rcases h with rfl | h
+      · rcases k with rfl | k
+        · exact Or.inl rfl
+        · exact Or.inr ⟨fun u => k.1 ((Commute.all a c).isUnit_mul_iff.mp u).2,
+            fun u => k.2 ((Commute.all a d).isUnit_mul_iff.mp u).2⟩
+      · exact Or.inr ⟨fun u => h.1 ((Commute.all a c).isUnit_mul_iff.mp u).1,
+          fun u => h.2 ((Commute.all b d).isUnit_mul_iff.mp u).1⟩ }
+  proper h := h.elim zero_ne_one (fun h => h.2 isUnit_one)
+  cancel t a b h := by
+    by_cases ht : IsUnit t
+    · right
+      rcases h with e | ⟨ha, hb⟩
+      · exact Or.inl (ht.isRegular.left e)
+      · exact Or.inr ⟨fun ua => ha (ht.mul ua), fun ub => hb (ht.mul ub)⟩
+    · exact Or.inl (Or.inr ⟨ht, not_isUnit_zero⟩)
+
+/-- For a cancellable coefficient every affine congruence point has a
+generalization where the coefficient is nonzero. -/
+theorem exists_generalization_away {A : Type*} [CommMonoidWithZero A]
+    (t : A) (ht : ∀ a b : A, t * a = t * b → a = b) (p : PrimeCongruence A) :
+    ∃ q ∈ PrimeCongruence.inequality t 0, q ⤳ p := by
+  let S := p.nullIdeal.primeComplement
+  let C := Localization S
+  let i := Localization.monoidOf S
+  let D := Localization.Away (i t)
+  let j := Localization.Away.monoidOf (i t)
+  let k : A →*₀ D := (MonoidWithZeroHom.ofClass j).comp (MonoidWithZeroHom.ofClass i)
+  have inj := (localizationMap_injective_iff_cancellable (i t) j).2
+    (cancellable_in_localization S i t ht)
+  have nz : Nontrivial C := by
+    refine ⟨0, 1, fun h => ?_⟩
+    have e : i 0 = i 1 := (map_zero i).trans (h.trans (map_one i).symm)
+    obtain ⟨s, hs⟩ := (i.eq_iff_exists).mp e
+    simp only [mul_zero, mul_one] at hs
+    exact s.property (hs ▸ p.nullIdeal.zero_mem)
+  have : Nontrivial D := ⟨j 0, j 1, fun e => zero_ne_one (inj e)⟩
+  let q := PrimeCongruence.comap k (PrimeCongruence.residue D)
+  have kt : IsUnit (k t) := j.map_units ⟨i t, Submonoid.mem_powers _⟩
+  have avoids : q ∈ PrimeCongruence.inequality t 0 := by
+    change ¬(k t = k 0 ∨ (¬ IsUnit (k t) ∧ ¬ IsUnit (k 0)))
+    rw [map_zero]
+    exact fun h => h.elim kt.ne_zero (fun n => n.1 kt)
+  refine ⟨q, avoids, (PrimeCongruence.specializes_iff _ _).mpr ?_⟩
+  intro a b h
+  change k a = k b ∨ (¬ IsUnit (k a) ∧ ¬ IsUnit (k b)) at h
+  rcases h with e | ⟨ha, hb⟩
+  · obtain ⟨s, hs⟩ := (i.eq_iff_exists).mp (inj e)
+    have eq := p.cancel (s : A) a b (hs ▸ p.relation.refl _)
+    exact eq.resolve_left s.property
+  · have vanishes (a : A) (ha : ¬IsUnit (k a)) : p.relation a 0 := by
+      by_contra H
+      exact ha ((i.map_units ⟨a, H⟩).map j)
+    exact p.relation.trans (vanishes a ha) (p.relation.symm (vanishes b hb))
+
+theorem dense_inequality_of_cancellable {A : Type*} [CommMonoidWithZero A] (t : A)
+    (ht : ∀ a b : A, t * a = t * b → a = b) : Dense (PrimeCongruence.inequality t 0) := by
+  intro p
+  obtain ⟨q, hq, hs⟩ := exists_generalization_away t ht p
+  exact (hs.mem_closed isClosed_closure) (subset_closure hq)
+
+end NagataVerification
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 
 namespace NagataVerification.PointedMonoidScheme
-
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace PointedMonoidSpectrum
+open CategoryTheory TopologicalSpace AlgebraicGeometry CongruencePoint
 universe u
-variable {S Y C H X : PointedMonoidScheme.{u}}
+variable {X V : PointedMonoidScheme.{u}}
 
-/-- The restricted existence test asks for a lift when the generic arrow
-lands in the specified open of the source. -/
-def HasValuativeExistenceOn (f : Y ⟶ S) (U : Opens Y.toSheafedSpace) : Prop :=
-  ∀ (R K : Type u) [CommMonoidWithZero R] [CommGroupWithZero K]
-    (e : R →*₀ K), IsValuationIn e → ∀ (b : affine R ⟶ S) (a : affine K ⟶ Y),
-    a.val.hom.base maximalPoint ∈ U → a ≫ f = affineMap e ≫ b →
-      ∃ l : affine R ⟶ Y, l ≫ f = b ∧ affineMap e ≫ l = a
+/-- The prescribed open is given near every point by inverting a cancellable coefficient. -/
+def HasCancellableBoundary (X : PointedMonoidScheme.{u}) (U : Opens X.toSheafedSpace) : Prop :=
+  ∀ x : X.toSheafedSpace, ∃ (A : PointedCommMonCat.{u}) (j : affine A ⟶ X) (t : A),
+    SheafedSpace.IsOpenImmersion j.val ∧ x ∈ Set.range j.val.hom.base ∧
+    (∀ a b : A, t * a = t * b → a = b) ∧
+    j.val.hom.base ⁻¹' (U : Set X.toSheafedSpace) = PointedMonoidSpectrum.basicOpen t
 
-theorem HasValuativeExistence.onOpen {f : Y ⟶ S} (h : HasValuativeExistence f)
-    (U : Opens Y.toSheafedSpace) : HasValuativeExistenceOn f U :=
-  fun R K _ _ e hv b a _ w => h R K e hv b a w
+/-- Every congruence point specializes from the prescribed open. -/
+theorem HasCancellableBoundary.exists_generalization {U : Opens X.toSheafedSpace}
+    (H : HasCancellableBoundary X U) (p : CongruencePoint X) :
+    ∃ q : CongruencePoint X, q.point ∈ U ∧ q ⤳ p := by
+  obtain ⟨A, j, t, hj, hx, ht, hU⟩ := H p.point
+  have lift : p ∈ Set.range (map j) := by rw [range_map_openImmersion]; exact hx
+  obtain ⟨r, rfl⟩ := lift
+  let e := affineHomeomorph (A := A)
+  obtain ⟨s, hs, hsp⟩ := exists_generalization_away t ht (e r)
+  let q := e.symm s
+  have eq : toAffine q = s := e.apply_symm_apply s
+  have hit : j.val.hom.base q.point ∈ U := by
+    change q.point ∈ j.val.hom.base ⁻¹' (U : Set _)
+    rw [hU, ← nullIdeal_toAffine q, eq]
+    exact hs
+  refine ⟨map j q, hit, Specializes.map ?_ (continuous_map j)⟩
+  simpa only [Homeomorph.symm_apply_apply] using hsp.map e.symm.continuous
 
-namespace CongruencePoint
+theorem HasCancellableBoundary.dense {U : Opens X.toSheafedSpace}
+    (H : HasCancellableBoundary X U) : Dense (point ⁻¹' (U : Set X.toSheafedSpace)) := by
+  intro p
+  obtain ⟨q, hq, hs⟩ := H.exists_generalization p
+  exact hs.mem_closed isClosed_closure (subset_closure hq)
 
-/-- A specialization of global congruence points is represented in an affine
-neighborhood of its target by a valuation monoid. The generic ordinary point
-and the special congruence point have the indicated images. -/
-theorem exists_valuation_of_specializes {x y : CongruencePoint C} (spec : x ⤳ y) :
-    ∃ (K : Type u) (_ : CommGroupWithZero K) (V : ValuationSubmonoid K)
-      (a : affine K ⟶ C) (b : affine V.carrier ⟶ C) (s : CongruencePoint (affine V.carrier)),
-      affineMap V.inclusion ≫ b = a ∧ a.val.hom.base maximalPoint = x.point ∧ map b s = y := by
-  obtain ⟨A, j, hj, hy⟩ := exists_affineChart C y.point
-  have yr : y ∈ Set.range (map j) := by rw [range_map_openImmersion]; exact hy
-  obtain ⟨y', rfl⟩ := yr
-  have xr := (specializes_iff_forall_open.mp spec) _ (isOpenEmbedding_map j).isOpen_range
-    (Set.mem_range_self y')
-  obtain ⟨x', rfl⟩ := xr
-  have localSpec := (isOpenEmbedding_map j).isInducing.specializes_iff.mp spec
-  let c := toAffine x'
-  have : Nontrivial c.relation.Quotient := c.quotient_cancellative.1
-  have : IsCancelMulZero c.relation.Quotient := c.quotient_cancellative.2
-  let K := PointedFractionGroup c.relation.Quotient
-  let k := (pointedFractionGroupMap c.relation.Quotient).comp (congruenceQuotientMap c.relation)
-  have ker (a b : A) : k a = k b ↔ c.relation a b :=
-    (pointedFractionGroupMap_injective _).eq_iff.trans (congruenceQuotientMap_eq_iff _ a b)
-  have spec' := localSpec.map (continuous_toAffine (A := A))
-  rw [PrimeCongruence.specializes_iff] at spec'
-  obtain ⟨V, v, s, hv, hs, _⟩ := exists_valuation_realizing_specialization k (toAffine y')
-    (fun a b eq => spec' ((ker a b).mp eq))
-  let z := (affineHomeomorph (A := V.carrier)).symm s
-  have sy : map (affineMap v) z = y' := by
-    apply toAffine_bijective.1
-    exact (toAffine_map v z).trans
-      ((congrArg (PrimeCongruence.comap v) (affineHomeomorph.apply_symm_apply s)).trans hs)
-  have sx : (affineMap k).val.hom.base maximalPoint = x'.point := by
-    rw [← nullIdeal_toAffine x']
-    apply PointedMonoidSpectrum.ext
-    apply SetLike.ext
-    intro t
-    change ¬ IsUnit (k t) ↔ c.relation t 0
-    rw [isUnit_iff_ne_zero, not_not, ← ker, map_zero]
-  have av : affineMap V.inclusion ≫ affineMap v = affineMap k :=
-    (Subtype.ext (affineSheafedSpaceMap_comp v V.inclusion)).symm.trans (congrArg affineMap hv)
-  refine ⟨K, inferInstance, V, affineMap k ≫ j, affineMap v ≫ j, z, ?_, ?_, ?_⟩
-  · rw [← Category.assoc, av]
-  · exact congrArg j.val.hom.base sx
-  · rw [map_comp, sy]
-
-end CongruencePoint
-
-open CongruencePoint
-
-/-- A proper map from an open of a separated model fills the whole model if
-every congruence point specializes from that open along a generic point
-for which the original restricted valuative test supplies an extension. -/
-theorem isIso_of_generalizations_and_valuative_lifts {f : Y ⟶ S}
-    (U : Opens Y.toSheafedSpace) (h : HasValuativeExistenceOn f U)
-    (o : H ⟶ C) [ho : SheafedSpace.IsOpenImmersion o.val] (p : H ⟶ Y)
-    (hp : IsProper p) (g : C ⟶ S) (hg : IsSeparated g) (over : o ≫ g = p ≫ f)
-    (generizes : ∀ y : CongruencePoint C, ∃ x : CongruencePoint H,
-      (map p x).point ∈ U ∧ map o x ⤳ y) : IsIso o := by
-  have surj : Function.Surjective o.val.hom.base := by
-    intro y
-    obtain ⟨x, hx, spec⟩ := generizes (ofPoint y)
-    obtain ⟨K, instK, V, a, b, z, w, gen, spec'⟩ := exists_valuation_of_specializes spec
-    have hit : a.val.hom.base maximalPoint ∈ Set.range o.val.hom.base := gen ▸ ⟨x.point, rfl⟩
-    obtain ⟨a', ea⟩ := affine_factors_open a o hit
-    have ap : a'.val.hom.base maximalPoint = x.point :=
-      ho.base_open.injective ((congrArg (fun m => m.val.hom.base maximalPoint) ea).trans gen)
-    have au : (a' ≫ p).val.hom.base maximalPoint ∈ U := by
-      exact (congrArg p.val.hom.base ap).symm ▸ hx
-    have triangle : (a' ≫ p) ≫ f = affineMap V.inclusion ≫ b ≫ g := by
-      rw [Category.assoc, ← over, ← Category.assoc, ea, ← w, Category.assoc]
-    obtain ⟨q, qf, eq⟩ := h V.carrier K V.inclusion V.isValuationIn (b ≫ g) (a' ≫ p) au triangle
-    obtain ⟨r, rp, er⟩ := hp.2.2.hasValuativeExistence _ _ V.inclusion V.isValuationIn q a' eq.symm
-    have rb : r ≫ o = b := hg.hasValuativeUniqueness _ _ V.inclusion V.isValuationIn _ _
-      (by rw [Category.assoc, over, ← Category.assoc, rp, qf])
-      (by rw [← Category.assoc, er, ea, w])
-    exact ⟨r.val.hom.base z.point, (congrArg (fun m => m.val.hom.base z.point) rb).trans
-      (congrArg CongruencePoint.point spec')⟩
-  have : Epi o.val.hom.base := (TopCat.epi_iff_surjective _).mpr surj
-  have : IsIso o.val := SheafedSpace.IsOpenImmersion.to_iso o.val
-  let e := isoOfSheafedSpaceIso (X := H) (Y := C) (asIso o.val)
-  have eq : e.hom = o := Subtype.ext rfl
+/-- An open immersion with closed congruence image and containing a cancellable
+boundary complement is an isomorphism. -/
+theorem HasCancellableBoundary.isIso_of_isClosed_range {U : Opens X.toSheafedSpace}
+    (H : HasCancellableBoundary X U) (j : V ⟶ X) [SheafedSpace.IsOpenImmersion j.val]
+    (contains : (U : Set X.toSheafedSpace) ⊆ Set.range j.val.hom.base)
+    (closed : IsClosed (Set.range (map j))) : IsIso j := by
+  have hsub : point ⁻¹' (U : Set X.toSheafedSpace) ⊆ Set.range (map j) := by
+    rw [range_map_openImmersion]
+    exact Set.preimage_mono contains
+  have hfull := closure_minimal hsub closed
+  rw [H.dense.closure_eq] at hfull
+  have surj : Function.Surjective j.val.hom.base := by
+    intro x
+    have h := hfull (Set.mem_univ (ofPoint x))
+    rw [range_map_openImmersion] at h
+    exact h
+  have : Epi j.val.hom.base := (TopCat.epi_iff_surjective _).mpr surj
+  have : IsIso j.val := SheafedSpace.IsOpenImmersion.to_iso j.val
+  let e := isoOfSheafedSpaceIso (X := V) (Y := X) (asIso j.val)
+  have eq : e.hom = j := Subtype.ext rfl
   rw [← eq]
   infer_instance
 
-/-- Filling a proper model of a chart. The open common to the two models
-has cancellable boundary on the proper side, while the given open in the
-target has cancellable boundary along the chart. -/
-theorem isIso_of_cancellable_boundary_and_proper_extension {f : Y ⟶ S}
-    (U : Opens Y.toSheafedSpace) (boundary : HasCancellableBoundary Y U)
-    (h : HasValuativeExistenceOn f U)
-    (a : X ⟶ Y) [SheafedSpace.IsOpenImmersion a.val]
-    (j : X ⟶ H) (o : H ⟶ C) [SheafedSpace.IsOpenImmersion o.val]
-    (p : H ⟶ Y) (hp : IsProper p) (g : C ⟶ S) (hg : IsSeparated g)
-    (over : o ≫ g = p ≫ f) (jp : j ≫ p = a)
-    [jo : SheafedSpace.IsOpenImmersion (j ≫ o).val]
-    (bh : HasCancellableBoundary C ⟨_, jo.base_open.isOpen_range⟩) : IsIso o := by
-  apply isIso_of_generalizations_and_valuative_lifts U h o p hp g hg over
-  intro y
-  obtain ⟨q, hq, spec⟩ := bh.exists_generalization y
-  have rq : q ∈ Set.range (map (j ≫ o)) := by
-    rw [range_map_openImmersion]
-    exact hq
-  obtain ⟨z, rfl⟩ := rq
-  obtain ⟨z', hz', zz⟩ := (boundary.extend_open a).exists_generalization z
-  have hit : (map p (map j z')).point ∈ U := by
-    rw [← map_comp, jp]
-    exact hz'
-  refine ⟨map j z', hit, ?_⟩
-  rw [← map_comp]
-  exact (zz.map (continuous_map (j ≫ o))).trans spec
-
-/-- A cover by charts that extend through proper schemes over the base
-suffices for the full valuative existence criterion. -/
-theorem valuativeExistence_of_chart_extensions (f : Y ⟶ S)
-    (localExt : ∀ y : Y.toSheafedSpace, ∃ (X C : PointedMonoidScheme.{u})
-      (i : X ⟶ Y) (j : X ⟶ C) (p : C ⟶ Y),
-      SheafedSpace.IsOpenImmersion i.val ∧ y ∈ Set.range i.val.hom.base ∧
-      j ≫ p = i ∧ IsProper (p ≫ f)) : HasValuativeExistence f := by
-  intro R K _ _ e hv b a w
-  obtain ⟨X, C, i, j, p, hi, hit, ji, proper⟩ := localExt (a.val.hom.base maximalPoint)
-  obtain ⟨a', ea⟩ := affine_factors_open a i hit
-  have triangle : (a' ≫ j) ≫ (p ≫ f) = affineMap e ≫ b := by
-    rw [Category.assoc, ← Category.assoc j p, ji, ← Category.assoc, ea, w]
-  obtain ⟨r, rf, er⟩ := proper.2.2.hasValuativeExistence _ _ e hv b (a' ≫ j) triangle
-  exact ⟨r ≫ p, by rw [Category.assoc, rf], by rw [← Category.assoc, er, Category.assoc, ji, ea]⟩
-
-/-- A modification extending an affine chart yields a model proper over the
-base on which the chart has the prescribed map to the original source. -/
-theorem exists_proper_chart_model_of_modification
-    {A : Type u} [CommMonoidWithZero A] {H C C' Y S : PointedMonoidScheme.{u}}
-    {f : Y ⟶ S} (U : Opens Y.toSheafedSpace) (boundary : HasCancellableBoundary Y U)
-    (test : HasValuativeExistenceOn f U)
-    (i : affine A ⟶ Y) [SheafedSpace.IsOpenImmersion i.val]
-    (b : affine A ⟶ C) [hb : SheafedSpace.IsOpenImmersion b.val]
-    (q : C ⟶ S) (proper : IsProper q)
-    (bound : HasCancellableBoundary C ⟨_, hb.base_open.isOpen_range⟩)
-    (m : C' ⟶ C) (hm : IsModificationPreserving ⟨_, hb.base_open.isOpen_range⟩ m)
-    (j : affine A ⟶ H) (o : H ⟶ C') [SheafedSpace.IsOpenImmersion o.val]
-    (p : H ⟶ Y) (hp : IsProper p)
-    (sq : IsPullback j (𝟙 _) p i) (above : IsPullback (j ≫ o) (𝟙 _) m b)
-    (over : o ≫ m ≫ q = p ≫ f) :
-    ∃ (t : affine A ⟶ C') (s : C' ⟶ Y), t ≫ s = i ∧ IsProper (s ≫ f) := by
-  have jp : j ≫ p = i := sq.w.trans (Category.id_comp _)
-  obtain ⟨jo, range⟩ := openPullback_properties above
-  let W : Opens C.toSheafedSpace := ⟨_, hb.base_open.isOpen_range⟩
-  have opEq : (⟨Set.range (j ≫ o).val.hom.base, jo.base_open.isOpen_range⟩ :
-      Opens C'.toSheafedSpace) = (Opens.map m.val.hom.base).obj W := SetLike.ext' range
-  have work := hm.hasCancellableBoundary bound
-  have pr := hm.proper_and_isoOver.1.comp proper
-  have : IsIso o := isIso_of_cancellable_boundary_and_proper_extension U boundary test i j o p hp
-    (m ≫ q) pr.1 over jp (opEq.symm ▸ work)
-  refine ⟨j ≫ o, inv o ≫ p, by simp [jp], ?_⟩
-  have eq : (inv o ≫ p) ≫ f = m ≫ q := by
-    rw [Category.assoc, ← over, IsIso.inv_hom_id_assoc]
-  exact eq.symm ▸ pr
-
-/-- For an open immersion, membership of the generic point is equivalent to
-supplying the generic morphism into the open, as in the valuative square. -/
-theorem valuativeExistenceOn_iff_open_squares (f : Y ⟶ S) (o : X ⟶ Y)
-    [ho : SheafedSpace.IsOpenImmersion o.val] :
-    HasValuativeExistenceOn f ⟨_, ho.base_open.isOpen_range⟩ ↔
-      ∀ (R K : Type u) [CommMonoidWithZero R] [CommGroupWithZero K]
-        (e : R →*₀ K), IsValuationIn e → ∀ (b : affine R ⟶ S) (a : affine K ⟶ X),
-        (a ≫ o) ≫ f = affineMap e ≫ b →
-        ∃ l : affine R ⟶ Y, l ≫ f = b ∧ affineMap e ≫ l = a ≫ o := by
-  constructor
-  · intro test R K _ _ e hv b a w
-    exact test R K e hv b (a ≫ o) ⟨_, rfl⟩ w
-  · intro test R K _ _ e hv b a hit w
-    obtain ⟨a', ea⟩ := affine_factors_open a o hit
-    rw [← ea] at w ⊢
-    exact test R K e hv b a' w
-
-/-- Lemma 4.12. Over a quasi-compact quasi-separated base, a separated morphism
-of finite type is proper exactly when all valuation squares with generic
-point in the complement of a locally cancellable boundary admit a lift. -/
-theorem isProper_iff_valuativeExistenceOn (f : Y ⟶ S) (sep : IsSeparated f)
-    (ft : OfFiniteType f) (c : IsQuasiCompactScheme S) (qs : IsQuasiSeparatedScheme S)
-    (U : Opens Y.toSheafedSpace) (boundary : HasCancellableBoundary Y U) :
-    IsProper f ↔ HasValuativeExistenceOn f U := by
-  refine ⟨fun proper => proper.2.2.hasValuativeExistence.onOpen U, fun test => ?_⟩
-  apply (isProper_iff_valuativeExistence_of_separated sep ft).mpr
-  apply valuativeExistence_of_chart_extensions
-  intro y
-  obtain ⟨A, i, hi, hit⟩ := exists_affineChart Y y
-  obtain ⟨C, b, q, hb, fac, hq, _, bound⟩ := affine_compactification_with_cancellable_boundary
-    (i ≫ f) (isAffine_affine A) ((IsOpenImmersion.locallyOfFiniteType i hi).comp ft.1) c qs
-  obtain ⟨C', m, H, j, o, p, hm, ho, hp, sq, above, over, _⟩ := exists_proper_extension f q sep ft hq c qs
-    i b (affineSpectrum_isCompact (B := A)) fac.symm
-  have : SheafedSpace.IsOpenImmersion o.val := ho
-  obtain ⟨t, s, ts, proper⟩ := exists_proper_chart_model_of_modification U boundary test
-    i b q hq bound m hm j o p hp sq above over.symm
-  exact ⟨_, C', i, t, s, hi, hit, ts, proper⟩
+/-- Every proper open immersion containing the prescribed open is an isomorphism. -/
+theorem HasCancellableBoundary.isIso_of_proper {U : Opens X.toSheafedSpace}
+    (H : HasCancellableBoundary X U) (j : V ⟶ X) [SheafedSpace.IsOpenImmersion j.val]
+    (hj : IsProper j) (contains : (U : Set X.toSheafedSpace) ⊆ Set.range j.val.hom.base) :
+    IsIso j :=
+  H.isIso_of_isClosed_range j contains hj.isClosedMap.isClosed_range
 
 end NagataVerification.PointedMonoidScheme

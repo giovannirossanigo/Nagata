@@ -1,5 +1,5 @@
-import NagataVerification.Definition2_2
-import NagataVerification.Lemma4_7
+import NagataVerification.Remark2_2
+import NagataVerification.Lemma4_8
 
 set_option linter.style.header false
 

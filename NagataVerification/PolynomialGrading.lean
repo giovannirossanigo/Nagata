@@ -1,4 +1,4 @@
-import NagataVerification.Definition2_25
+import NagataVerification.Construction2_35
 import NagataVerification.GradedQuotient
 
 set_option linter.style.header false

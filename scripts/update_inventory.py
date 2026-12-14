@@ -1,4 +1,4 @@
-"""Inventory manuscript statements without treating textual references as complete dependencies."""
+"""Track manuscript statements and flag changes without certifying proof correspondence."""
 
 import argparse
 import hashlib
@@ -7,60 +7,128 @@ import os
 import re
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
-parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("paper", nargs="?", type=Path, default=ROOT.parent / "nagata.tex",
-                    help="Path to the article source (default: ../nagata.tex from the project root)")
-PAPER = parser.parse_args().paper.resolve()
-OUTPUT = ROOT / "verification-status.json"
-source = PAPER.read_text()
-previous = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {"statements": []}
-old = {entry["id"]: entry for entry in previous["statements"]}
-pattern = re.compile(
-    r"\\begin\{(theorem|lemma|proposition|corollary|definition|construction|remark|example|notation)\}"
-    r"(.*?)\\end\{\1\}",
-    re.S,
-)
-matches = list(pattern.finditer(source))
-entries = []
-for index, match in enumerate(matches):
-    kind, body = match.groups()
-    line = source.count("\n", 0, match.start()) + 1
-    label = re.search(r"\\label\{([^}]+)\}", body)
-    key = label.group(1) if label else f"{kind}@line{line}"
-    end = matches[index + 1].start() if index + 1 < len(matches) else len(source)
-    proofs = re.findall(r"\\begin\{proof\}(.*?)\\end\{proof\}", source[match.end():end], re.S)
-    content = body + "".join(proofs)
-    digest = hashlib.sha256(content.encode()).hexdigest()
-    prior = old.get(key, {})
-    # Unlabelled statements move when preceding manuscript text changes. Reuse
-    # an unambiguous exact-content match instead of losing their verification.
-    if not label and prior.get("content_sha256") != digest:
-        candidates = [entry for entry in old.values()
-                      if entry["kind"] == kind
-                      and entry["id"].startswith(f"{kind}@line")
-                      and entry["content_sha256"] == digest]
-        if len(candidates) == 1:
-            prior = candidates[0]
-    status = prior.get("status", "not_formalized")
-    if prior.get("content_sha256", digest) != digest and status != "not_formalized":
-        status = "needs_review"
-    entries.append({
-        "id": key,
-        "kind": kind,
-        "source_line": line,
-        "content_sha256": digest,
-        "status": status,
-        "lean_declarations": prior.get("lean_declarations", []),
-        "notes": prior.get("notes", ""),
-        "explicit_references": sorted(set(re.findall(r"\\(?:auto|c|C)?ref\{([^}]+)\}", content))),
-    })
-OUTPUT.write_text(json.dumps({
-    "source": os.path.relpath(PAPER, ROOT),
-    "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
-    "scope": "All named statement environments, including unlabelled remarks. "
-             "References are syntactic and do not include all implicit or external dependencies.",
-    "statements": entries,
-}, indent=2, ensure_ascii=False) + "\n")
-print(f"Inventoried {len(entries)} statements in {OUTPUT.name}.")
+KINDS = r"theorem\*?|lemma|proposition|corollary|definition\*?|construction|remark|example|notation|warningenv"
+STATEMENT = re.compile(r"\\begin\{(" + KINDS + r")\}(.*?)\\end\{\1\}", re.S)
+
+
+def digest(text):
+    # Source indentation and sentence wrapping do not change the statement.
+    text = re.sub(r"(?<!\\)%[^\n]*", "", text)
+    return hashlib.sha256(re.sub(r"\s+", "", text).encode()).hexdigest()
+
+
+def inventory(source, previous, source_path):
+    old = {entry["id"]: entry for entry in previous.get("statements", [])}
+    by_label = {}
+    for entry in old.values():
+        for label in entry.get("labels", [entry["id"]]):
+            by_label[label] = entry
+    matches = list(STATEMENT.finditer(source))
+    sections = list(re.finditer(r"\\section(?:\[[^\]]*\])?\{", source))
+    entries, used = [], set()
+    section, counter = 0, 0
+    for index, match in enumerate(matches):
+        current_section = sum(item.start() < match.start() for item in sections)
+        if current_section != section:
+            section, counter = current_section, 0
+        kind, body = match.groups()
+        numbered = not kind.endswith("*")
+        if numbered:
+            counter += 1
+        number = f"{section}.{counter}" if numbered else None
+        labels = re.findall(r"\\label\{([^}]+)\}", body)
+        next_start = matches[index + 1].start() if index + 1 < len(matches) else len(source)
+        following = source[match.end():next_start]
+        # Only an immediately following proof belongs to this statement.
+        proof_match = re.match(r"\s*\\begin\{proof\}(.*?)\\end\{proof\}", following, re.S)
+        proof = proof_match[1] if proof_match else ""
+        statement_hash, proof_hash = digest(body), digest(proof)
+        content_hash = digest(body + proof)
+        key = labels[0] if labels else f"unlabelled:{kind}:{statement_hash[:16]}"
+        prior = next((by_label[label] for label in labels if label in by_label), old.get(key, {}))
+        if not prior and not labels:
+            candidates = [entry for entry in old.values()
+                          if entry.get("kind") == kind
+                          and not entry.get("labels")
+                          and entry.get("statement_sha256") == statement_hash]
+            if len(candidates) == 1:
+                prior = candidates[0]
+                key = prior["id"]
+        if prior:
+            used.add(prior["id"])
+        entry = dict(prior)
+        status = prior.get("status", "not_formalized")
+        if prior and prior.get("content_sha256") != content_hash and status != "not_formalized":
+            entry.setdefault("previous_status", status)
+            status = "needs_review"
+        entry.update({
+            "id": key, "kind": kind, "number": number, "labels": labels,
+            "source_line": source.count("\n", 0, match.start()) + 1,
+            "statement_sha256": statement_hash, "proof_sha256": proof_hash,
+            "content_sha256": content_hash, "status": status,
+            "lean_declarations": prior.get("lean_declarations", []),
+            "lean_sources": prior.get("lean_sources", []),
+            "subject": prior.get("subject", "Correspondence not yet recorded"),
+            "notes": prior.get("notes", ""),
+            "explicit_references": sorted(set(re.findall(r"\\(?:auto|eq|page|c|C)?ref\{([^}]+)\}", body + proof))),
+        })
+        entries.append(entry)
+    archived = {entry["id"]: entry for entry in previous.get("archived_statements", [])}
+    for key, entry in old.items():
+        if key not in used and key not in {item["id"] for item in entries}:
+            archived[key] = entry
+    return {
+        "schema_version": 2,
+        "source": source_path,
+        "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
+        "scope": "All numbered statement environments, warnings, and unnumbered introductory "
+                 "definitions and theorems. Declaration links are a correspondence index, not "
+                 "a certification that a changed manuscript statement has been fully formalized. "
+                 "A successful Lean build and axiom audit certify the Lean declarations only.",
+        "statements": entries,
+        "archived_statements": list(archived.values()),
+    }
+
+
+def coverage_table(data):
+    lines = ["<!-- manuscript-inventory:start -->", "",
+             "| Article | Subject | Correspondence | Lean source |",
+             "| --- | --- | --- | --- |"]
+    names = {"formalized": "Recorded", "partial": "Partial", "needs_review": "Review needed",
+             "not_formalized": "Not yet mapped"}
+    for entry in data["statements"]:
+        number = entry["number"] or "Introduction (" + entry["kind"].rstrip("*") + ")"
+        links = " · ".join(f"[{Path(path).name}]({path})" for path in entry["lean_sources"])
+        lines.append(f"| {number} | {entry['subject']} | {names[entry['status']]} | {links or '—'} |")
+    lines.extend(["", "<!-- manuscript-inventory:end -->"])
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("paper", nargs="?", type=Path, default=ROOT.parent / "nagata.tex")
+    parser.add_argument("--check", action="store_true", help="Fail if the ledger or generated table is stale")
+    args = parser.parse_args()
+    output = ROOT / "verification-status.json"
+    previous = json.loads(output.read_text()) if output.exists() else {}
+    paper = args.paper.resolve()
+    data = inventory(paper.read_text(), previous, os.path.relpath(paper, ROOT))
+    serialized = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    readme = ROOT / "README.md"
+    old_readme = readme.read_text()
+    new_readme = re.sub(r"<!-- manuscript-inventory:start -->.*?<!-- manuscript-inventory:end -->",
+                        lambda _: coverage_table(data), old_readme, flags=re.S)
+    if args.check:
+        if not output.exists() or output.read_text() != serialized or old_readme != new_readme:
+            raise SystemExit("The manuscript inventory is stale; run scripts/update_inventory.py first.")
+    else:
+        output.write_text(serialized)
+        if old_readme != new_readme:
+            readme.write_text(new_readme)
+    print(f"Inventoried {len(data['statements'])} statements; "
+          f"{len(data['archived_statements'])} earlier entries retained separately.")
+
+
+if __name__ == "__main__":
+    main()

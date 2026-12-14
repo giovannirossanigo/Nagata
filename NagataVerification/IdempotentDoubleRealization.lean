@@ -1,4 +1,4 @@
-import NagataVerification.Definition2_16
+import NagataVerification.Construction2_26
 import NagataVerification.IdempotentDoubleGluing
 import Mathlib.Algebra.Algebra.Prod
 import Mathlib.Tactic.Abel

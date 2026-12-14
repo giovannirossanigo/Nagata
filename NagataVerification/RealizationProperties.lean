@@ -1,6 +1,6 @@
 import NagataVerification.RealizationOpen
 import NagataVerification.RealizationAffineProperties
-import NagataVerification.Proposition3_8
+import NagataVerification.Proposition3_10
 
 set_option linter.style.header false
 set_option backward.isDefEq.respectTransparency false

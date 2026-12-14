@@ -1,6 +1,6 @@
 import NagataVerification.PolynomialGrading
 import NagataVerification.GradedProjectiveQuotient
-import NagataVerification.Proposition3_10
+import NagataVerification.Proposition3_17
 
 set_option linter.style.header false
 set_option backward.isDefEq.respectTransparency false

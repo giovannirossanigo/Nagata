@@ -1,4 +1,4 @@
-import NagataVerification.Proposition3_10
+import NagataVerification.Proposition3_17
 import NagataVerification.Proposition4_3
 
 set_option linter.style.header false

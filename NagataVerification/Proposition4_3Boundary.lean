@@ -1,5 +1,5 @@
 import NagataVerification.Proposition4_3
-import NagataVerification.Lemma4_6Boundary
+import NagataVerification.Lemma4_7Boundary
 
 set_option linter.style.header false
 
@@ -52,7 +52,7 @@ theorem compactification_with_cancellable_boundary_of_compactification
       rfl
     exact heq.symm ▸ bound
 
-/-- The affine-source case of Theorem 4.17, including the local boundary
+/-- The affine-source case of Theorem 4.18, including the local boundary
 condition, over the prescribed quasi-compact quasi-separated base. -/
 theorem affine_compactification_with_cancellable_boundary (f : X ⟶ S) (aff : IsAffine X)
     (hf : LocallyOfFiniteType f) (c : IsQuasiCompactScheme S) (qs : IsQuasiSeparatedScheme S) :

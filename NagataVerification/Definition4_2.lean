@@ -1,5 +1,5 @@
 import NagataVerification.Lemma4_4
-import NagataVerification.Proposition3_8
+import NagataVerification.Proposition3_10
 
 set_option linter.style.header false
 
@@ -125,7 +125,7 @@ theorem IsModificationPreserving.dominated_after_baseChange {W : Opens Y.toSheaf
     exact ⟨E.blowup,E.blowupMap ≫ a,v,ha.blowup E fin' hu,
       by rw [← Category.assoc,hv',Category.assoc,fac,Category.assoc]⟩
 
-/-- The finite collection of modifications used in Proposition 4.8 admits a
+/-- The finite collection of modifications used in Proposition 4.9 admits a
 common refinement which is itself a modification preserving the same open. -/
 theorem exists_common_modification {ι : Type*} (W : Opens Y.toSheafedSpace) (T : ι → PointedMonoidScheme.{u})
     (p : ∀ i, T i ⟶ Y) (s : Finset ι) (h : ∀ i ∈ s, IsModificationPreserving W (p i)) :

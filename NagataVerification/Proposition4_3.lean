@@ -1,6 +1,6 @@
-import NagataVerification.Construction2_20Gluing
+import NagataVerification.Construction2_30Gluing
 import NagataVerification.Proposition4_3Ambient
-import NagataVerification.Definition2_18Geometry
+import NagataVerification.Definition2_27Geometry
 
 set_option linter.style.header false
 

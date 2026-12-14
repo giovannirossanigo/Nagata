@@ -1,4 +1,4 @@
-import NagataVerification.Remark2_15
+import NagataVerification.FiberProductsAndGluing
 
 set_option linter.style.header false
 set_option backward.isDefEq.respectTransparency false
